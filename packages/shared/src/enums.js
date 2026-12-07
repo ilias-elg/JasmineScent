@@ -30,6 +30,16 @@ export const ORDER_STATUSES = freeze([
   'cancelled',
   'returned',
 ]);
+/** Which status an order may move to next. Cancelled and returned are final. */
+export const ORDER_TRANSITIONS = Object.freeze({
+  pending: freeze(['confirmed', 'cancelled']),
+  confirmed: freeze(['preparing', 'cancelled']),
+  preparing: freeze(['shipped', 'cancelled']),
+  shipped: freeze(['delivered', 'returned']),
+  delivered: freeze(['returned']),
+  cancelled: freeze([]),
+  returned: freeze([]),
+});
 export const PAYMENT_METHODS = freeze(['cod', 'online']);
 export const PAYMENT_STATUSES = freeze(['unpaid', 'pending', 'paid', 'failed', 'refunded']);
 export const COUPON_TYPES = freeze(['percent', 'fixed']);

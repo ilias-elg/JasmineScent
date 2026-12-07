@@ -40,6 +40,7 @@ const schema = z.object({
   CLOUDINARY_CLOUD_NAME: optional,
   CLOUDINARY_API_KEY: optional,
   CLOUDINARY_API_SECRET: optional,
+  UPLOADS_DIR: optional,
 });
 
 /** Validates the environment. Production refuses to start with missing or weak settings. */

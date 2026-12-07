@@ -12,3 +12,4 @@ coverage/
 # Local development database and downloaded store photos
 apps/api/.data/
 apps/api/seed-images/
+apps/api/uploads/

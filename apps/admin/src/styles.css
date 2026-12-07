@@ -1,0 +1,58 @@
+@import '@fontsource/cormorant-garamond/latin-600.css';
+@import '@fontsource/jost/latin-400.css';
+@import '@fontsource/jost/latin-500.css';
+@import '@fontsource/jost/latin-600.css';
+@import 'tailwindcss';
+
+/* The shop's colours and type, kept consistent with the storefront. */
+@theme {
+  --color-ivory: #f7f4ee;
+  --color-beige: #e9e1d5;
+  --color-champagne: #d8c6a0;
+  --color-gold-ink: #664f28;
+  --color-charcoal: #171715;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Jost', system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-ivory font-sans text-[1.0625rem] text-charcoal;
+  }
+  h1,
+  h2 {
+    @apply font-display font-semibold;
+    font-variant-numeric: lining-nums;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold-ink);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .label {
+    @apply text-xs font-semibold tracking-[0.14em] uppercase;
+  }
+  .control {
+    @apply min-h-11 w-full border border-charcoal/40 bg-white px-3 py-2 text-base;
+  }
+  .btn {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 border border-charcoal bg-charcoal px-5 font-semibold text-ivory disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-outline {
+    @apply bg-transparent text-charcoal;
+  }
+  .card {
+    @apply border border-charcoal/20 bg-white p-5;
+  }
+  table {
+    @apply w-full border-collapse text-start;
+  }
+  th {
+    @apply border-b border-charcoal/40 px-3 py-2 text-start text-xs font-semibold tracking-[0.14em] uppercase;
+  }
+  td {
+    @apply border-b border-charcoal/15 px-3 py-3 align-middle;
+  }
+}

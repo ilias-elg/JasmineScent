@@ -10,6 +10,7 @@ import { errorHandler, notFound } from './middleware/errorHandler.js';
 import { apiLimiter } from './middleware/rateLimit.js';
 import { sanitizeBody } from './middleware/sanitize.js';
 import { createApiRouter } from './routes/index.js';
+import { uploadsDir } from './services/uploads.js';
 
 export function createApp(env) {
   const app = express();
@@ -28,6 +29,8 @@ export function createApp(env) {
   // Imported store photos, until they are uploaded to Cloudinary.
   const seedImages = path.join(API_ROOT, 'seed-images');
   if (existsSync(seedImages)) app.use('/api/media/seed', express.static(seedImages, { maxAge: '1d' }));
+
+  app.use('/api/media/uploads', express.static(uploadsDir(env), { maxAge: '1d' }));
 
   app.use('/api', apiLimiter(env.SSR_SECRET), createApiRouter(env));
   app.use(notFound);

@@ -14,5 +14,5 @@ export default [
     },
     rules: { 'no-unused-vars': ['error', { argsIgnorePattern: '^_' }] },
   },
-  { files: ['apps/storefront/src/**/*.{js,jsx}'], languageOptions: { globals: { ...globals.browser } } },
+  { files: ['apps/{storefront,admin}/src/**/*.{js,jsx}'], languageOptions: { globals: { ...globals.browser } } },
 ];
