@@ -17,18 +17,28 @@ export const moroccanPhoneSchema = z.string().transform((value, ctx) => {
 const text = (min, max) => z.string().trim().min(min).max(max);
 const email = z.string().trim().toLowerCase().pipe(z.email('Adresse e-mail invalide'));
 
+const cartItems = z
+  .array(
+    z.strictObject({
+      productId: objectIdSchema,
+      variantId: objectIdSchema,
+      quantity: z.int().min(1).max(20),
+    }),
+  )
+  .min(1)
+  .max(50);
+const couponCode = z.string().trim().toUpperCase().max(40).optional();
+
+/** Asking what a basket costs. */
+export const quoteSchema = z.strictObject({
+  items: cartItems,
+  city: z.string().trim().max(80).optional(),
+  couponCode,
+});
+
 /** Checkout carries ids and quantities only. Prices and totals are always computed by the server. */
 export const checkoutSchema = z.strictObject({
-  items: z
-    .array(
-      z.strictObject({
-        productId: objectIdSchema,
-        variantId: objectIdSchema,
-        quantity: z.int().min(1).max(20),
-      }),
-    )
-    .min(1)
-    .max(50),
+  items: cartItems,
   customer: z.strictObject({
     fullName: text(2, 100),
     email: email.optional(),
@@ -40,7 +50,7 @@ export const checkoutSchema = z.strictObject({
     notes: z.string().trim().max(500).optional(),
   }),
   paymentMethod: z.enum(PAYMENT_METHODS),
-  couponCode: z.string().trim().toUpperCase().max(40).optional(),
+  couponCode,
 });
 
 export const contactSchema = z.strictObject({

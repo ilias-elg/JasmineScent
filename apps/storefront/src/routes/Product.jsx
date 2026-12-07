@@ -4,8 +4,10 @@ import { Link, useLoaderData, useLocation } from 'react-router';
 import { Gallery } from '../components/product/Gallery.jsx';
 import { ProductCard } from '../components/product/ProductCard.jsx';
 import { SizeSelector } from '../components/product/SizeSelector.jsx';
+import { Button } from '../components/ui/Button.jsx';
 import { localeFromPath } from '../i18n/index.js';
 import { load } from '../lib/api.js';
+import { cart } from '../lib/cart.js';
 
 export async function productLoader({ request, params }) {
   const lang = localeFromPath(new URL(request.url).pathname);
@@ -142,7 +144,13 @@ function ProductPage({ product, related, guide }) {
           <div className="mt-8">
             <SizeSelector variants={product.variants} selected={selected} onSelect={setSelected} />
           </div>
-          {!product.inStock && <p className="label mt-6">{t('soldOut')}</p>}
+          <Button
+            className="mt-5 w-full"
+            disabled={!product.inStock}
+            onClick={() => cart.add({ productId: product.id, variantId: selected, quantity: 1 })}
+          >
+            {t(product.inStock ? 'addToCart' : 'soldOut')}
+          </Button>
           {facts.length > 0 && (
             <dl className="mt-10 border-b border-charcoal/30">
               {facts.map(([key, value]) => (

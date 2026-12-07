@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Outlet, ScrollRestoration, useLoaderData, useLocation, useMatches } from 'react-router';
 import { localeFromPath } from '../../i18n/index.js';
 import { applyHead, buildHead } from '../../lib/head.js';
+import { CartDrawer } from '../cart/CartDrawer.jsx';
 import { Announcement } from './Announcement.jsx';
 import { Footer } from './Footer.jsx';
 import { Header } from './Header.jsx';
@@ -40,6 +41,7 @@ function Shell({ settings, children }) {
         {children}
       </main>
       <Footer settings={settings} lang={lang} />
+      <CartDrawer lang={lang} />
     </div>
   );
 }

@@ -57,3 +57,14 @@ test('catalog pages, filters and search work from the snapshot', async () => {
   assert.ok(cheap.length && cheap.every((p) => p.inStock));
   assert.ok(cheap[0].minPriceCents <= cheap.at(-1).minPriceCents);
 });
+
+test('the preview prices a basket but cannot save an order', async () => {
+  const { items } = await (await fetch(`${base}/ssr?__path=/api/products&available=true`)).json();
+  const variant = items[0].variants.find((v) => v.inStock);
+  const body = JSON.stringify({ items: [{ productId: items[0].id, variantId: variant.id, quantity: 2 }] });
+  const send = (path) => fetch(`${base}/ssr?__path=/api/${path}`, { method: 'POST', body });
+  const quote = await (await send('cart/quote')).json();
+  assert.equal(quote.subtotalCents, variant.priceCents * 2);
+  assert.equal(quote.totalCents, quote.subtotalCents + quote.shippingCents);
+  assert.equal((await send('orders')).status, 503);
+});

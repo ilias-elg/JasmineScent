@@ -1,6 +1,6 @@
 // A stand-in for the catalog API, for a hosted preview without a database. It answers from the snapshot
 // with the same shapes and filter rules. Delete once the preview has a real API behind it.
-import { foldText } from '@jasmina/shared';
+import { foldText, shippingFee } from '@jasmina/shared';
 
 const list = (value) => (value ? String(value).split(',') : []);
 
@@ -94,8 +94,46 @@ export function createPreviewApi(data) {
     };
   }
 
+  /** The same sums as the server, from snapshot prices. Coupons need the database. */
+  function quote({ items = [], city, couponCode }) {
+    const lines = items.map((item) => {
+      const product = data.products.find((p) => p.id === item.productId);
+      const variant = product?.variants.find((v) => v.id === item.variantId);
+      if (!variant) return { ...item, issue: 'unavailable', unitPriceCents: 0, lineTotalCents: 0 };
+      const issue = !variant.inStock
+        ? 'sold_out'
+        : variant.maxQuantity < item.quantity
+          ? 'insufficient'
+          : null;
+      return {
+        ...item,
+        issue,
+        maxQuantity: variant.maxQuantity,
+        slug: product.slug,
+        name: product.name,
+        brandName: product.brand?.name ?? '',
+        variantLabel: variant.label,
+        image: product.image,
+        unitPriceCents: variant.priceCents,
+        lineTotalCents: issue ? 0 : variant.priceCents * item.quantity,
+      };
+    });
+    const subtotalCents = lines.reduce((sum, line) => sum + line.lineTotalCents, 0);
+    const { shipping } = data.pages['/settings'];
+    const shippingCents = subtotalCents ? shippingFee(shipping, city, subtotalCents) : 0;
+    return {
+      lines,
+      coupon: couponCode ? { code: couponCode, problem: 'unknown' } : null,
+      subtotalCents,
+      discountCents: 0,
+      shippingCents,
+      totalCents: subtotalCents + shippingCents,
+      ready: lines.every((line) => !line.issue),
+    };
+  }
+
   /** Returns the answer to a GET, or null when there is none. */
-  return function answer(path, params = {}) {
+  function answer(path, params = {}) {
     if (data.pages[path]) return data.pages[path];
     if (path === '/products') return products(params);
     if (path === '/products/facets') return facets(params);
@@ -105,5 +143,6 @@ export function createPreviewApi(data) {
     }
     if (kind === 'collections' || kind === 'brands') return group(kind, slug) ?? null;
     return null;
-  };
+  }
+  return { answer, quote };
 }

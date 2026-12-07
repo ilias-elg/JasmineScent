@@ -3,6 +3,7 @@ import { Search, ShoppingBag, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink, useLocation } from 'react-router';
+import { cart, useCart } from '../../lib/cart.js';
 
 const ICON = 'inline-flex size-11 items-center justify-center transition-colors hover:text-gold-ink';
 const WORDMARK = 'font-display leading-none italic tracking-tight whitespace-nowrap';
@@ -85,6 +86,7 @@ export function Header({ settings, lang }) {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
   useEffect(() => setOpen(false), [pathname]);
+  const { count } = useCart();
 
   return (
     <header className="sticky top-0 z-40 border-b border-charcoal/30 bg-ivory">
@@ -115,9 +117,19 @@ export function Header({ settings, lang }) {
           <Link to={`/${lang}/recherche`} className={`${ICON} max-sm:hidden`} aria-label={t('search')}>
             <Search size={20} strokeWidth={1.25} />
           </Link>
-          <Link to={`/${lang}/panier`} className={ICON} aria-label={t('cart')}>
-            <ShoppingBag size={20} strokeWidth={1.25} />
-          </Link>
+          <button
+            type="button"
+            onClick={cart.open}
+            className={`${ICON} relative`}
+            aria-label={count ? `${t('cart')} (${t('articles', { count })})` : t('cart')}
+          >
+            <ShoppingBag size={20} strokeWidth={1.5} />
+            {count > 0 && (
+              <span className="absolute end-0 top-0.5 min-w-5 rounded-full bg-charcoal px-1 text-center text-xs leading-5 font-semibold text-ivory">
+                {count}
+              </span>
+            )}
+          </button>
           <button
             type="button"
             className="label -me-1 ms-2 inline-flex h-11 items-center gap-3 border-s border-charcoal/30 ps-4"

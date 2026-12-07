@@ -8,7 +8,7 @@ import { createPreviewApi } from './previewApi.js';
 
 const preview = !process.env.BACKEND_URL;
 
-const answer = preview ? createPreviewApi(data) : null;
+const { answer, quote } = preview ? createPreviewApi(data) : {};
 
 if (preview) {
   globalThis.__API_ADAPTER__ = async (config) => {
@@ -19,6 +19,17 @@ if (preview) {
 }
 
 const template = readFileSync(new URL('./template.html', import.meta.url), 'utf8');
+
+/** Vercel may already have parsed the body; a plain server has not. */
+async function readJson(req) {
+  if (req.body) return typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
+  let text = '';
+  for await (const chunk of req) {
+    text += chunk;
+    if (text.length > 20_000) throw new Error('Too large');
+  }
+  return JSON.parse(text);
+}
 
 export default async function handler(req, res) {
   const host = req.headers['x-forwarded-host'] ?? req.headers.host;
@@ -33,10 +44,21 @@ export default async function handler(req, res) {
   if (preview) res.setHeader('X-Robots-Tag', 'noindex, nofollow');
 
   if (preview && url.pathname.startsWith('/api/') && req.method !== 'GET') {
-    // Nothing can be saved without a database.
-    res.statusCode = 503;
-    res.setHeader('Content-Type', 'application/json; charset=utf-8');
-    res.end(JSON.stringify({ error: { code: 'preview', message: 'Aperçu sans base de données' } }));
+    const send = (status, body) => {
+      res.statusCode = status;
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      res.end(JSON.stringify(body));
+    };
+    if (url.pathname !== '/api/cart/quote') {
+      // Nothing can be saved without a database.
+      send(503, { error: { code: 'preview', message: 'Aperçu sans base de données' } });
+      return;
+    }
+    try {
+      send(200, quote(await readJson(req)));
+    } catch {
+      send(400, { error: { code: 'bad_request' } });
+    }
     return;
   }
 

@@ -1,6 +1,9 @@
 import { RootLayout } from '../components/layout/RootLayout.jsx';
 import { ACTIVE_LOCALES, localeFromPath } from '../i18n/index.js';
 import { load } from '../lib/api.js';
+import { Cart } from './Cart.jsx';
+import { Checkout } from './Checkout.jsx';
+import { Confirmation } from './Confirmation.jsx';
 import { ErrorPage, PageError } from './ErrorPage.jsx';
 import { Home, homeLoader, homeMeta } from './Home.jsx';
 import { Listing, listingLoader, listingMeta } from './Listing.jsx';
@@ -24,6 +27,14 @@ const listing = (lang, kind, path) => ({
   handle: { meta: listingMeta },
 });
 
+/** A shopper's own pages: never indexed. */
+const personal = (lang, path, Component, title) => ({
+  path,
+  id: `${path}-${lang}`,
+  Component,
+  handle: { meta: () => ({ title, noindex: true }) },
+});
+
 /** Pages under one language prefix. */
 const pages = (lang) => [
   { index: true, id: `home-${lang}`, loader: homeLoader, Component: Home, handle: { meta: homeMeta } },
@@ -38,6 +49,9 @@ const pages = (lang) => [
     Component: Product,
     handle: { meta: productMeta },
   },
+  personal(lang, 'panier', Cart, 'Panier'),
+  personal(lang, 'commande', Checkout, 'Commande'),
+  personal(lang, 'commande/confirmation', Confirmation, 'Confirmation'),
 ];
 
 export const routes = [

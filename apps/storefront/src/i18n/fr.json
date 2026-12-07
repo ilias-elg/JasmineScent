@@ -117,5 +117,71 @@
     "edp": "Eau de parfum",
     "parfum": "Parfum",
     "elixir": "Élixir"
-  }
+  },
+  "addToCart": "Ajouter au panier",
+  "emptyCart": "Votre panier est vide.",
+  "discover": "Voir le catalogue",
+  "checkout": "Commander",
+  "viewCart": "Voir le panier",
+  "decrease": "Diminuer la quantité",
+  "increase": "Augmenter la quantité",
+  "removeItem": "Retirer cet article",
+  "itemGone": "Article indisponible",
+  "issues": {
+    "unavailable": "Cet article n’est plus proposé.",
+    "sold_out": "Épuisé.",
+    "insufficient_one": "Il n’en reste que {{count}}.",
+    "insufficient_other": "Il n’en reste que {{count}}."
+  },
+  "quoteFailed": "Impossible de calculer le panier pour le moment.",
+  "subtotal": "Sous-total",
+  "discount": "Remise",
+  "delivery": "Livraison",
+  "free": "Offerte",
+  "total": "Total",
+  "articles_one": "{{count}} article",
+  "articles_other": "{{count}} articles",
+  "checkoutTitle": "Votre commande",
+  "yourDetails": "Vos coordonnées",
+  "deliveryTitle": "Livraison",
+  "paymentTitle": "Paiement",
+  "summary": "Récapitulatif",
+  "fields": {
+    "fullName": "Nom complet",
+    "phone": "Téléphone",
+    "email": "E-mail (facultatif)",
+    "city": "Ville",
+    "address": "Adresse",
+    "notes": "Précisions pour la livraison (facultatif)"
+  },
+  "fieldErrors": {
+    "fullName": "Indiquez votre nom.",
+    "phone": "Numéro marocain attendu, par exemple 06 12 34 56 78.",
+    "email": "Adresse e-mail invalide.",
+    "city": "Indiquez votre ville.",
+    "address": "Indiquez votre adresse complète.",
+    "notes": "500 caractères au maximum."
+  },
+  "payment": {
+    "cod": "Paiement à la livraison",
+    "codText": "Vous payez en espèces à la réception.",
+    "online": "Paiement en ligne",
+    "onlineText": "Par carte, sur une page sécurisée."
+  },
+  "promoCode": "Code promo",
+  "couponProblems": {
+    "unknown": "Ce code n’existe pas.",
+    "expired": "Ce code n’est plus valable.",
+    "minimum": "Le montant minimum pour ce code n’est pas atteint."
+  },
+  "fixCart": "Corriger le panier",
+  "placeOrder": "Confirmer la commande",
+  "sending": "Envoi…",
+  "orderStock": "Un article vient de se vendre. Vérifiez le récapitulatif.",
+  "orderPreview": "Aperçu sans base de données : la commande ne peut pas être enregistrée.",
+  "orderFailed": "La commande n’a pas pu être envoyée. Réessayez.",
+  "thanks": "Merci, votre commande est enregistrée.",
+  "noReceipt": "Aucune commande récente.",
+  "orderNumber": "Commande",
+  "confirmationText": "Nous vous contacterons au {{phone}} pour la confirmer."
 }
