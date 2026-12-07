@@ -134,7 +134,9 @@ export function createPreviewApi(data) {
 
   /** Returns the answer to a GET, or null when there is none. */
   function answer(path, params = {}) {
-    if (data.pages[path]) return data.pages[path];
+    // Axios leaves the colon of "page:about" as it is; a browser may not.
+    const known = data.pages[decodeURIComponent(path)];
+    if (known) return known;
     // Nobody can sign in to a preview.
     if (path === '/auth/me') return { user: null };
     if (path === '/auth/providers') return { google: false };

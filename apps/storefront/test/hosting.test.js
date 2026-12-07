@@ -68,3 +68,11 @@ test('the preview prices a basket but cannot save an order', async () => {
   assert.equal(quote.totalCents, quote.subtotalCents + quote.shippingCents);
   assert.equal((await send('orders')).status, 503);
 });
+
+test('the preview serves written pages and the sitemap', async () => {
+  const page = await fetch(`${base}/ssr?__path=/fr/pages/about`);
+  assert.equal(page.status, 200);
+  assert.match(await page.text(), /À propos/);
+  const sitemap = await (await fetch(`${base}/ssr?__path=/sitemap.xml`)).text();
+  assert.match(sitemap, /\/fr\/pages\/about<\/loc>/);
+});

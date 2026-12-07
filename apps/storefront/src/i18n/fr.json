@@ -203,5 +203,20 @@
     "delivered": "Livrée",
     "cancelled": "Annulée",
     "returned": "Retournée"
-  }
+  },
+  "phoneOptional": "Téléphone (facultatif)",
+  "contactFields": {
+    "name": "Votre nom",
+    "message": "Votre message"
+  },
+  "contactErrors": {
+    "name": "Indiquez votre nom.",
+    "email": "Adresse e-mail invalide.",
+    "phone": "Numéro marocain attendu.",
+    "message": "Écrivez au moins quelques mots."
+  },
+  "sendMessage": "Envoyer le message",
+  "messageSent": "Merci, votre message est bien arrivé.",
+  "messagePreview": "Aperçu sans base de données : le message ne peut pas être envoyé.",
+  "messageFailed": "Le message n’est pas parti. Réessayez."
 }

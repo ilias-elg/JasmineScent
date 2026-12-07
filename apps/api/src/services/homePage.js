@@ -1,7 +1,7 @@
 // The home page: CMS sections, each completed with the catalog data it shows.
 import { FAMILY_KEYS, LOCALES } from '@jasmina/shared';
 import { Brand, Collection, Product } from '../models/index.js';
-import { localize, toImage, toProductCard } from '../utils/serialize.js';
+import { localHref, localize, toImage, toProductCard } from '../utils/serialize.js';
 import { searchProducts } from './productSearch.js';
 
 const GRID = 4;
@@ -112,7 +112,7 @@ export async function resolveSections(sections, lang) {
         title: localize(section.title, lang),
         text: localize(section.text, lang),
         ctaLabel: localize(section.ctaLabel, lang),
-        ctaHref: section.ctaHref,
+        ctaHref: localHref(section.ctaHref, lang),
         data: localizeDeep(data, lang),
         ...extra,
       };

@@ -1,9 +1,12 @@
+import { LOCALES } from '@jasmina/shared';
 import { Schema, cents, defineModel, localized } from './common.js';
 
 /** Single document holding everything the owner can change about the shop. */
 const schema = new Schema(
   {
     key: { type: String, default: 'default', enum: ['default'], unique: true },
+    /** Languages the shop is offered in. French is always one. */
+    languages: { type: [{ type: String, enum: LOCALES }], default: () => ['fr'] },
     storeName: { type: String, required: true, trim: true, maxlength: 100 },
     contact: {
       email: { type: String, trim: true, default: '' },

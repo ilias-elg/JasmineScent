@@ -3,6 +3,7 @@ import { renderToString } from 'react-dom/server';
 import { StaticRouterProvider, createStaticHandler, createStaticRouter } from 'react-router';
 import { App } from './App.jsx';
 import { directionOf, localeFromPath } from './i18n/index.js';
+import { CRAWLER_FILES, crawlerFile } from './lib/crawlers.js';
 import { renderHead } from './lib/head.js';
 import { routes } from './routes/index.jsx';
 
@@ -10,6 +11,7 @@ const handler = createStaticHandler(routes);
 
 export async function render(url, { origin }) {
   const { pathname, search } = new URL(url, origin);
+  if (CRAWLER_FILES[pathname]) return { file: await crawlerFile(pathname, origin) };
   if (pathname === '/') return { redirect: `/fr${search}`, status: 302 };
 
   const context = await handler.query(new Request(new URL(pathname + search, origin)));

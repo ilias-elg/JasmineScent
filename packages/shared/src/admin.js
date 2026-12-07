@@ -6,6 +6,7 @@ import {
   FAMILY_KEYS,
   GENDERS,
   HOME_SECTION_TYPES,
+  LOCALES,
   ORDER_STATUSES,
   PAYMENT_STATUSES,
   PRODUCT_TYPES,
@@ -107,6 +108,10 @@ const httpsSchema = z
   .regex(/^$|^https:\/\/\S+$/, 'Adresse https:// attendue');
 
 export const settingsInputSchema = z.strictObject({
+  languages: z
+    .array(z.enum(LOCALES))
+    .max(3)
+    .refine((v) => v.includes('fr'), 'Le français reste toujours proposé'),
   storeName: str(100).min(2),
   contact: z.strictObject({
     email: z.union([z.literal(''), z.email().max(254)]),

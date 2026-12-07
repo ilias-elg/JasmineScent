@@ -1,10 +1,11 @@
 import { DEFAULT_LOCALE, LOCALES } from '@jasmina/shared';
 import { createInstance } from 'i18next';
+import ar from './ar.json';
+import en from './en.json';
 import fr from './fr.json';
 
-// Interface text only. Shop content comes from the CMS.
-// Arabic and English join this list (and the files here) when their translations exist.
-const resources = { fr: { translation: fr } };
+// Interface text only. Shop content comes from the CMS, and the owner chooses which languages are open.
+const resources = { fr: { translation: fr }, ar: { translation: ar }, en: { translation: en } };
 export const ACTIVE_LOCALES = LOCALES.filter((l) => l in resources);
 
 export const localeFromPath = (pathname) => {

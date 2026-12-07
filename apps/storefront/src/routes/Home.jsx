@@ -9,6 +9,7 @@ import { ProductChapter } from '../components/home/ProductChapter.jsx';
 import { Story } from '../components/home/Story.jsx';
 import { localeFromPath } from '../i18n/index.js';
 import { load } from '../lib/api.js';
+import { faqJsonLd } from '../lib/jsonLd.js';
 
 export async function homeLoader({ request }) {
   const lang = localeFromPath(new URL(request.url).pathname);
@@ -17,6 +18,7 @@ export async function homeLoader({ request }) {
 
 export function homeMeta(content, { settings, origin }) {
   const sameAs = Object.values(settings.social).filter(Boolean);
+  const questions = content.sections.find((s) => s.type === 'faq')?.data.items ?? [];
   const site = { '@context': 'https://schema.org', name: settings.storeName, url: origin };
   return {
     title: content.seo.title || settings.seo.defaultTitle,
@@ -27,6 +29,7 @@ export function homeMeta(content, { settings, origin }) {
     jsonLd: [
       { ...site, '@type': 'Organization', ...(sameAs.length && { sameAs }) },
       { ...site, '@type': 'WebSite' },
+      ...(questions.length ? [faqJsonLd(questions)] : []),
     ],
   };
 }

@@ -241,3 +241,10 @@ test('discount codes are created, refused twice and switched off', async () => {
     400,
   );
 });
+
+test('visitors can leave a message, and the admin sees it', async () => {
+  const body = { name: 'Lina', email: 'lina@example.com', message: 'Bonjour, une question.' };
+  assert.equal((await call('/contact', { method: 'POST', body, cookie: null }))[0], 201);
+  const [, inbox] = await call('/admin/messages');
+  assert.equal(inbox.items[0].message, body.message);
+});

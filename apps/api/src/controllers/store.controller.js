@@ -2,7 +2,7 @@ import { localeSchema } from '@jasmina/shared';
 import { Content, StoreSettings } from '../models/index.js';
 import { localizeDeep, resolveSections } from '../services/homePage.js';
 import { HttpError } from '../utils/errors.js';
-import { localize } from '../utils/serialize.js';
+import { localHref, localize } from '../utils/serialize.js';
 
 /** What the storefront needs on every page. Admin-only settings are left out. */
 export async function getSettings(req, res) {
@@ -15,6 +15,7 @@ export async function getSettings(req, res) {
 
   const { contact, social, shipping, payments, announcement, seo } = settings;
   res.json({
+    languages: settings.languages?.length ? settings.languages : ['fr'],
     storeName: settings.storeName,
     contact: {
       email: contact?.email ?? '',
@@ -27,7 +28,10 @@ export async function getSettings(req, res) {
       facebook: social?.facebook ?? '',
       tiktok: social?.tiktok ?? '',
     },
-    navigation: (settings.navigation ?? []).map((n) => ({ label: localize(n.label, lang), href: n.href })),
+    navigation: (settings.navigation ?? []).map((n) => ({
+      label: localize(n.label, lang),
+      href: localHref(n.href, lang),
+    })),
     announcements: announcement?.enabled
       ? announcement.messages.map((m) => localize(m, lang)).filter(Boolean)
       : [],

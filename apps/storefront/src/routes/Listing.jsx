@@ -30,11 +30,11 @@ export const listingLoader =
     return { kind, info, list, facets, filters, pathname: url.pathname };
   };
 
-export function listingMeta({ kind, info, filters, pathname, list }, { origin, settings }) {
+export function listingMeta({ kind, info, filters, pathname, list }, { origin, settings, lang, t }) {
   const filtered = Object.keys(filters).some((key) => key !== 'page');
-  const title = info?.seo.title || info?.name || (kind === 'search' ? 'Recherche' : 'Toutes les collections');
+  const title = info?.seo.title || info?.name || t(kind === 'search' ? 'search' : 'collections');
   const crumbs = [
-    [settings.storeName, '/fr'],
+    [settings.storeName, `/${lang}`],
     [title, pathname],
   ];
   return {

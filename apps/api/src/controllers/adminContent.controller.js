@@ -43,6 +43,7 @@ const settingsView = (settings) => {
   return {
     needsConfirmation,
     settings: {
+      languages: [...(doc.languages ?? ['fr'])],
       storeName: doc.storeName,
       contact: {
         email: contact.email ?? '',

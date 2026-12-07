@@ -8,7 +8,7 @@ import { startMemoryMongo } from '../../api/src/config/memoryDb.js';
 import { loadCatalog } from '../../api/src/services/catalog/loadCatalog.js';
 import { seedDatabase } from '../../api/src/services/catalog/seedDatabase.js';
 
-const PAGES = ['/settings', '/home', '/content/home'];
+const PAGES = ['/settings', '/home', '/seo', '/content/home'];
 
 process.env.NODE_ENV = 'test';
 const mongo = await startMemoryMongo();
@@ -44,6 +44,10 @@ const slugs = async (query) => {
 
 const data = { pages: {}, order: {}, products: [], related: {}, collections: [], brands: [] };
 for (const path of PAGES) data.pages[path] = await get(path);
+for (const { slug } of data.pages['/settings'].pages) {
+  const path = `/content/${slug === 'faq' ? 'faq' : `page:${slug}`}`;
+  data.pages[path] = await get(path);
+}
 data.order = { featured: await slugs('sort=featured'), newest: await slugs('sort=newest') };
 for (const slug of data.order.featured) {
   const { product, related } = await get(`/products/${slug}`);

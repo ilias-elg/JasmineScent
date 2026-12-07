@@ -82,6 +82,35 @@ function Editor({ initial }) {
           </p>
         )}
         <div className="space-y-5">
+          <Section title="Langues de la boutique">
+            <p>
+              Le français est toujours proposé. Avant d’ouvrir une autre langue, traduisez vos textes : un
+              texte non traduit s’affiche en français.
+            </p>
+            <div className="flex flex-wrap gap-6">
+              {[
+                ['ar', 'Arabe'],
+                ['en', 'Anglais'],
+              ].map(([code, label]) => (
+                <Check
+                  key={code}
+                  label={label}
+                  type="checkbox"
+                  className="size-5 accent-charcoal"
+                  checked={form.languages.includes(code)}
+                  onChange={(event) =>
+                    set(
+                      'languages',
+                      event.target.checked
+                        ? [...form.languages, code]
+                        : form.languages.filter((l) => l !== code),
+                    )
+                  }
+                />
+              ))}
+            </div>
+          </Section>
+
           <Section title="Boutique et contact">
             <div className="grid gap-4 md:grid-cols-2">
               <Field label="Nom de la boutique">

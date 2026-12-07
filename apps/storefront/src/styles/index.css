@@ -103,3 +103,13 @@
     animation-name: marquee-rtl;
   }
 }
+
+/* Arabic: the Latin fonts have no Arabic letters, and spaced letters would come apart. */
+:root:lang(ar) {
+  --font-display: 'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', serif;
+  --font-sans: 'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+}
+:lang(ar) * {
+  letter-spacing: 0 !important;
+  font-style: normal !important;
+}

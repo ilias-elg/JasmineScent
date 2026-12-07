@@ -5,6 +5,9 @@ export const MAX_QUANTITY = 20;
 
 export const localize = (value, lang) => value?.[lang] || value?.fr || '';
 
+/** CMS links are written for French; visitors of another language stay in theirs. */
+export const localHref = (href, lang) => (href ?? '').replace(/^\/fr(?=[/?#]|$)/, `/${lang}`);
+
 export const toImage = (image, lang) =>
   image?.url
     ? { url: image.url, alt: localize(image.alt, lang), width: image.width, height: image.height }

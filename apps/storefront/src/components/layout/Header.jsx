@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, NavLink, useLocation } from 'react-router';
 import { cart, useCart } from '../../lib/cart.js';
 
+const LANGUAGE_NAMES = { fr: 'Français', ar: 'العربية', en: 'English' };
 const ICON = 'inline-flex size-11 items-center justify-center transition-colors hover:text-gold-ink';
 const WORDMARK = 'font-display leading-none italic tracking-tight whitespace-nowrap';
 const numeral = (i) => String(i + 1).padStart(2, '0');
@@ -75,6 +76,24 @@ function Contents({ open, onClose, settings, lang }) {
               ))}
             </ul>
           </nav>
+          {settings.languages.length > 1 && (
+            <ul className="mt-10 flex gap-6 border-t border-ivory/30 pt-6">
+              {settings.languages.map((code) => (
+                <li key={code}>
+                  {/* A full load: the whole page changes language and direction. */}
+                  <a
+                    href={`/${code}`}
+                    lang={code}
+                    hrefLang={code}
+                    aria-current={code === lang ? 'true' : undefined}
+                    className="font-display text-2xl hover:text-champagne aria-[current]:underline"
+                  >
+                    {LANGUAGE_NAMES[code]}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </m.div>
       )}
     </dialog>

@@ -24,13 +24,13 @@ const summary = (text) => {
   return clean.length > 158 ? `${clean.slice(0, 155).trimEnd()}…` : clean;
 };
 
-export function productMeta({ product }, { origin, settings }) {
-  const path = `/fr/produits/${product.slug}`;
+export function productMeta({ product }, { origin, settings, lang }) {
+  const path = `/${lang}/produits/${product.slug}`;
   const url = new URL(path, origin).href;
   const description = product.seo.description || summary(product.shortDescription || product.description);
   const crumbs = [
-    [settings.storeName, '/fr'],
-    ...(product.brand ? [[product.brand.name, `/fr/marques/${product.brand.slug}`]] : []),
+    [settings.storeName, `/${lang}`],
+    ...(product.brand ? [[product.brand.name, `/${lang}/marques/${product.brand.slug}`]] : []),
     [product.name, path],
   ];
   return {

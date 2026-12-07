@@ -1,6 +1,11 @@
 // Fills the HTML template with a rendered page. Shared by the local server and the hosting adapter.
 export async function renderPage({ template, render, url, origin }) {
   const result = await render(url, { origin });
+  if (result.file) {
+    const { status, type, body } = result.file;
+    const cache = status === 200 ? 'public, max-age=0, s-maxage=3600' : 'no-store';
+    return { status, headers: { 'Content-Type': `${type}; charset=utf-8`, 'Cache-Control': cache }, body };
+  }
   if (result.redirect) {
     return { status: result.status, headers: { Location: result.redirect }, body: '' };
   }
