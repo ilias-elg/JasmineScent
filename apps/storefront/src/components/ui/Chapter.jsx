@@ -8,14 +8,15 @@ const TONES = {
 };
 
 /** A magazine chapter: running head, large numeral, then the title. */
-export function Chapter({ number, tone = 'ivory', eyebrow, title, action, children }) {
+export function Chapter({ number, tone = 'ivory', eyebrow, title, action, backdrop, children }) {
   const { t } = useTranslation();
   const numeral = String(number).padStart(2, '0');
   const dark = tone === 'charcoal';
   const accent = dark ? 'text-champagne' : 'text-gold-ink';
   return (
-    <section className={`${TONES[tone]} overflow-hidden`}>
-      <div className="container-maison py-16 lg:py-28">
+    <section className={`${TONES[tone]} relative overflow-hidden`}>
+      {backdrop}
+      <div className="container-maison relative py-16 lg:py-28">
         <div
           className={`label flex justify-between gap-4 border-t pt-3 ${dark ? 'border-ivory/30' : 'border-charcoal/30'}`}
         >

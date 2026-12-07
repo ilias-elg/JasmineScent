@@ -32,7 +32,12 @@ function Line({ line, lang }) {
             {t(`issues.${line.issue}`, { count: line.maxQuantity })}
           </p>
         )}
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-2">
+        {/* Named, so a screen reader says which article the buttons change. */}
+        <div
+          role="group"
+          aria-label={line.name ?? t('itemGone')}
+          className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-2"
+        >
           <div className="flex items-center border border-charcoal/40">
             <button
               type="button"
@@ -43,7 +48,9 @@ function Line({ line, lang }) {
             >
               <Minus size={16} />
             </button>
-            <span className="w-8 text-center font-semibold">{line.quantity}</span>
+            <span aria-live="polite" className="w-8 text-center font-semibold">
+              {line.quantity}
+            </span>
             <button
               type="button"
               className={STEP}

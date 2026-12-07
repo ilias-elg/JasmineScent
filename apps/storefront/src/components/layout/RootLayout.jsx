@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Outlet, ScrollRestoration, useLoaderData, useLocation, useMatches } from 'react-router';
 import { localeFromPath } from '../../i18n/index.js';
+import { useSmoothScroll } from '../../lib/effects.js';
 import { applyHead, buildHead } from '../../lib/head.js';
 import { CartDrawer } from '../cart/CartDrawer.jsx';
 import { Announcement } from './Announcement.jsx';
@@ -27,6 +28,7 @@ function HeadSync() {
 function Shell({ settings, children }) {
   const { t } = useTranslation();
   const lang = localeFromPath(useLocation().pathname);
+  useSmoothScroll();
   return (
     <div className="flex min-h-dvh flex-col">
       <a

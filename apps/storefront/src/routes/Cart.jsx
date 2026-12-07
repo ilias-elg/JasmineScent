@@ -25,7 +25,11 @@ export function Cart() {
       ) : (
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            {failed && <p className="py-6 font-semibold text-red-800">{t('quoteFailed')}</p>}
+            {failed && (
+              <p role="alert" className="py-6 font-semibold text-red-800">
+                {t('quoteFailed')}
+              </p>
+            )}
             {quote && <Lines lines={quote.lines} lang={lang} />}
           </div>
           {quote && (

@@ -1,3 +1,4 @@
+import { NightSky } from '../fx/ParticleField.jsx';
 import { Button } from '../ui/Button.jsx';
 import { Chapter } from '../ui/Chapter.jsx';
 import { Photo } from '../ui/Photo.jsx';
@@ -7,7 +8,13 @@ import { Reveal } from '../ui/Reveal.jsx';
 export function Story({ section, number }) {
   const { image } = section;
   return (
-    <Chapter number={number} tone="charcoal" eyebrow={section.eyebrow} title={section.title}>
+    <Chapter
+      number={number}
+      tone="charcoal"
+      eyebrow={section.eyebrow}
+      title={section.title}
+      backdrop={<NightSky />}
+    >
       <div className="grid items-center gap-12 lg:grid-cols-12">
         <Reveal className={image ? 'lg:col-span-7' : 'lg:col-span-10 lg:col-start-3'}>
           <figure>

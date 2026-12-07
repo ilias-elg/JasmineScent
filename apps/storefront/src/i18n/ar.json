@@ -62,6 +62,7 @@
   "sortBy": "ترتيب",
   "noResults": "لا يوجد عطر مطابق.",
   "pagination": "الصفحات",
+  "pageNumber": "صفحة {{page}}",
   "searchPlaceholder": "عطر، علامة، نوتة…",
   "filterBy": {
     "gender": "لمن",
@@ -203,6 +204,7 @@
   "signOut": "تسجيل الخروج",
   "myOrders": "طلباتي",
   "noOrders": "لا توجد طلبات بعد.",
+  "ordersFailed": "تعذر عرض طلباتك حاليا.",
   "myDetails": "معلوماتي",
   "save": "حفظ",
   "saved": "تم الحفظ.",

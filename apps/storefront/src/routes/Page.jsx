@@ -74,8 +74,10 @@ function ContactForm() {
     if (!values.phone) delete values.phone;
     const parsed = contactSchema.safeParse(values);
     if (!parsed.success) {
-      setErrors(Object.fromEntries(parsed.error.issues.map((issue) => [issue.path[0], true])));
+      const fields = Object.fromEntries(parsed.error.issues.map((issue) => [issue.path[0], true]));
+      setErrors(fields);
       setStatus('');
+      form.elements[Object.keys(fields)[0]]?.focus();
       return;
     }
     setErrors({});

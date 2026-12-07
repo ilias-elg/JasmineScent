@@ -58,6 +58,7 @@
   "sortBy": "Sort",
   "noResults": "No perfume matches.",
   "pagination": "Pages",
+  "pageNumber": "page {{page}}",
   "searchPlaceholder": "A perfume, a house, a note…",
   "filterBy": {
     "gender": "For whom",
@@ -191,6 +192,7 @@
   "signOut": "Sign out",
   "myOrders": "My orders",
   "noOrders": "No orders yet.",
+  "ordersFailed": "Your orders cannot be shown right now.",
   "myDetails": "My details",
   "save": "Save",
   "saved": "Saved.",

@@ -40,7 +40,11 @@ export function CartDrawer({ lang }) {
           </div>
           <div className="grow overflow-y-auto px-6">
             {!items.length && <p className="py-12 text-center font-display text-3xl">{t('emptyCart')}</p>}
-            {failed && <p className="py-6 font-semibold text-red-800">{t('quoteFailed')}</p>}
+            {failed && (
+              <p role="alert" className="py-6 font-semibold text-red-800">
+                {t('quoteFailed')}
+              </p>
+            )}
             {items.length > 0 && quote && <Lines lines={quote.lines} lang={lang} />}
           </div>
           <div className="border-t border-charcoal/30 p-6">

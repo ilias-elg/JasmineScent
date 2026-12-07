@@ -38,7 +38,7 @@ export function listingMeta({ kind, info, filters, pathname, list }, { origin, s
     [title, pathname],
   ];
   return {
-    title: list.page > 1 ? `${title} (page ${list.page})` : title,
+    title: list.page > 1 ? `${title} (${t('pageNumber', { page: list.page })})` : title,
     description: info?.seo.description || info?.description,
     image: info?.image?.url,
     canonical: list.page > 1 ? `${pathname}?page=${list.page}` : pathname,

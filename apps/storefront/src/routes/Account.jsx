@@ -20,7 +20,11 @@ function SignIn({ lang, failed }) {
   return (
     <div className="max-w-md">
       <p className="text-lg">{t('signInText')}</p>
-      {failed && <p className="mt-4 font-semibold text-red-800">{t('signInFailed')}</p>}
+      {failed && (
+        <p role="alert" className="mt-4 font-semibold text-red-800">
+          {t('signInFailed')}
+        </p>
+      )}
       {available ? (
         // A full page load: Google's screen replaces ours.
         <a
@@ -39,16 +43,22 @@ function SignIn({ lang, failed }) {
 function Orders({ lang }) {
   const { t } = useTranslation();
   const [orders, setOrders] = useState(null);
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
     api
       .get('/account/orders')
       .then(({ data }) => setOrders(data.items))
-      .catch(() => setOrders([]));
+      .catch(() => setFailed(true));
   }, []);
   const date = new Intl.DateTimeFormat(lang, { dateStyle: 'long' });
   return (
     <section>
       <h2 className="border-t border-charcoal pt-4 text-4xl italic">{t('myOrders')}</h2>
+      {failed && (
+        <p role="alert" className="mt-6 font-semibold text-red-800">
+          {t('ordersFailed')}
+        </p>
+      )}
       {orders?.length === 0 && <p className="mt-6">{t('noOrders')}</p>}
       <ul>
         {orders?.map((order) => (
@@ -79,10 +89,14 @@ function Profile({ user, onSaved }) {
 
   async function submit(event) {
     event.preventDefault();
-    const values = Object.fromEntries(new FormData(event.currentTarget));
+    const form = event.currentTarget;
+    const values = Object.fromEntries(new FormData(form));
     const parsed = profileSchema.safeParse(values);
     if (!parsed.success) {
-      setErrors(Object.fromEntries(parsed.error.issues.map((i) => [i.path[0], true])));
+      const fields = Object.fromEntries(parsed.error.issues.map((i) => [i.path[0], true]));
+      setErrors(fields);
+      setStatus('idle');
+      form.elements[Object.keys(fields)[0]]?.focus();
       return;
     }
     setErrors({});

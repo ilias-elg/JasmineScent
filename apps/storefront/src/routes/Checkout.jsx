@@ -49,7 +49,7 @@ export function Checkout() {
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle');
   const [version, setVersion] = useState(0);
-  const { quote, loading } = useQuote(items, { lang, city: quoteCity, couponCode: applied, version });
+  const { quote, loading, failed } = useQuote(items, { lang, city: quoteCity, couponCode: applied, version });
   const methods = ['cod', 'online'].filter((method) => settings.payments[method]);
   const { user } = useMe();
   const formRef = useRef(null);
@@ -102,7 +102,9 @@ export function Checkout() {
       {...props}
     />
   );
-  const message = status.startsWith('coupon_') ? 'couponProblems.expired' : PROBLEMS[status];
+  const message = status.startsWith('coupon_')
+    ? `couponProblems.${status.slice('coupon_'.length)}`
+    : PROBLEMS[status];
 
   if (!items.length && status !== 'sending') {
     return (
@@ -181,6 +183,11 @@ export function Checkout() {
 
         <aside className="self-start bg-beige p-6 lg:sticky lg:top-32 lg:col-span-4 lg:col-start-9">
           <h2 className="mb-4 text-3xl italic">{t('summary')}</h2>
+          {failed && (
+            <p role="alert" className="font-semibold text-red-800">
+              {t('quoteFailed')}
+            </p>
+          )}
           {quote && (
             <>
               <ul className="mb-4 border-b border-charcoal/30 pb-4">
@@ -203,6 +210,12 @@ export function Checkout() {
                   label={t('promoCode')}
                   value={code}
                   onChange={(event) => setCode(event.target.value.toUpperCase())}
+                  // Enter applies the code; it must not send the whole order.
+                  onKeyDown={(event) => {
+                    if (event.key !== 'Enter') return;
+                    event.preventDefault();
+                    setApplied(code.trim());
+                  }}
                   maxLength={40}
                   className="grow"
                 />

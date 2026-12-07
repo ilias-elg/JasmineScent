@@ -58,6 +58,7 @@
   "sortBy": "Trier",
   "noResults": "Aucun parfum ne correspond.",
   "pagination": "Pages",
+  "pageNumber": "page {{page}}",
   "searchPlaceholder": "Un parfum, une maison, une note…",
   "filterBy": {
     "gender": "Pour qui",
@@ -191,6 +192,7 @@
   "signOut": "Se déconnecter",
   "myOrders": "Mes commandes",
   "noOrders": "Aucune commande pour le moment.",
+  "ordersFailed": "Impossible d’afficher vos commandes pour le moment.",
   "myDetails": "Mes informations",
   "save": "Enregistrer",
   "saved": "C’est enregistré.",

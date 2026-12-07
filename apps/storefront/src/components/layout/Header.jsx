@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink, useLocation } from 'react-router';
 import { cart, useCart } from '../../lib/cart.js';
+import { NightSky } from '../fx/ParticleField.jsx';
 
 const LANGUAGE_NAMES = { fr: 'Français', ar: 'العربية', en: 'English' };
 const ICON = 'inline-flex size-11 items-center justify-center transition-colors hover:text-gold-ink';
@@ -41,11 +42,12 @@ function Contents({ open, onClose, settings, lang }) {
       aria-label={t('menu')}
       className="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-charcoal p-0 text-ivory"
     >
+      {open && <NightSky variant="rise" />}
       {open && (
         <m.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="container-maison flex min-h-full flex-col pb-10"
+          className="fx-menu container-maison relative flex min-h-full flex-col pb-10"
         >
           <div className="flex h-20 shrink-0 items-center justify-between border-b border-ivory/30 lg:h-24">
             <span className={`${WORDMARK} text-3xl lg:text-5xl`}>{settings.storeName}</span>
@@ -106,9 +108,20 @@ export function Header({ settings, lang }) {
   const { pathname } = useLocation();
   useEffect(() => setOpen(false), [pathname]);
   const { count } = useCart();
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const check = () => setScrolled(window.scrollY > 60);
+    check();
+    window.addEventListener('scroll', check, { passive: true });
+    return () => window.removeEventListener('scroll', check);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-charcoal/30 bg-ivory">
+    <header
+      className={`sticky top-0 z-40 border-b border-charcoal/30 transition-[background-color,box-shadow] duration-500 ${
+        scrolled ? 'bg-ivory/80 shadow-[0_8px_30px_rgb(183_110_121/0.18)] backdrop-blur-lg' : 'bg-ivory'
+      }`}
+    >
       <div className="container-maison flex h-20 items-center justify-between gap-3 lg:h-24">
         <Link to={`/${lang}`} className={`${WORDMARK} text-[2rem] sm:text-4xl lg:text-5xl`}>
           {settings.storeName}
@@ -118,12 +131,7 @@ export function Header({ settings, lang }) {
             <ul className="flex gap-7">
               {settings.navigation.map((item, i) => (
                 <li key={item.href}>
-                  <NavLink
-                    to={item.href}
-                    className={({ isActive }) =>
-                      `flex items-baseline gap-1.5 border-b py-1 hover:border-charcoal ${isActive ? 'border-charcoal' : 'border-transparent'}`
-                    }
-                  >
+                  <NavLink to={item.href} className="fx-underline flex items-baseline gap-1.5 py-1">
                     <span aria-hidden="true" className="text-xs font-semibold text-gold-ink">
                       {numeral(i)}
                     </span>

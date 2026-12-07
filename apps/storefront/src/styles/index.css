@@ -16,6 +16,10 @@
   --color-gold-ink: #664f28;
   --color-charcoal: #171715;
   --color-smoke: #2b2a27;
+  /* Rosé, for the light effects. */
+  --color-blush: #f4c2c2;
+  --color-rose: #e8a0b4;
+  --color-rose-deep: #b76e79;
 
   --font-display: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Jost', 'Futura', system-ui, sans-serif;
@@ -80,6 +84,186 @@
   }
 }
 
+/* Light effects */
+@layer components {
+  /* Faint grid and a glow that breathes, on the dark spreads. */
+  .fx-night::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgb(244 194 194 / 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(244 194 194 / 0.07) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+  .fx-night::after {
+    content: '';
+    position: absolute;
+    inset: -10%;
+    background: radial-gradient(
+      ellipse at 50% 40%,
+      rgb(232 160 180 / 0.22),
+      rgb(183 110 121 / 0.08) 40%,
+      transparent 70%
+    );
+    animation: breathe 6s ease-in-out infinite alternate;
+  }
+  .fx-title {
+    background: linear-gradient(170deg, #fff8f0 5%, #f4c2c2 45%, #e8a0b4 70%, #b76e79);
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 4px 24px rgb(232 160 180 / 0.4));
+    /* Room for the tails of letters, which the clipped gradient would otherwise cut. */
+    padding-bottom: 0.1em;
+  }
+  /* Runs from the first paint, without JavaScript. */
+  .fx-rise {
+    animation: rise 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .fx-scroll-line {
+    animation: scroll-line 2s ease-in-out infinite;
+  }
+  /* A rose wash sweeping across a button. */
+  .fx-button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    transition:
+      color 0.4s,
+      box-shadow 0.4s,
+      translate 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .fx-button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(135deg, var(--color-rose-deep), var(--color-rose), var(--color-champagne));
+    transform: translateX(-101%);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .fx-button:not(:disabled):hover,
+  .fx-button:focus-visible {
+    color: var(--color-charcoal);
+    box-shadow: 0 8px 32px rgb(232 160 180 / 0.5);
+  }
+  .fx-button:not(:disabled):hover::before,
+  .fx-button:focus-visible::before {
+    transform: none;
+  }
+  /* A glow that follows the pointer across a card. Nothing here may transform or isolate the card itself:
+     that would stop the photos' white backgrounds from blending into the page. */
+  .fx-card::after {
+    content: '';
+    position: absolute;
+    inset: -0.75rem;
+    pointer-events: none;
+    background: radial-gradient(
+      18rem circle at var(--mx, 50%) var(--my, 50%),
+      rgb(232 160 180 / 0.4),
+      transparent 65%
+    );
+    mix-blend-mode: multiply;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .fx-card:hover::after {
+    opacity: 1;
+  }
+  .fx-card img {
+    transition:
+      opacity 0.5s,
+      translate 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .fx-card:hover img {
+    translate: 0 -6px;
+  }
+  .fx-underline {
+    position: relative;
+  }
+  .fx-underline::after {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    bottom: -2px;
+    height: 1px;
+    width: 0;
+    background: var(--color-rose-deep);
+    transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .fx-underline:hover::after,
+  .fx-underline[aria-current='page']::after {
+    width: 100%;
+  }
+  .fx-menu li {
+    animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .fx-menu li:nth-child(2) {
+    animation-delay: 0.06s;
+  }
+  .fx-menu li:nth-child(3) {
+    animation-delay: 0.12s;
+  }
+  .fx-menu li:nth-child(4) {
+    animation-delay: 0.18s;
+  }
+  .fx-menu li:nth-child(n + 5) {
+    animation-delay: 0.24s;
+  }
+  .fx-flicker {
+    animation: flicker 4s ease-in-out infinite;
+  }
+}
+@keyframes breathe {
+  from {
+    opacity: 0.6;
+    scale: 1;
+  }
+  to {
+    opacity: 1;
+    scale: 1.08;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 2.5rem;
+  }
+}
+@keyframes scroll-line {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  51% {
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  47% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  53% {
+    opacity: 0.9;
+  }
+}
+
 /* The list is written twice, so moving it by half loops without a seam. */
 @keyframes marquee {
   to {
@@ -104,10 +288,11 @@
   }
 }
 
-/* Arabic: the Latin fonts have no Arabic letters, and spaced letters would come apart. */
+/* Arabic: the Latin fonts stay first for names and figures; Arabic letters fall through to the next one.
+   Spaced or slanted letters would come apart. */
 :root:lang(ar) {
-  --font-display: 'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', serif;
-  --font-sans: 'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+  --font-display: 'Cormorant Garamond', 'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', serif;
+  --font-sans: 'Jost', 'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
 }
 :lang(ar) * {
   letter-spacing: 0 !important;

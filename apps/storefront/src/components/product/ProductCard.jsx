@@ -1,6 +1,7 @@
 import { formatMAD } from '@jasmina/shared';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
+import { trackGlow } from '../../lib/effects.js';
 import { Photo } from '../ui/Photo.jsx';
 
 /** Editorial product card: large photo, brand, serif name, one price line per size. */
@@ -11,7 +12,7 @@ export function ProductCard({ product, lang, large = false }) {
   const photo =
     'absolute inset-0 size-full object-contain mix-blend-multiply transition-opacity duration-500';
   return (
-    <article className="group relative flex h-full flex-col">
+    <article className="fx-card group relative flex h-full flex-col" onPointerMove={trackGlow}>
       <div className={`relative ${large ? 'aspect-[4/5] lg:aspect-auto lg:grow' : 'aspect-[4/5]'}`}>
         {image && (
           <Photo
@@ -50,7 +51,10 @@ export function ProductCard({ product, lang, large = false }) {
             >
               <dt className="font-medium whitespace-nowrap">{variant.label}</dt>
               <span aria-hidden="true" className="grow border-b border-dotted border-charcoal/30" />
-              <dd className="font-semibold whitespace-nowrap">{formatMAD(variant.priceCents)}</dd>
+              <dd className="font-semibold whitespace-nowrap">
+                {formatMAD(variant.priceCents)}
+                {!variant.inStock && <span className="sr-only"> ({t('soldOut')})</span>}
+              </dd>
             </div>
           ))}
         </dl>
