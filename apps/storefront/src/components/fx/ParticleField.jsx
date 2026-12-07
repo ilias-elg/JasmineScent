@@ -97,12 +97,13 @@ export function ParticleField({ variant = 'drift', className = '' }) {
       }
 
       for (const orb of orbs) {
+        // A bright heart inside a wide halo, like a close spark.
         paint(
-          3,
+          2,
           orb.x * width + Math.sin(time * 1.4 + orb.phase) * 60 + pointer.easedX * orb.size * 0.3,
           orb.y * height + Math.cos(time + orb.phase) * 45 + pointer.easedY * orb.size * 0.3,
           orb.size,
-          0.32,
+          0.75,
         );
       }
 
