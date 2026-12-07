@@ -51,3 +51,13 @@ export const HOME_SECTION_TYPES = freeze([
   'testimonials',
   'newsletter',
 ]);
+
+export const PRODUCT_SORTS = freeze([
+  'featured',
+  'bestsellers',
+  'newest',
+  'price_asc',
+  'price_desc',
+  'name',
+  'relevance',
+]);

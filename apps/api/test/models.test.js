@@ -65,10 +65,11 @@ test('seed can be re-run without duplicating or overwriting', async () => {
   assert.equal(await Product.countDocuments(), catalog.products.length);
 });
 
-test('text search finds products by note and brand', async () => {
-  const hits = await Product.find({ $text: { $search: 'guerlain' } });
-  assert.ok(hits.some((p) => p.brandName === 'Guerlain'));
-  assert.ok((await Product.find({ $text: { $search: 'jasmin' } })).length > 1);
+test('search fields are accent-free and include notes', async () => {
+  const product = await Product.findOne({ slug: 'alien-mugler-edp' }).select('+searchName +searchText');
+  assert.match(product.searchName, /mugler/);
+  assert.match(product.searchText, /jasmin sambac/);
+  assert.match(product.searchText, /oriental boise/);
 });
 
 test('unique indexes: slug, email, coupon code, SKU across products', async () => {

@@ -59,6 +59,20 @@ before launch (milestone 9).
 | Milestone 11 | Online payment provider, if any (cash on delivery needs nothing) |
 | Milestone 14 | MongoDB Atlas connection string; Vercel and Render access        |
 
+## Catalog API
+
+All public, under `/api`. Add `?lang=fr|ar|en` for localized text (French is the fallback).
+
+| Route                                                       | Returns                                                                                                                                                       |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /products`                                             | Paged list. `q`, `brand`, `category`, `collection`, `gender`, `type`, `family`, `minPrice`, `maxPrice` (DH), `available`, `featured`, `sort`, `page`, `limit` |
+| `GET /products/facets`                                      | Filter counts for the same parameters                                                                                                                         |
+| `GET /products/:slug`                                       | Product page data and related products                                                                                                                        |
+| `GET /brands`, `/categories`, `/collections` (and `/:slug`) | Names, descriptions, images, SEO                                                                                                                              |
+
+`sort`: `featured`, `bestsellers`, `newest`, `price_asc`, `price_desc`, `name`, `relevance`. Sold-out products
+are always listed last.
+
 ## Checks
 
 ```

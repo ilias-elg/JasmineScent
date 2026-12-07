@@ -1,6 +1,6 @@
 // Request schemas used by both the storefront forms and the API.
 import { z } from 'zod';
-import { PAYMENT_METHODS } from './enums.js';
+import { FAMILY_KEYS, GENDERS, LOCALES, PAYMENT_METHODS, PRODUCT_SORTS, PRODUCT_TYPES } from './enums.js';
 import { normalizeMoroccanPhone } from './phone.js';
 
 export const objectIdSchema = z.string().regex(/^[a-f\d]{24}$/i, 'Identifiant invalide');
@@ -51,3 +51,47 @@ export const contactSchema = z.strictObject({
 });
 
 export const newsletterSchema = z.strictObject({ email });
+
+// Query strings: a filter may be written "a,b" or repeated (?brand=a&brand=b).
+const list = (item) =>
+  z
+    .union([z.string(), z.array(z.string())])
+    .transform((value) =>
+      [value]
+        .flat()
+        .flatMap((v) => v.split(','))
+        .map((v) => v.trim())
+        .filter(Boolean),
+    )
+    .pipe(z.array(item).max(40))
+    .optional();
+const slug = z
+  .string()
+  .max(200)
+  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+const dirhams = z.coerce.number().min(0).max(1_000_000).optional();
+const flag = z
+  .enum(['true', 'false', '1', '0'])
+  .transform((v) => v === 'true' || v === '1')
+  .optional();
+
+export const localeSchema = z.enum(LOCALES).catch('fr').default('fr');
+
+/** Product listing parameters. Unknown ones (tracking tags...) are ignored. */
+export const productQuerySchema = z.object({
+  q: z.string().trim().max(80).optional(),
+  brand: list(slug),
+  category: slug.optional(),
+  collection: slug.optional(),
+  gender: list(z.enum(GENDERS)),
+  type: list(z.enum(PRODUCT_TYPES)),
+  family: list(z.enum(FAMILY_KEYS)),
+  minPrice: dirhams,
+  maxPrice: dirhams,
+  available: flag,
+  featured: flag,
+  sort: z.enum(PRODUCT_SORTS).optional(),
+  page: z.coerce.number().int().min(1).max(1000).default(1),
+  limit: z.coerce.number().int().min(1).max(60).default(24),
+  lang: localeSchema,
+});

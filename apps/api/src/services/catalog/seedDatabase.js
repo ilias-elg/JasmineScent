@@ -42,6 +42,7 @@ export function toProductDocument(item, { brandId, categoryId }) {
     launchYear: item.launchYear,
     perfumers: item.perfumers,
     description: { fr: item.description },
+    publishedAt: item.publishedAt,
     images: item.images.map((image) => toImage(image, item.name)),
     variants: item.variants.map((v) => ({
       label: v.label,

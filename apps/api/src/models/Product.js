@@ -1,4 +1,4 @@
-import { CONCENTRATIONS, FAMILY_KEYS, GENDERS, PRODUCT_TYPES } from '@jasmina/shared';
+import { CONCENTRATIONS, FAMILY_KEYS, GENDERS, PRODUCT_TYPES, foldText } from '@jasmina/shared';
 import { Schema, cents, defineModel, imageSchema, localized, seoSchema, slugField } from './common.js';
 
 const variantSchema = new Schema({
@@ -50,6 +50,11 @@ const productSchema = new Schema(
     salesCount: { type: Number, default: 0, min: 0 },
     ratingAverage: { type: Number, default: 0, min: 0, max: 5 },
     ratingCount: { type: Number, default: 0, min: 0 },
+    /** When the product first went on sale; drives "newest". */
+    publishedAt: { type: Date, default: Date.now },
+    // Accent-free copies for search, rebuilt on save. searchName ranks above searchText.
+    searchName: { type: String, default: '', select: false },
+    searchText: { type: String, default: '', select: false },
     source: {
       provider: String,
       externalId: String,
@@ -72,6 +77,12 @@ export function summarizeVariants(variants) {
 
 productSchema.pre('validate', function () {
   Object.assign(this, summarizeVariants(this.variants));
+  // A partially loaded document must not rebuild the search fields from missing values.
+  if (this.isNew || this.isSelected('notes')) {
+    this.searchName = foldText(`${this.name} ${this.brandName}`);
+    const notes = [this.notes?.top, this.notes?.heart, this.notes?.base].flatMap((n) => n ?? []);
+    this.searchText = foldText([this.searchName, this.family, ...notes].join(' '));
+  }
   if (this.active && this.variants.length === 0) {
     this.invalidate('variants', 'An active product needs at least one variant');
   }
@@ -92,7 +103,6 @@ productSchema.index({ active: 1, type: 1, inStock: -1 });
 productSchema.index({ active: 1, familyKeys: 1 });
 productSchema.index({ active: 1, inStock: -1, minPriceCents: 1 });
 productSchema.index({ active: 1, featured: 1 });
-productSchema.index({ active: 1, createdAt: -1 });
 productSchema.index({ active: 1, salesCount: -1 });
 productSchema.index(
   { 'variants.sku': 1 },
@@ -102,22 +112,6 @@ productSchema.index(
   { 'source.provider': 1, 'source.externalId': 1 },
   { unique: true, partialFilterExpression: { 'source.externalId': { $exists: true } } },
 );
-productSchema.index(
-  {
-    name: 'text',
-    brandName: 'text',
-    'notes.top': 'text',
-    'notes.heart': 'text',
-    'notes.base': 'text',
-    family: 'text',
-    'description.fr': 'text',
-  },
-  {
-    name: 'product_search',
-    default_language: 'french',
-    language_override: 'textLanguage',
-    weights: { name: 10, brandName: 8, 'notes.top': 3, 'notes.heart': 3, 'notes.base': 3, family: 3 },
-  },
-);
+productSchema.index({ active: 1, publishedAt: -1 });
 
 export const Product = defineModel('Product', productSchema);

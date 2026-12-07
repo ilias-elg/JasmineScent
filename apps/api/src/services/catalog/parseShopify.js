@@ -201,6 +201,7 @@ export function parseProduct(product, collectionHandle) {
     externalId: String(product.id),
     handle: product.handle,
     slug,
+    publishedAt: product.published_at ?? product.created_at,
     name,
     brand,
     type,
