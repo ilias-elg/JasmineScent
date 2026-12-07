@@ -18,6 +18,12 @@ export function ImageList({ images, onChange }) {
     onChange(() => next);
   };
 
+  const addUrl = () => {
+    if (!url.trim()) return;
+    add({ url: url.trim() });
+    setUrl('');
+  };
+
   async function upload(event) {
     const file = event.target.files[0];
     event.target.value = '';
@@ -34,11 +40,14 @@ export function ImageList({ images, onChange }) {
   return (
     <div className="space-y-3">
       {images.map((image, i) => (
-        <div key={image.url} className="flex flex-wrap items-center gap-3">
+        <div
+          key={`${image.url}#${images.slice(0, i).filter((o) => o.url === image.url).length}`}
+          className="flex flex-wrap items-center gap-3"
+        >
           <img src={image.url} alt="" className="size-20 border border-charcoal/20 object-cover" />
           <input
             className="control min-w-40 flex-1"
-            aria-label="Description de l’image"
+            aria-label={`Description de l’image ${i + 1}`}
             placeholder="Description de l’image"
             value={image.alt?.fr ?? ''}
             onChange={(event) =>
@@ -88,16 +97,14 @@ export function ImageList({ images, onChange }) {
           placeholder="ou coller une adresse https://…"
           value={url}
           onChange={(event) => setUrl(event.target.value)}
-        />
-        <button
-          type="button"
-          className="btn btn-outline"
-          disabled={!url.trim()}
-          onClick={() => {
-            add({ url: url.trim() });
-            setUrl('');
+          onKeyDown={(event) => {
+            // Enter adds the picture instead of saving the whole product.
+            if (event.key !== 'Enter') return;
+            event.preventDefault();
+            addUrl();
           }}
-        >
+        />
+        <button type="button" className="btn btn-outline" disabled={!url.trim()} onClick={addUrl}>
           Ajouter
         </button>
       </div>

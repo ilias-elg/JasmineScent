@@ -145,7 +145,8 @@ export async function listContent(_req, res) {
     items: pages.map((p) => ({
       key: p.key,
       kind: p.kind,
-      title: p.title?.fr ?? p.key,
+      // An empty title would leave a link with nothing to click.
+      title: p.title?.fr || p.key,
       published: p.published,
       isSample: p.isSample,
     })),

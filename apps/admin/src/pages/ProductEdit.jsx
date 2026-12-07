@@ -118,16 +118,28 @@ function Editor({ id, initial, options, reloadOptions }) {
       return;
     }
     setStatus({ busy: true, error: '', saved: false });
+    let written = false;
     try {
       const { data } = id
         ? await api.put(`/admin/products/${id}`, body)
         : await api.post('/admin/products', body);
+      written = true;
       const fresh = await api.get(`/admin/products/${data.id}`);
       setForm(toForm(fresh.data));
       setStatus({ busy: false, error: '', saved: true });
       if (!id) navigate(`/produits/${data.id}`, { replace: true });
     } catch (error) {
-      setStatus({ busy: false, saved: false, error: errorText(error) });
+      // Saved but not read back: sending this form again would apply the stock change twice.
+      setStatus(
+        written
+          ? {
+              busy: false,
+              saved: true,
+              stale: true,
+              error: 'Rechargez la page avant de modifier à nouveau.',
+            }
+          : { busy: false, saved: false, error: errorText(error) },
+      );
     }
   }
 
@@ -137,7 +149,7 @@ function Editor({ id, initial, options, reloadOptions }) {
         title={id ? form.name || 'Produit' : 'Nouveau produit'}
         error={status.error}
         actions={
-          <button type="submit" className="btn" disabled={status.busy}>
+          <button type="submit" className="btn" disabled={status.busy || status.stale}>
             {status.busy ? 'Enregistrement…' : 'Enregistrer'}
           </button>
         }
@@ -229,7 +241,9 @@ function Editor({ id, initial, options, reloadOptions }) {
                     <th>Ancien prix</th>
                     <th>Stock</th>
                     <th>En vente</th>
-                    <th />
+                    <th>
+                      <span className="sr-only">Actions</span>
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -245,7 +259,7 @@ function Editor({ id, initial, options, reloadOptions }) {
                         <td key={key}>
                           <input
                             className={`control ${width}`}
-                            aria-label={label}
+                            aria-label={`${label}, ligne ${i + 1}`}
                             inputMode={key === 'label' ? 'text' : 'decimal'}
                             value={variant[key]}
                             onChange={(event) => setVariant(i, key, event.target.value)}
@@ -255,7 +269,7 @@ function Editor({ id, initial, options, reloadOptions }) {
                       <td>
                         <input
                           type="checkbox"
-                          aria-label="En vente"
+                          aria-label={`En vente, ligne ${i + 1}`}
                           className="size-5 accent-charcoal"
                           checked={variant.active}
                           onChange={(event) => setVariant(i, 'active', event.target.checked)}

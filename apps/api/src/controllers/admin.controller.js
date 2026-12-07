@@ -15,6 +15,11 @@ import { HttpError } from '../utils/errors.js';
 const PAGE = 25;
 const LOW_STOCK = 3;
 const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/** Matches a typed phone number: a local "06…" is stored as "+2126…". */
+const phonePattern = (q) => {
+  const digits = q.replace(/\D/g, '').replace(/^0/, '');
+  return digits.length >= 4 ? new RegExp(digits) : null;
+};
 const idOf = (req) => objectIdSchema.parse(req.params.id);
 const paged = (items, total, page) => ({ items, total, page, pages: Math.ceil(total / PAGE) });
 
@@ -71,13 +76,12 @@ export async function listOrders(req, res) {
   const filter = { ...(status && { status }) };
   if (q) {
     const text = new RegExp(escapeRegex(q), 'i');
-    // A local number "06…" is stored as "+2126…".
-    const digits = q.replace(/\D/g, '').replace(/^0/, '');
+    const phone = phonePattern(q);
     filter.$or = [
       { number: text },
       { 'customer.fullName': text },
       { 'customer.email': text },
-      ...(digits.length >= 4 ? [{ 'customer.phone': new RegExp(digits) }] : []),
+      ...(phone ? [{ 'customer.phone': phone }] : []),
     ];
   }
   const [orders, total] = await Promise.all([
@@ -230,6 +234,7 @@ export async function createBrand(req, res) {
 export async function listCustomers(req, res) {
   const { q, page } = adminListSchema.parse(req.query);
   const match = q ? new RegExp(escapeRegex(q), 'i') : null;
+  const phone = q ? phonePattern(q) : null;
   const [result] = await Order.aggregate([
     { $sort: { createdAt: -1 } },
     {
@@ -245,7 +250,7 @@ export async function listCustomers(req, res) {
       },
     },
     ...(match
-      ? [{ $match: { $or: [{ name: match }, { email: match }, { _id: match }, { city: match }] } }]
+      ? [{ $match: { $or: [{ name: match }, { email: match }, { _id: phone ?? match }, { city: match }] } }]
       : []),
     { $sort: { lastOrderAt: -1 } },
     { $facet: { items: [{ $skip: (page - 1) * PAGE }, { $limit: PAGE }], count: [{ $count: 'total' }] } },

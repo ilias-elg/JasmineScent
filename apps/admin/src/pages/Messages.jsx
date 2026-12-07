@@ -1,17 +1,25 @@
-import { api, useData } from '../api.js';
+import { useState } from 'react';
+import { api, errorText, useData } from '../api.js';
 import { formatDate, Page, Pager, useListQuery } from '../ui.jsx';
 
 export function Messages() {
   const [query] = useListQuery();
   const { data, error, reload } = useData('/admin/messages', query);
 
+  const [failure, setFailure] = useState('');
+
   const toggle = async (message) => {
-    await api.patch(`/admin/messages/${message.id}`, { handled: !message.handled });
-    reload();
+    setFailure('');
+    try {
+      await api.patch(`/admin/messages/${message.id}`, { handled: !message.handled });
+      reload();
+    } catch (failed) {
+      setFailure(errorText(failed));
+    }
   };
 
   return (
-    <Page title="Messages" error={error}>
+    <Page title="Messages" error={failure || error}>
       {data && (
         <div className="space-y-4">
           {!data.items.length && <p>Aucun message pour le moment.</p>}

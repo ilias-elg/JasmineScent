@@ -45,6 +45,8 @@ export async function saveProduct(input, id) {
       gender: fields.gender ?? undefined,
       concentration: fields.concentration ?? undefined,
       launchYear: fields.launchYear ?? undefined,
+      // The editor has no field for the sharing picture: keep the stored one.
+      seo: { ...fields.seo, ogImage: product.seo?.ogImage },
       variants: nextVariants,
     });
     await product.save({ session });

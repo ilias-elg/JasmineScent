@@ -248,3 +248,39 @@ test('visitors can leave a message, and the admin sees it', async () => {
   const [, inbox] = await call('/admin/messages');
   assert.equal(inbox.items[0].message, body.message);
 });
+
+test('every seeded product can be saved back unchanged', async () => {
+  for (const { _id, slug } of await Product.find({}, { slug: 1 }).lean()) {
+    const [, form] = await call(`/admin/products/${_id}`);
+    const [status, body] = await call(`/admin/products/${_id}`, { method: 'PUT', body: form });
+    assert.equal(status, 200, `${slug}: ${JSON.stringify(body)}`);
+  }
+});
+
+test('saving a product keeps its sharing picture, which the editor does not show', async () => {
+  const product = await Product.findOne({ slug: 'chanel-n-5' });
+  await Product.updateOne({ _id: product._id }, { 'seo.ogImage': '/share.jpg' });
+  const [, form] = await call(`/admin/products/${product._id}`);
+  assert.equal((await call(`/admin/products/${product._id}`, { method: 'PUT', body: form }))[0], 200);
+  assert.equal((await Product.findById(product._id)).seo.ogImage, '/share.jpg');
+});
+
+test('customers are found by the phone number as it is written locally', async () => {
+  await placeOrder(1);
+  for (const q of ['0612345678', '06 12 34 56 78', '+212612345678']) {
+    const [, found] = await call(`/admin/customers?q=${encodeURIComponent(q)}`);
+    assert.equal(found.total, 1, q);
+  }
+});
+
+test('a page without a French title is still listed under its key', async () => {
+  const page = {
+    title: { fr: '' },
+    body: { fr: '' },
+    published: false,
+    seo: { title: {}, description: {}, ogImage: '', noindex: false },
+  };
+  assert.equal((await call('/admin/content/page:sans-titre', { method: 'PUT', body: page }))[0], 200);
+  const [, list] = await call('/admin/content');
+  assert.equal(list.items.find((p) => p.key === 'page:sans-titre').title, 'page:sans-titre');
+});

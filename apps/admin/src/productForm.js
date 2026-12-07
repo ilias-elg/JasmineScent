@@ -77,6 +77,7 @@ export const fromForm = (form) => ({
     sizeMl: number(sizeMl),
     priceCents: toCents(price) ?? -1,
     compareAtPriceCents: toCents(compareAt),
-    stock: Number(stock),
+    // An emptied box is a mistake to point out, not a stock of zero.
+    stock: stock.trim() === '' ? null : Number(stock),
   })),
 });

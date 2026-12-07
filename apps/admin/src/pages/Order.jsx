@@ -45,6 +45,13 @@ export function Order() {
         <div className="space-y-5 xl:col-span-2">
           <section className="card overflow-x-auto">
             <table>
+              <thead className="sr-only">
+                <tr>
+                  <th>Article</th>
+                  <th>Quantité et prix</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
               <tbody>
                 {order.items.map((item) => (
                   <tr key={item.variantId}>

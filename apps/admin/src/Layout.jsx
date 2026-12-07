@@ -81,7 +81,7 @@ export function Layout() {
             ))}
           </ul>
         </nav>
-        <div className="border-t border-ivory/30 px-5 py-4 max-lg:hidden">
+        <div className="border-t border-ivory/30 px-5 py-4">
           <p className="text-sm break-all">{session.user.email}</p>
           <button type="button" className="mt-2 cursor-pointer font-semibold underline" onClick={signOut}>
             Se déconnecter

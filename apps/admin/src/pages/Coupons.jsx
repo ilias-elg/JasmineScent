@@ -5,7 +5,9 @@ import { Check, Field, Saved, Section, useForm, useSave } from '../fields.jsx';
 import { Page } from '../ui.jsx';
 
 const dirhams = (cents) => (cents ? String(cents / 100) : '');
-const day = (value) => (value ? value.slice(0, 10) : '');
+// Days are the owner's own: reading the UTC date would move them by one on every save.
+const day = (value) => (value ? new Date(value).toLocaleDateString('en-CA') : '');
+const instant = (value, time) => (value ? new Date(`${value}T${time}`).toISOString() : null);
 
 const toForm = (c) => ({
   code: c?.code ?? '',
@@ -23,9 +25,9 @@ const fromForm = (f) => ({
   type: f.type,
   value: f.type === 'fixed' ? (toCents(f.value) ?? 0) : Number(f.value),
   minSubtotalCents: toCents(f.minimum) ?? 0,
-  startsAt: f.startsAt ? `${f.startsAt}T00:00:00` : null,
+  startsAt: instant(f.startsAt, '00:00:00'),
   // The last day counts in full.
-  endsAt: f.endsAt ? `${f.endsAt}T23:59:59` : null,
+  endsAt: instant(f.endsAt, '23:59:59'),
   maxUses: f.maxUses ? Number(f.maxUses) : null,
   active: f.active,
 });

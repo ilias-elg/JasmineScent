@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router';
 
 export const STATUS = {
@@ -34,6 +35,10 @@ export const formatDate = (value) =>
   new Intl.DateTimeFormat('fr', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value));
 
 export function Page({ title, actions, error, children }) {
+  // Names the browser tab, and tells screen readers where they are.
+  useEffect(() => {
+    document.title = `${title} · Administration`;
+  }, [title]);
   return (
     <>
       <header className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-charcoal pb-3">
