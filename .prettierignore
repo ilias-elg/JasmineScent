@@ -1,0 +1,4 @@
+package-lock.json
+apps/api/seed-data/
+apps/api/seed-images/
+apps/api/.data/

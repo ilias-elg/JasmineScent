@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+build/
+coverage/
+*.log
+.DS_Store
+.vercel/
+
+# Local development database and downloaded store photos
+apps/api/.data/
+apps/api/seed-images/
