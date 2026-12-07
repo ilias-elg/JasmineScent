@@ -103,7 +103,7 @@ export function Header({ settings, lang }) {
                       `flex items-baseline gap-1.5 border-b py-1 hover:border-charcoal ${isActive ? 'border-charcoal' : 'border-transparent'}`
                     }
                   >
-                    <span aria-hidden="true" className="text-[0.65rem] text-gold-ink">
+                    <span aria-hidden="true" className="text-xs font-semibold text-gold-ink">
                       {numeral(i)}
                     </span>
                     <span className="font-display text-xl italic">{item.label}</span>

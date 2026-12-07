@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 
 const BASE =
-  'label inline-flex min-h-12 items-center justify-center gap-3 rounded-xs px-8 transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-45';
+  'label inline-flex min-h-12 items-center justify-center gap-3 rounded-xs px-8 transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-75';
 
 const VARIANTS = {
   solid: 'bg-charcoal text-ivory hover:bg-smoke',

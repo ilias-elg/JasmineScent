@@ -40,3 +40,20 @@ test('redirects /, answers 404 and serves the data the browser asks for', async 
   const post = await fetch(`${base}/ssr?__path=/api/newsletter`, { method: 'POST' });
   assert.equal((await post.json()).error.code, 'preview');
 });
+
+test('catalog pages, filters and search work from the snapshot', async () => {
+  const page = async (path, query = '') => {
+    const res = await fetch(`${base}/ssr?__path=${path}${query}`);
+    return [res.status, await res.text()];
+  };
+  for (const path of ['/fr/collections', '/fr/collections/parfums-femme', '/fr/produits/chanel-n-5']) {
+    assert.equal((await page(path))[0], 200, path);
+  }
+  assert.equal((await page('/fr/produits/nope'))[0], 404);
+  const api = async (query) => (await fetch(`${base}/ssr?__path=/api/products&${query}`)).json();
+  assert.equal((await api('lang=fr')).total, 58);
+  assert.equal((await api('brand=chanel&q=bleu')).total, 1);
+  const cheap = (await api('sort=price_asc&available=true&limit=60')).items;
+  assert.ok(cheap.length && cheap.every((p) => p.inStock));
+  assert.ok(cheap[0].minPriceCents <= cheap.at(-1).minPriceCents);
+});

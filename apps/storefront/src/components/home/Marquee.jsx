@@ -1,16 +1,23 @@
 import { Pause, Play } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
 
 /** The houses carried, drifting past. Moving content can be paused. */
-export function Marquee({ section }) {
+export function Marquee({ section, lang }) {
   const { t } = useTranslation();
   const [paused, setPaused] = useState(false);
   const row = (copy) => (
     <ul className="flex shrink-0 items-center" aria-hidden={copy || undefined}>
       {section.brands.map((brand) => (
         <li key={brand.slug} className="px-7 font-display text-3xl whitespace-nowrap italic sm:text-4xl">
-          {brand.name}
+          <Link
+            to={`/${lang}/marques/${brand.slug}`}
+            tabIndex={copy ? -1 : undefined}
+            className="hover:underline"
+          >
+            {brand.name}
+          </Link>
         </li>
       ))}
     </ul>

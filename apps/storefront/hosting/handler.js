@@ -4,12 +4,15 @@ import { readFileSync } from 'node:fs';
 import { renderPage } from '../render.js';
 import { render } from '../src/entry-server.jsx';
 import data from './preview-data.json';
+import { createPreviewApi } from './previewApi.js';
 
 const preview = !process.env.BACKEND_URL;
 
+const answer = preview ? createPreviewApi(data) : null;
+
 if (preview) {
   globalThis.__API_ADAPTER__ = async (config) => {
-    const body = data[config.url];
+    const body = answer(config.url, config.params);
     if (body) return { data: body, status: 200, statusText: 'OK', headers: {}, config };
     throw Object.assign(new Error('Not in the preview data'), { response: { status: 404 } });
   };
@@ -38,7 +41,7 @@ export default async function handler(req, res) {
   }
 
   if (preview && url.pathname.startsWith('/api/')) {
-    const body = data[url.pathname.slice('/api'.length)];
+    const body = answer(url.pathname.slice('/api'.length), Object.fromEntries(url.searchParams));
     res.statusCode = body ? 200 : 404;
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.end(JSON.stringify(body ?? { error: { code: 'not_in_preview' } }));

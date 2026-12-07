@@ -65,6 +65,28 @@ test('the home page arrives complete, without running JavaScript', async () => {
   assert.match(res.headers.get('cache-control'), /stale-while-revalidate/);
 });
 
+test('catalog and product pages are rendered with their data', async () => {
+  const list = await page('/fr/collections/parfums-femme');
+  assert.equal(list.res.status, 200);
+  assert.match(list.html, /href="\/fr\/produits\/[\w-]+"/);
+  assert.match(list.html, /<link rel="canonical" href="[^"]+\/fr\/collections\/parfums-femme"/);
+  assert.match((await page('/fr/collections?family=floral')).html, /name="robots" content="noindex"/);
+
+  const product = await page('/fr/produits/chanel-n-5');
+  assert.equal(product.res.status, 200);
+  assert.equal(product.html.match(/<h1/g).length, 1);
+  const blocks = [
+    ...product.html.matchAll(/<script type="application\/ld\+json" data-head>(.*?)<\/script>/g),
+  ].map((b) => JSON.parse(b[1]));
+  assert.deepEqual(
+    blocks.map((b) => b['@type']),
+    ['Product', 'BreadcrumbList'],
+  );
+  assert.equal(blocks[0].offers[0].priceCurrency, 'MAD');
+  assert.equal((await page('/fr/produits/nope')).res.status, 404);
+  assert.equal((await page('/fr/collections?gender=nope')).res.status, 404);
+});
+
 test('missing pages are real 404s and are not indexed', async () => {
   for (const path of ['/fr/nope', '/nope', '/de']) {
     const { res, html } = await page(path);

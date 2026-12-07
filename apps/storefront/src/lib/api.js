@@ -20,7 +20,8 @@ export async function load(path, { request, params } = {}) {
     const { data } = await api.get(path, { params, signal: request?.signal });
     return data;
   } catch (error) {
-    const status = error.response?.status === 404 ? 404 : 503;
+    // A bad value typed into the address is a page that does not exist, not an outage.
+    const status = [400, 404].includes(error.response?.status) ? 404 : 503;
     throw new Response(null, { status });
   }
 }

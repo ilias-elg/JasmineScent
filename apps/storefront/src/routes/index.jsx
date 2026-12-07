@@ -3,6 +3,8 @@ import { ACTIVE_LOCALES, localeFromPath } from '../i18n/index.js';
 import { load } from '../lib/api.js';
 import { ErrorPage, PageError } from './ErrorPage.jsx';
 import { Home, homeLoader, homeMeta } from './Home.jsx';
+import { Listing, listingLoader, listingMeta } from './Listing.jsx';
+import { Product, productLoader, productMeta } from './Product.jsx';
 
 async function rootLoader({ request }) {
   const lang = localeFromPath(new URL(request.url).pathname);
@@ -14,9 +16,28 @@ const notFoundLoader = () => {
   throw new Response(null, { status: 404 });
 };
 
+const listing = (lang, kind, path) => ({
+  path,
+  id: `${kind}-${lang}`,
+  loader: listingLoader(kind),
+  Component: Listing,
+  handle: { meta: listingMeta },
+});
+
 /** Pages under one language prefix. */
 const pages = (lang) => [
   { index: true, id: `home-${lang}`, loader: homeLoader, Component: Home, handle: { meta: homeMeta } },
+  listing(lang, 'all', 'collections'),
+  listing(lang, 'collection', 'collections/:slug'),
+  listing(lang, 'brand', 'marques/:slug'),
+  listing(lang, 'search', 'recherche'),
+  {
+    path: 'produits/:slug',
+    id: `product-${lang}`,
+    loader: productLoader,
+    Component: Product,
+    handle: { meta: productMeta },
+  },
 ];
 
 export const routes = [

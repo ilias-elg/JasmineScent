@@ -1,8 +1,9 @@
-@import '@fontsource/cormorant-garamond/latin-300.css';
-@import '@fontsource/cormorant-garamond/latin-300-italic.css';
-@import '@fontsource/cormorant-garamond/latin-400.css';
-@import '@fontsource/jost/latin-300.css';
+@import '@fontsource/cormorant-garamond/latin-600.css';
+@import '@fontsource/cormorant-garamond/latin-600-italic.css';
+@import '@fontsource/cormorant-garamond/latin-700.css';
 @import '@fontsource/jost/latin-400.css';
+@import '@fontsource/jost/latin-500.css';
+@import '@fontsource/jost/latin-600.css';
 @import 'tailwindcss';
 
 /* "Maison" tokens */
@@ -12,24 +13,30 @@
   --color-champagne: #d8c6a0;
   --color-gold: #b49a6a;
   /* Gold dark enough for small text on ivory and beige. */
-  --color-gold-ink: #75603a;
+  --color-gold-ink: #664f28;
   --color-charcoal: #171715;
-  --color-smoke: #55534d;
+  --color-smoke: #2b2a27;
 
   --font-display: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Jost', 'Futura', system-ui, sans-serif;
+
+  /* Larger than Tailwind's defaults, for legibility. */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
 
   --radius-xs: 2px;
 }
 
 @layer base {
   body {
-    @apply bg-ivory font-sans font-light text-charcoal antialiased;
+    @apply bg-ivory font-sans text-base font-normal text-charcoal;
   }
   h1,
   h2,
   h3 {
-    @apply font-display font-light;
+    @apply font-display font-semibold;
     text-wrap: balance;
   }
   ::selection {
@@ -44,7 +51,18 @@
 @layer components {
   /* Small capitals label, widely spaced */
   .label {
-    @apply text-[0.72rem] font-normal tracking-[0.22em] uppercase;
+    @apply text-[0.8rem] font-semibold tracking-[0.18em] uppercase;
+  }
+  /* The display serif is only ever used in its sturdy cuts. */
+  h1,
+  h2,
+  h3,
+  .font-display {
+    /* Full-height figures: "10 ml" must not read as "io ml". */
+    font-variant-numeric: lining-nums;
+  }
+  .font-display {
+    font-weight: 600;
   }
   .container-maison {
     @apply mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-14;

@@ -48,9 +48,9 @@ export function ProductCard({ product, lang, large = false }) {
               key={variant.id}
               className={`flex items-baseline gap-2 ${variant.inStock ? '' : 'line-through'}`}
             >
-              <dt className="whitespace-nowrap">{variant.label}</dt>
+              <dt className="font-medium whitespace-nowrap">{variant.label}</dt>
               <span aria-hidden="true" className="grow border-b border-dotted border-charcoal/30" />
-              <dd className="whitespace-nowrap text-charcoal">{formatMAD(variant.priceCents)}</dd>
+              <dd className="font-semibold whitespace-nowrap">{formatMAD(variant.priceCents)}</dd>
             </div>
           ))}
         </dl>

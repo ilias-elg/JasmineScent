@@ -45,5 +45,77 @@
   "subscribed": "Merci, votre adresse est enregistrée.",
   "emailInvalid": "Saisissez une adresse e-mail valide.",
   "previewOnly": "Inscription désactivée dans cet aperçu.",
-  "subscribeFailed": "L’inscription n’a pas abouti. Réessayez plus tard."
+  "subscribeFailed": "L’inscription n’a pas abouti. Réessayez plus tard.",
+  "filters": "Filtres",
+  "close": "Fermer",
+  "apply": "Appliquer",
+  "clearFilters": "Effacer",
+  "remove": "Retirer",
+  "inStockOnly": "En stock uniquement",
+  "priceDH": "Prix (DH)",
+  "min": "Min.",
+  "max": "Max.",
+  "sortBy": "Trier",
+  "noResults": "Aucun parfum ne correspond.",
+  "pagination": "Pages",
+  "searchPlaceholder": "Un parfum, une maison, une note…",
+  "filterBy": {
+    "gender": "Pour qui",
+    "family": "Famille olfactive",
+    "type": "Format",
+    "brand": "Maison"
+  },
+  "genders": {
+    "women": "Femme",
+    "men": "Homme",
+    "unisex": "Mixte"
+  },
+  "types": {
+    "decant": "Décant",
+    "miniature": "Miniature",
+    "full_bottle": "Flacon",
+    "pack": "Pack",
+    "body_care": "Soin du corps"
+  },
+  "sorts": {
+    "featured": "À la une",
+    "bestsellers": "Les plus demandés",
+    "newest": "Nouveautés",
+    "price_asc": "Prix croissant",
+    "price_desc": "Prix décroissant",
+    "name": "Nom",
+    "relevance": "Pertinence"
+  },
+  "listingKind": {
+    "all": "Le catalogue",
+    "collection": "Collection",
+    "brand": "Maison",
+    "search": "Recherche"
+  },
+  "chooseSize": "Choisir le format",
+  "perMl": "{{price}} / ml",
+  "photosOf": "Photos de {{name}}",
+  "breadcrumb": "Fil d’Ariane",
+  "notesTitle": "La pyramide olfactive",
+  "notes": {
+    "top": "Tête",
+    "heart": "Cœur",
+    "base": "Fond"
+  },
+  "about": "Le parfum",
+  "faqTitle": "Questions fréquentes",
+  "related": "Dans le même esprit",
+  "facts": {
+    "family": "Famille",
+    "audience": "Pour qui",
+    "concentration": "Concentration",
+    "year": "Année",
+    "perfumers": "Parfumeurs"
+  },
+  "concentrations": {
+    "edt": "Eau de toilette",
+    "edp": "Eau de parfum",
+    "parfum": "Parfum",
+    "elixir": "Élixir"
+  }
 }
