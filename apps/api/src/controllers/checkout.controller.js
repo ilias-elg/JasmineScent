@@ -34,6 +34,6 @@ const toReceipt = (order) => ({
 });
 
 export async function createOrder(req, res) {
-  const order = await placeOrder(checkoutSchema.parse(req.body));
+  const order = await placeOrder(checkoutSchema.parse(req.body), { userId: req.user?._id });
   res.status(201).json(toReceipt(order));
 }

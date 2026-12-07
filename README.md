@@ -51,6 +51,18 @@ before launch (milestone 9).
   descriptions and left empty where the text does not state them (44 of the 58 products have no
   structured notes).
 
+## Google sign-in
+
+Customers never need an account to buy. To switch sign-in on:
+
+1. In Google Cloud Console, create an OAuth client of type **Web application**.
+2. Add the authorised redirect URIs, one per site:
+   - `https://<storefront address>/api/auth/google/callback`
+   - `https://<admin address>/api/auth/google/callback`
+   - `http://localhost:5173/api/auth/google/callback` and `http://localhost:5174/...` for local work
+3. Set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `ADMIN_EMAILS` (the Google addresses allowed into the
+   admin) in the API's environment. Never put them in the repository.
+
 ## Needed from the owner
 
 | When         | What                                                             |

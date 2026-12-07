@@ -1,5 +1,5 @@
 import { checkoutSchema, formatMAD } from '@jasmina/shared';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate, useRouteLoaderData } from 'react-router';
 import { Totals } from '../components/cart/Lines.jsx';
@@ -8,6 +8,7 @@ import { Field } from '../components/ui/Field.jsx';
 import { localeFromPath } from '../i18n/index.js';
 import { api } from '../lib/api.js';
 import { cart, useCart } from '../lib/cart.js';
+import { useMe } from '../lib/useMe.js';
 import { useQuote } from '../lib/useQuote.js';
 
 export const RECEIPT_KEY = 'jasmina-receipt';
@@ -50,6 +51,22 @@ export function Checkout() {
   const [version, setVersion] = useState(0);
   const { quote, loading } = useQuote(items, { lang, city: quoteCity, couponCode: applied, version });
   const methods = ['cod', 'online'].filter((method) => settings.payments[method]);
+  const { user } = useMe();
+  const formRef = useRef(null);
+
+  // A signed-in customer finds their details filled in, without overwriting anything already typed.
+  useEffect(() => {
+    if (!user) return;
+    const known = { fullName: user.name, phone: user.phone, email: user.email, address: user.address };
+    for (const [name, value] of Object.entries(known)) {
+      const input = formRef.current?.elements[name];
+      if (input && !input.value && value) input.value = value;
+    }
+    if (user.city) {
+      setCity((typed) => typed || user.city);
+      setQuoteCity((typed) => typed || user.city);
+    }
+  }, [user]);
 
   async function submit(event) {
     event.preventDefault();
@@ -101,7 +118,7 @@ export function Checkout() {
   return (
     <div className="container-maison py-12 lg:py-20">
       <h1 className="mb-10 text-5xl sm:text-7xl">{t('checkoutTitle')}</h1>
-      <form onSubmit={submit} noValidate className="grid gap-12 lg:grid-cols-12">
+      <form ref={formRef} onSubmit={submit} noValidate className="grid gap-12 lg:grid-cols-12">
         <div className="space-y-12 lg:col-span-7">
           <fieldset>
             <Legend number="01">{t('yourDetails')}</Legend>

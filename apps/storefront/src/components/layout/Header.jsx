@@ -1,5 +1,5 @@
 import { m } from 'framer-motion';
-import { Search, ShoppingBag, X } from 'lucide-react';
+import { Search, ShoppingBag, User, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink, useLocation } from 'react-router';
@@ -116,6 +116,9 @@ export function Header({ settings, lang }) {
           </nav>
           <Link to={`/${lang}/recherche`} className={`${ICON} max-sm:hidden`} aria-label={t('search')}>
             <Search size={20} strokeWidth={1.25} />
+          </Link>
+          <Link to={`/${lang}/compte`} className={`${ICON} max-sm:hidden`} aria-label={t('account')}>
+            <User size={20} strokeWidth={1.5} />
           </Link>
           <button
             type="button"

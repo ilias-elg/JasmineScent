@@ -1,6 +1,7 @@
 import { RootLayout } from '../components/layout/RootLayout.jsx';
 import { ACTIVE_LOCALES, localeFromPath } from '../i18n/index.js';
 import { load } from '../lib/api.js';
+import { Account } from './Account.jsx';
 import { Cart } from './Cart.jsx';
 import { Checkout } from './Checkout.jsx';
 import { Confirmation } from './Confirmation.jsx';
@@ -49,6 +50,7 @@ const pages = (lang) => [
     Component: Product,
     handle: { meta: productMeta },
   },
+  personal(lang, 'compte', Account, 'Mon compte'),
   personal(lang, 'panier', Cart, 'Panier'),
   personal(lang, 'commande', Checkout, 'Commande'),
   personal(lang, 'commande/confirmation', Confirmation, 'Confirmation'),

@@ -183,5 +183,25 @@
   "thanks": "Merci, votre commande est enregistrée.",
   "noReceipt": "Aucune commande récente.",
   "orderNumber": "Commande",
-  "confirmationText": "Nous vous contacterons au {{phone}} pour la confirmer."
+  "confirmationText": "Nous vous contacterons au {{phone}} pour la confirmer.",
+  "signInText": "Connectez-vous pour retrouver vos commandes et commander plus vite. Aucun compte n’est nécessaire pour acheter.",
+  "continueWithGoogle": "Continuer avec Google",
+  "signInFailed": "La connexion n’a pas abouti. Réessayez.",
+  "signInUnavailable": "La connexion n’est pas encore activée sur cette boutique.",
+  "signOut": "Se déconnecter",
+  "myOrders": "Mes commandes",
+  "noOrders": "Aucune commande pour le moment.",
+  "myDetails": "Mes informations",
+  "save": "Enregistrer",
+  "saved": "C’est enregistré.",
+  "saveFailed": "L’enregistrement a échoué.",
+  "orderStatus": {
+    "pending": "En attente",
+    "confirmed": "Confirmée",
+    "preparing": "En préparation",
+    "shipped": "Expédiée",
+    "delivered": "Livrée",
+    "cancelled": "Annulée",
+    "returned": "Retournée"
+  }
 }

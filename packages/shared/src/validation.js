@@ -60,6 +60,14 @@ export const contactSchema = z.strictObject({
   message: text(5, 2000),
 });
 
+/** What a signed-in customer may change about themselves. Email and role come from sign-in only. */
+export const profileSchema = z.strictObject({
+  name: text(2, 100),
+  phone: z.union([z.literal(''), moroccanPhoneSchema]),
+  city: text(0, 80),
+  address: text(0, 300),
+});
+
 export const newsletterSchema = z.strictObject({ email });
 
 // Query strings: a filter may be written "a,b" or repeated (?brand=a&brand=b).

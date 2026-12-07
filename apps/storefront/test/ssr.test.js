@@ -87,6 +87,14 @@ test('catalog and product pages are rendered with their data', async () => {
   assert.equal((await page('/fr/collections?gender=nope')).res.status, 404);
 });
 
+test("a shopper's own pages render and are never indexed", async () => {
+  for (const path of ['/fr/panier', '/fr/commande', '/fr/commande/confirmation', '/fr/compte']) {
+    const { res, html } = await page(path);
+    assert.equal(res.status, 200, path);
+    assert.match(html, /name="robots" content="noindex"/, path);
+  }
+});
+
 test('missing pages are real 404s and are not indexed', async () => {
   for (const path of ['/fr/nope', '/nope', '/de']) {
     const { res, html } = await page(path);

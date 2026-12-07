@@ -135,6 +135,9 @@ export function createPreviewApi(data) {
   /** Returns the answer to a GET, or null when there is none. */
   function answer(path, params = {}) {
     if (data.pages[path]) return data.pages[path];
+    // Nobody can sign in to a preview.
+    if (path === '/auth/me') return { user: null };
+    if (path === '/auth/providers') return { google: false };
     if (path === '/products') return products(params);
     if (path === '/products/facets') return facets(params);
     const [, kind, slug] = path.split('/');
