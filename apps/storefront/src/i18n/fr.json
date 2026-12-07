@@ -1,0 +1,19 @@
+{
+  "skipToContent": "Aller au contenu",
+  "menu": "Menu",
+  "openMenu": "Ouvrir le menu",
+  "closeMenu": "Fermer le menu",
+  "mainNavigation": "Navigation principale",
+  "search": "Rechercher",
+  "account": "Mon compte",
+  "cart": "Panier",
+  "information": "Informations",
+  "contact": "Contact",
+  "follow": "Nous suivre",
+  "announcements": "Annonces",
+  "notFoundTitle": "Page introuvable",
+  "notFoundText": "La page que vous cherchez n’existe pas ou a été déplacée.",
+  "errorTitle": "Un instant",
+  "errorText": "La boutique est momentanément indisponible. Réessayez dans quelques minutes.",
+  "backHome": "Retour à l’accueil"
+}

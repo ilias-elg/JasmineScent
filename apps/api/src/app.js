@@ -25,7 +25,7 @@ export function createApp(env) {
   const seedImages = path.join(API_ROOT, 'seed-images');
   if (existsSync(seedImages)) app.use('/api/media/seed', express.static(seedImages, { maxAge: '1d' }));
 
-  app.use('/api', apiLimiter(), createApiRouter());
+  app.use('/api', apiLimiter(env.SSR_SECRET), createApiRouter());
   app.use(notFound);
   app.use(errorHandler);
   return app;

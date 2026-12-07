@@ -12,6 +12,12 @@ export const sampleSettings = {
     deliveryEstimate: fr(`${SAMPLE} Livraison en 2 à 4 jours partout au Maroc`),
   },
   payments: { codEnabled: true, onlineEnabled: false },
+  navigation: [
+    ['Femme', 'parfums-femme'],
+    ['Homme', 'parfums-homme'],
+    ['Miniatures', 'miniatures'],
+    ['Packs', 'packs-pour-femme'],
+  ].map(([label, slug]) => ({ label: fr(label), href: `/fr/collections/${slug}` })),
   announcement: {
     enabled: true,
     messages: [fr(`${SAMPLE} Livraison partout au Maroc, paiement à la livraison`)],

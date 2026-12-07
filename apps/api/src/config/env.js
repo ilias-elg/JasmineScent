@@ -24,6 +24,7 @@ const schema = z.object({
   BACKEND_URL: url('http://localhost:4000'),
   JWT_SECRET: optional,
   SESSION_SECRET: optional,
+  SSR_SECRET: optional,
   GOOGLE_CLIENT_ID: optional,
   GOOGLE_CLIENT_SECRET: optional,
   GOOGLE_CALLBACK_URL: optional,

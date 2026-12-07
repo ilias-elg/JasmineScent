@@ -5,7 +5,14 @@ export default [
   { ignores: ['**/node_modules/**', '**/dist/**', 'apps/api/.data/**', 'apps/api/seed-images/**'] },
   js.configs.recommended,
   {
-    languageOptions: { ecmaVersion: 'latest', sourceType: 'module', globals: { ...globals.node } },
+    files: ['**/*.{js,jsx}'],
+    languageOptions: {
+      ecmaVersion: 'latest',
+      sourceType: 'module',
+      globals: { ...globals.node },
+      parserOptions: { ecmaFeatures: { jsx: true } },
+    },
     rules: { 'no-unused-vars': ['error', { argsIgnorePattern: '^_' }] },
   },
+  { files: ['apps/storefront/src/**/*.{js,jsx}'], languageOptions: { globals: { ...globals.browser } } },
 ];

@@ -7,12 +7,7 @@ import {
   listProductFacets,
   listProducts,
 } from '../controllers/catalog.controller.js';
-
-// Short shared caching: an edit in the admin shows up within minutes.
-function publicCache(_req, res, next) {
-  res.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
-  next();
-}
+import { publicCache } from '../middleware/cache.js';
 
 export function createCatalogRouter() {
   const router = Router();

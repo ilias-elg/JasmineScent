@@ -3,7 +3,7 @@
 Perfume and decant store for Morocco. French by default, prices in dirhams (DH), cash on delivery.
 
 ```
-apps/storefront   customer site (React + Vite SSR)      milestone 4+
+apps/storefront   customer site (React + Vite SSR)
 apps/admin        CMS (separate app)                    milestone 9+
 apps/api          Express + Mongoose API
 packages/shared   validation, enums, money and phone helpers
@@ -11,11 +11,12 @@ packages/shared   validation, enums, money and phone helpers
 
 ## Run locally
 
-Requires Node 22 or newer.
+Requires Node 22.22 or newer.
 
 ```
 npm install
-npm run dev:api
+npm run dev:api          # terminal 1: API on http://localhost:4000
+npm run dev:storefront   # terminal 2: site on http://localhost:5173
 ```
 
 With no `.env`, the API starts a throwaway in-memory MongoDB seeded with the catalog (the first run

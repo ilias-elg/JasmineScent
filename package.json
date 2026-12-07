@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=22.22.0"
   },
   "workspaces": [
     "packages/*",
@@ -12,6 +12,8 @@
   ],
   "scripts": {
     "dev:api": "npm run dev -w @jasmina/api",
+    "dev:storefront": "npm run dev -w @jasmina/storefront",
+    "build": "npm run build --workspaces --if-present",
     "db:dev": "npm run db:dev -w @jasmina/api",
     "import:catalog": "npm run import:catalog -w @jasmina/api",
     "seed": "npm run seed -w @jasmina/api",

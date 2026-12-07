@@ -168,3 +168,19 @@ test('brands, categories and collections', async () => {
   await get('/collections/miniatures', 404);
   assert.equal((await get('/products?collection=miniatures')).total, 0);
 });
+
+test('store settings and published content', async () => {
+  const settings = await get('/settings');
+  assert.equal(settings.storeName, 'Jasmina Scent');
+  assert.equal(settings.navigation.length, 4);
+  assert.deepEqual(
+    settings.pages.map((p) => p.slug),
+    ['about', 'contact'],
+  );
+  assert.ok(!JSON.stringify(settings).includes('needsConfirmation'));
+
+  const home = await get('/content/home');
+  assert.equal(home.sections.length, 13);
+  assert.equal(home.sections[0].type, 'hero');
+  await get('/content/page:privacy', 404);
+});

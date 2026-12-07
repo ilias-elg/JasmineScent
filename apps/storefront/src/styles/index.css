@@ -1,0 +1,63 @@
+@import '@fontsource/cormorant-garamond/latin-300.css';
+@import '@fontsource/cormorant-garamond/latin-300-italic.css';
+@import '@fontsource/cormorant-garamond/latin-400.css';
+@import '@fontsource/jost/latin-300.css';
+@import '@fontsource/jost/latin-400.css';
+@import 'tailwindcss';
+
+/* "Maison" tokens */
+@theme {
+  --color-ivory: #f7f4ee;
+  --color-beige: #e9e1d5;
+  --color-champagne: #d8c6a0;
+  --color-gold: #b49a6a;
+  /* Gold dark enough for small text on ivory and beige. */
+  --color-gold-ink: #75603a;
+  --color-charcoal: #171715;
+  --color-smoke: #55534d;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Jost', 'Futura', system-ui, sans-serif;
+
+  --radius-xs: 2px;
+}
+
+@layer base {
+  body {
+    @apply bg-ivory font-sans font-light text-charcoal antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-light;
+    text-wrap: balance;
+  }
+  ::selection {
+    background: var(--color-champagne);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold-ink);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Small capitals label, widely spaced */
+  .label {
+    @apply text-[0.72rem] font-normal tracking-[0.22em] uppercase;
+  }
+  .container-maison {
+    @apply mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-14;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

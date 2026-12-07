@@ -32,6 +32,8 @@ const schema = new Schema(
       codEnabled: { type: Boolean, default: true },
       onlineEnabled: { type: Boolean, default: false },
     },
+    /** Main menu, in order. */
+    navigation: [{ _id: false, label: localized({ maxlength: 60 }), href: { type: String, required: true } }],
     announcement: {
       enabled: { type: Boolean, default: false },
       messages: [localized({ maxlength: 200 })],
