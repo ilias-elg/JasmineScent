@@ -2,8 +2,9 @@ import { useTranslation } from 'react-i18next';
 import { Reveal } from './Reveal.jsx';
 
 const TONES = {
-  ivory: 'bg-ivory text-charcoal',
-  beige: 'bg-beige text-charcoal',
+  // Light pages are see-through, so the sparks behind the shop show on them.
+  ivory: 'text-charcoal',
+  beige: 'bg-beige/55 text-charcoal',
   charcoal: 'bg-charcoal text-ivory',
 };
 

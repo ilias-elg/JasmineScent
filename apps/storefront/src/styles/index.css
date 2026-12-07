@@ -86,17 +86,7 @@
 
 /* Light effects */
 @layer components {
-  /* Faint grid and a glow that breathes, on the dark spreads. */
-  .fx-night::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgb(244 194 194 / 0.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(244 194 194 / 0.07) 1px, transparent 1px);
-    background-size: 64px 64px;
-    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
-  }
+  /* A glow that breathes, on the dark spreads. */
   .fx-night::after {
     content: '';
     position: absolute;
@@ -107,6 +97,12 @@
       rgb(183 110 121 / 0.08) 40%,
       transparent 70%
     );
+    animation: breathe 6s ease-in-out infinite alternate;
+  }
+  .fx-page-glow {
+    background:
+      radial-gradient(ellipse at 15% 20%, rgb(244 194 194 / 0.35), transparent 55%),
+      radial-gradient(ellipse at 85% 75%, rgb(232 160 180 / 0.25), transparent 55%);
     animation: breathe 6s ease-in-out infinite alternate;
   }
   .fx-title {

@@ -5,6 +5,7 @@ import { localeFromPath } from '../../i18n/index.js';
 import { useSmoothScroll } from '../../lib/effects.js';
 import { applyHead, buildHead } from '../../lib/head.js';
 import { CartDrawer } from '../cart/CartDrawer.jsx';
+import { PageSky } from '../fx/ParticleField.jsx';
 import { Announcement } from './Announcement.jsx';
 import { Footer } from './Footer.jsx';
 import { Header } from './Header.jsx';
@@ -44,6 +45,7 @@ function Shell({ settings, children }) {
       </main>
       <Footer settings={settings} lang={lang} />
       <CartDrawer lang={lang} />
+      <PageSky />
     </div>
   );
 }

@@ -28,7 +28,7 @@ export function Footer({ settings, lang }) {
   const hasContact = Boolean(contact.email || contact.phone || whatsapp);
 
   return (
-    <footer className="overflow-hidden border-t border-charcoal/30 bg-beige">
+    <footer className="overflow-hidden border-t border-charcoal/30 bg-beige/55">
       <div className="container-maison grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-4">
         <p className="max-w-xs font-display text-2xl italic">{shipping.deliveryEstimate}</p>
         <Column title={t('menu')}>

@@ -1,5 +1,5 @@
 // A cloud of glowing rosé particles on a 2D canvas. The server sends an empty canvas; drawing starts in
-// the browser, stops when it scrolls away, and stays still for people who ask for reduced motion.
+// the browser, stops when it scrolls away, and does not move for people who ask for reduced motion.
 import { useEffect, useRef } from 'react';
 
 // Small ones are nearly white and hot, large ones a deep rose.
@@ -9,6 +9,15 @@ const TONES = [
   ['244,194,194', '232,160,180'],
   ['232,160,180', '183,110,121'],
   ['183,110,121', '122,58,78'],
+];
+
+// Behind the light pages: deeper pinks, which show on ivory and beige.
+const PAGE_TONES = [
+  ['255,236,232', '232,160,180'],
+  ['244,194,194', '214,130,150'],
+  ['232,160,180', '183,110,121'],
+  ['214,130,150', '183,110,121'],
+  ['183,110,121', '150,80,98'],
 ];
 
 function sprite([core, edge]) {
@@ -27,8 +36,11 @@ function sprite([core, edge]) {
 
 const between = (min, max) => min + Math.random() * (max - min);
 
-/** `drift`: a slowly turning sphere seen from inside. `rise`: sparks floating upwards. */
-export function ParticleField({ variant = 'drift', className = '' }) {
+/**
+ * `drift`: a slowly turning sphere seen from inside. `rise`: sparks floating upwards.
+ * `page`: one fixed canvas behind the whole shop, sparse and soft so that text stays easy to read.
+ */
+export function ParticleField({ variant = 'drift', page = false }) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -37,8 +49,9 @@ export function ParticleField({ variant = 'drift', className = '' }) {
     if (!context) return undefined;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const small = window.innerWidth < 768;
-    const sprites = TONES.map(sprite);
-    const count = variant === 'rise' ? (small ? 35 : 80) : small ? 260 : 700;
+    const sprites = (page ? PAGE_TONES : TONES).map(sprite);
+    const [onSmall, onLarge] = variant === 'rise' ? [35, 80] : page ? [110, 320] : [260, 700];
+    const count = small ? onSmall : onLarge;
     const rising = () => ({ x: Math.random(), y: Math.random(), speed: between(0.0006, 0.002) });
     const orbiting = () => {
       const radius = between(0.35, 1.25);
@@ -61,7 +74,7 @@ export function ParticleField({ variant = 'drift', className = '' }) {
     });
 
     // A few large, soft orbs floating in front.
-    const orbs = Array.from({ length: small ? 4 : 9 }, () => ({
+    const orbs = Array.from({ length: small ? 3 : 7 }, () => ({
       x: Math.random(),
       y: Math.random(),
       size: between(50, 130),
@@ -82,7 +95,8 @@ export function ParticleField({ variant = 'drift', className = '' }) {
 
     function draw() {
       context.clearRect(0, 0, width, height);
-      context.globalCompositeOperation = 'lighter';
+      // Adding light would vanish on ivory, so the page backdrop paints normally.
+      context.globalCompositeOperation = page ? 'source-over' : 'lighter';
       pointer.easedX += (pointer.x - pointer.easedX) * 0.06;
       pointer.easedY += (pointer.y - pointer.easedY) * 0.06;
 
@@ -103,7 +117,7 @@ export function ParticleField({ variant = 'drift', className = '' }) {
           orb.x * width + Math.sin(time * 1.4 + orb.phase) * 60 + pointer.easedX * orb.size * 0.3,
           orb.y * height + Math.cos(time + orb.phase) * 45 + pointer.easedY * orb.size * 0.3,
           orb.size,
-          0.75,
+          page ? 0.4 : 0.75,
         );
       }
 
@@ -171,22 +185,32 @@ export function ParticleField({ variant = 'drift', className = '' }) {
       watch.disconnect();
       window.removeEventListener('pointermove', move);
     };
-  }, [variant]);
+  }, [variant, page]);
 
   return (
     <canvas
       ref={ref}
       aria-hidden="true"
-      className={`pointer-events-none absolute inset-0 size-full ${className}`}
+      className={`pointer-events-none inset-0 size-full ${page ? 'fixed -z-10 opacity-70' : 'absolute'}`}
     />
   );
 }
 
-/** The dark backdrop: faint grid, a breathing rose glow, and the particles. */
-export function NightSky(props) {
+/** The glow and sparks of the dark spreads, which are opaque and so carry their own. */
+export function NightSky({ variant }) {
   return (
     <div aria-hidden="true" className="fx-night pointer-events-none absolute inset-0 overflow-hidden">
-      <ParticleField {...props} />
+      <ParticleField variant={variant} />
     </div>
+  );
+}
+
+/** The backdrop of every page: a soft rose glow and drifting sparks. */
+export function PageSky() {
+  return (
+    <>
+      <div aria-hidden="true" className="fx-page-glow pointer-events-none fixed inset-0 -z-10" />
+      <ParticleField page />
+    </>
   );
 }
