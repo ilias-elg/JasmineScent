@@ -7,6 +7,10 @@ const LINKS = [
   ['/commandes', 'Commandes'],
   ['/produits', 'Produits'],
   ['/clients', 'Clients'],
+  ['/contenu', 'Contenu'],
+  ['/codes-promo', 'Codes promo'],
+  ['/messages', 'Messages'],
+  ['/reglages', 'Réglages'],
 ];
 
 function SignIn({ user, onSignOut }) {

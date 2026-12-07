@@ -173,3 +173,71 @@ test('without an image service, pictures are kept locally, except in production'
   assert.deepEqual(Buffer.from(await served.arrayBuffer()), png);
   assert.throws(() => signUpload({ NODE_ENV: 'production' }), { code: 'uploads_unavailable' });
 });
+
+test('settings round-trip, and a changed sample value stops being flagged', async () => {
+  const [, first] = await call('/admin/settings');
+  assert.ok(first.needsConfirmation.includes('shipping.defaultFeeCents'));
+  const settings = structuredClone(first.settings);
+  settings.shipping.defaultFeeCents = 4000;
+  const [status, saved] = await call('/admin/settings', { method: 'PUT', body: settings });
+  assert.equal(status, 200);
+  assert.deepEqual(saved.settings, settings);
+  assert.deepEqual(
+    saved.needsConfirmation,
+    first.needsConfirmation.filter((path) => path !== 'shipping.defaultFeeCents'),
+  );
+  const [, shop] = await call('/settings', { cookie: null });
+  assert.equal(shop.shipping.defaultFeeCents, 4000);
+  settings.navigation = [{ label: { fr: 'x' }, href: 'javascript:alert(1)' }];
+  assert.equal((await call('/admin/settings', { method: 'PUT', body: settings }))[0], 400);
+});
+
+test('every seeded page can be saved back unchanged, and new pages published', async () => {
+  const [, list] = await call('/admin/content');
+  for (const { key } of list.items) {
+    const [, content] = await call(`/admin/content/${key}`);
+    const body = { ...content };
+    delete body.key;
+    const [status, saved] = await call(`/admin/content/${key}`, { method: 'PUT', body });
+    assert.equal(status, 200, `${key}: ${JSON.stringify(saved)}`);
+    assert.deepEqual(
+      saved.sections.map((s) => [s.type, s.title.fr, Object.keys(s.data)]),
+      content.sections.map((s) => [s.type, s.title.fr, Object.keys(s.data)]),
+    );
+    // Saving again changes nothing more.
+    delete saved.key;
+    const [, again] = await call(`/admin/content/${key}`, { method: 'PUT', body: saved });
+    assert.deepEqual(again, { key, ...saved }, key);
+  }
+  const page = {
+    title: { fr: 'Guide' },
+    body: { fr: 'Texte' },
+    published: true,
+    seo: { title: {}, description: {}, ogImage: '', noindex: false },
+  };
+  assert.equal((await call('/admin/content/page:guide', { method: 'PUT', body: page }))[0], 200);
+  assert.equal((await call('/content/page:guide', { cookie: null }))[1].body, 'Texte');
+  assert.equal((await call('/admin/content/Autre', { method: 'PUT', body: page }))[0], 400);
+});
+
+test('discount codes are created, refused twice and switched off', async () => {
+  const body = {
+    code: 'bienvenue',
+    type: 'percent',
+    value: 10,
+    minSubtotalCents: 0,
+    startsAt: null,
+    endsAt: null,
+    maxUses: null,
+    active: true,
+  };
+  const [status, coupon] = await call('/admin/coupons', { method: 'POST', body });
+  assert.deepEqual([status, coupon.code, coupon.usedCount], [201, 'BIENVENUE', 0]);
+  assert.equal((await call('/admin/coupons', { method: 'POST', body }))[0], 409);
+  const off = await call(`/admin/coupons/${coupon.id}`, { method: 'PUT', body: { ...body, active: false } });
+  assert.equal(off[1].active, false);
+  assert.equal(
+    (await call('/admin/coupons', { method: 'POST', body: { ...body, code: 'TROP', value: 150 } }))[0],
+    400,
+  );
+});
