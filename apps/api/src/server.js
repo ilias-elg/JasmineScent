@@ -18,6 +18,12 @@ async function main() {
   }
   await connectDb(uri);
   logger.info('MongoDB connected');
+  if (memory) {
+    const { loadCatalog } = await import('./services/catalog/loadCatalog.js');
+    const { seedDatabase } = await import('./services/catalog/seedDatabase.js');
+    const created = await seedDatabase(await loadCatalog());
+    logger.info(`Seeded the throwaway database with ${created.products} products`);
+  }
 
   const server = createApp(env).listen(env.PORT, (error) => {
     if (error) throw error;

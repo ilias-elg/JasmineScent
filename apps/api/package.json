@@ -7,6 +7,8 @@
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
     "db:dev": "node scripts/dev-db.js",
+    "import:catalog": "node scripts/import-shopify.js",
+    "seed": "node scripts/seed.js",
     "test": "node --test --test-concurrency=1"
   },
   "dependencies": {
