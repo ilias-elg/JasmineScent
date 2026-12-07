@@ -1,0 +1,202 @@
+{
+  "/settings": {
+    "storeName": "Jasmina Scent",
+    "contact": {
+      "email": "",
+      "phone": "",
+      "whatsapp": "",
+      "address": ""
+    },
+    "social": {
+      "instagram": "",
+      "facebook": "",
+      "tiktok": ""
+    },
+    "navigation": [
+      {
+        "label": "Femme",
+        "href": "/fr/collections/parfums-femme"
+      },
+      {
+        "label": "Homme",
+        "href": "/fr/collections/parfums-homme"
+      },
+      {
+        "label": "Miniatures",
+        "href": "/fr/collections/miniatures"
+      },
+      {
+        "label": "Packs",
+        "href": "/fr/collections/packs-pour-femme"
+      }
+    ],
+    "announcements": ["[Exemple à confirmer] Livraison partout au Maroc, paiement à la livraison"],
+    "shipping": {
+      "defaultFeeCents": 3500,
+      "freeThresholdCents": null,
+      "cityFees": [],
+      "deliveryEstimate": "[Exemple à confirmer] Livraison en 2 à 4 jours partout au Maroc"
+    },
+    "payments": {
+      "cod": true,
+      "online": false
+    },
+    "seo": {
+      "titleTemplate": "%s | Jasmina Scent",
+      "defaultTitle": "Jasmina Scent | Décants et miniatures de parfums au Maroc",
+      "defaultDescription": "[Exemple à confirmer] Décants et miniatures de parfums, livrés partout au Maroc.",
+      "ogImage": null,
+      "googleVerification": "",
+      "bingVerification": ""
+    },
+    "pages": [
+      {
+        "slug": "about",
+        "title": "À propos"
+      },
+      {
+        "slug": "contact",
+        "title": "Contact"
+      }
+    ]
+  },
+  "/content/home": {
+    "key": "home",
+    "title": "Accueil",
+    "body": "",
+    "sections": [
+      {
+        "type": "hero",
+        "eyebrow": "",
+        "title": "Le parfum, à votre mesure",
+        "text": "",
+        "ctaLabel": "Découvrir",
+        "ctaHref": "/fr/collections",
+        "data": {}
+      },
+      {
+        "type": "marquee",
+        "eyebrow": "",
+        "title": "",
+        "text": "",
+        "ctaLabel": "",
+        "ctaHref": "",
+        "data": {}
+      },
+      {
+        "type": "collections",
+        "eyebrow": "N°01",
+        "title": "Collections",
+        "text": "",
+        "ctaLabel": "",
+        "ctaHref": "",
+        "data": {}
+      },
+      {
+        "type": "featured",
+        "eyebrow": "",
+        "title": "La sélection",
+        "text": "",
+        "ctaLabel": "",
+        "ctaHref": "",
+        "data": {}
+      },
+      {
+        "type": "bestsellers",
+        "eyebrow": "",
+        "title": "Les plus demandés",
+        "text": "",
+        "ctaLabel": "",
+        "ctaHref": "",
+        "data": {}
+      },
+      {
+        "type": "women",
+        "eyebrow": "",
+        "title": "Pour elle",
+        "text": "",
+        "ctaLabel": "",
+        "ctaHref": "",
+        "data": {
+          "collection": "parfums-femme"
+        }
+      },
+      {
+        "type": "men",
+        "eyebrow": "",
+        "title": "Pour lui",
+        "text": "",
+        "ctaLabel": "",
+        "ctaHref": "",
+        "data": {
+          "collection": "parfums-homme"
+        }
+      },
+      {
+        "type": "families",
+        "eyebrow": "",
+        "title": "Explorer par famille olfactive",
+        "text": "",
+        "ctaLabel": "",
+        "ctaHref": "",
+        "data": {}
+      },
+      {
+        "type": "miniatures",
+        "eyebrow": "",
+        "title": "Miniatures authentiques",
+        "text": "",
+        "ctaLabel": "",
+        "ctaHref": "",
+        "data": {
+          "collection": "miniatures"
+        }
+      },
+      {
+        "type": "story",
+        "eyebrow": "",
+        "title": "Notre maison",
+        "text": "[Exemple à confirmer] Racontez ici l’histoire de la boutique.",
+        "ctaLabel": "",
+        "ctaHref": "",
+        "data": {}
+      },
+      {
+        "type": "why_us",
+        "eyebrow": "",
+        "title": "Pourquoi nous choisir",
+        "text": "",
+        "ctaLabel": "",
+        "ctaHref": "",
+        "data": {
+          "items": []
+        }
+      },
+      {
+        "type": "decant_guide",
+        "eyebrow": "",
+        "title": "Quel format choisir ?",
+        "text": "[Exemple à confirmer] Guide des formats 5, 10 et 20 ml.",
+        "ctaLabel": "",
+        "ctaHref": "",
+        "data": {}
+      },
+      {
+        "type": "newsletter",
+        "eyebrow": "",
+        "title": "Recevoir les nouveautés",
+        "text": "",
+        "ctaLabel": "",
+        "ctaHref": "",
+        "data": {}
+      }
+    ],
+    "faq": [],
+    "seo": {
+      "title": "",
+      "description": "",
+      "ogImage": null,
+      "noindex": false
+    }
+  }
+}

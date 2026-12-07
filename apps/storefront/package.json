@@ -7,7 +7,9 @@
     "dev": "node server.js",
     "build": "vite build --outDir dist/client && vite build --ssr src/entry-server.jsx --outDir dist/server",
     "start": "node server.js --prod",
-    "test": "npm run build && node --test --test-concurrency=1"
+    "test": "npm run build && node --test --test-concurrency=1",
+    "snapshot": "node scripts/snapshot.js",
+    "build:vercel": "node scripts/build-vercel.js"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.1",

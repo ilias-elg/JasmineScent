@@ -8,6 +8,12 @@ export const api = axios.create({
   ...(server && process.env.SSR_SECRET && { headers: { 'x-ssr-secret': process.env.SSR_SECRET } }),
 });
 
+// A hosted preview without an API supplies its own answers (see hosting/handler.js).
+api.interceptors.request.use((config) => {
+  if (server && globalThis.__API_ADAPTER__) config.adapter = globalThis.__API_ADAPTER__;
+  return config;
+});
+
 /** For route loaders: turns API failures into route errors with a meaningful HTTP status. */
 export async function load(path, { request, params } = {}) {
   try {
