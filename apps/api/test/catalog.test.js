@@ -180,7 +180,42 @@ test('store settings and published content', async () => {
   assert.ok(!JSON.stringify(settings).includes('needsConfirmation'));
 
   const home = await get('/content/home');
-  assert.equal(home.sections.length, 13);
+  assert.equal(home.sections.length, 14);
   assert.equal(home.sections[0].type, 'hero');
   await get('/content/page:privacy', 404);
+});
+
+test('the home page arrives with the catalog data each section shows', async () => {
+  await Collection.updateOne({ slug: 'miniatures' }, { active: true });
+  const { sections } = await get('/home');
+  const by = Object.fromEntries(sections.map((s) => [s.type, s]));
+  assert.equal(sections[0].type, 'hero');
+  assert.match(by.hero.image.url, /miniatures/);
+  assert.equal(by.hero.data.season, 'Hiver 2026');
+  assert.equal(by.decant_guide.data.items[0].title, 'Découvrir');
+  assert.ok(by.marquee.brands.length > 10);
+  assert.equal(by.featured.products.length, 4);
+  assert.ok(by.women.products.every((p) => p.inStock));
+  assert.ok(by.families.families.every((f) => f.count > 0));
+  assert.equal(by.collections.collections.length, 5);
+  // Nothing sold yet and no testimonial written: neither section is shown.
+  assert.ok(!by.bestsellers && !by.testimonials);
+
+  await Product.updateOne({ slug: by.featured.products[0].slug }, { salesCount: 3 });
+  const after = (await get('/home')).sections.find((s) => s.type === 'bestsellers');
+  assert.equal(after.products.length, 1);
+});
+
+test('newsletter sign-up stores an address once and rejects bad input', async () => {
+  const post = (body) =>
+    fetch(`${base}/newsletter`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+  assert.equal((await post({ email: ' Lina@Example.com ' })).status, 201);
+  assert.equal((await post({ email: 'lina@example.com' })).status, 201);
+  assert.equal(await models.NewsletterSubscriber.countDocuments(), 1);
+  assert.equal((await post({ email: 'nope' })).status, 400);
+  assert.equal((await post({ email: 'a@b.com', admin: true })).status, 400);
 });

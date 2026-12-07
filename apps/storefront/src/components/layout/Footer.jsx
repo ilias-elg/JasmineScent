@@ -4,13 +4,13 @@ import { Link } from 'react-router';
 function Column({ title, children }) {
   return (
     <div>
-      <h2 className="label mb-5 font-sans text-champagne">{title}</h2>
-      <ul className="space-y-3 text-ivory/80">{children}</ul>
+      <h2 className="label mb-5 border-t border-charcoal/30 pt-3 font-sans text-gold-ink">{title}</h2>
+      <ul className="space-y-2 font-display text-2xl">{children}</ul>
     </div>
   );
 }
 
-const linkClass = 'transition-colors hover:text-champagne';
+const linkClass = 'break-words hover:italic';
 
 const External = ({ href, children }) => (
   <li>
@@ -28,14 +28,9 @@ export function Footer({ settings, lang }) {
   const hasContact = Boolean(contact.email || contact.phone || whatsapp);
 
   return (
-    <footer className="bg-charcoal text-ivory">
+    <footer className="overflow-hidden border-t border-charcoal/30 bg-beige">
       <div className="container-maison grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-4">
-        <div>
-          <p className="font-display text-4xl">{storeName}</p>
-          {shipping.deliveryEstimate && (
-            <p className="mt-4 max-w-xs text-ivory/70">{shipping.deliveryEstimate}</p>
-          )}
-        </div>
+        <p className="max-w-xs font-display text-2xl italic">{shipping.deliveryEstimate}</p>
         <Column title={t('menu')}>
           {navigation.map((item) => (
             <li key={item.href}>
@@ -81,7 +76,16 @@ export function Footer({ settings, lang }) {
           </Column>
         )}
       </div>
-      <div className="container-maison label border-t border-ivory/15 py-6 text-ivory/60">© {storeName}</div>
+      {/* The sign-off: the name as wide as the page. */}
+      <div className="container-maison">
+        <p
+          aria-hidden="true"
+          className="border-t border-charcoal pt-4 pb-8 text-center font-display text-[13.5vw] leading-[0.9] whitespace-nowrap italic min-[90rem]:text-[12rem]"
+        >
+          {storeName}
+        </p>
+        <p className="label border-t border-charcoal/30 py-5 text-smoke">© {storeName}</p>
+      </div>
     </footer>
   );
 }

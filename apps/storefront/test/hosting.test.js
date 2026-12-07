@@ -25,7 +25,7 @@ test('renders pages without an API and asks not to be indexed', async () => {
   const html = await res.text();
   assert.equal(res.status, 200);
   assert.match(res.headers.get('x-robots-tag'), /noindex/);
-  assert.match(html, /Le parfum, à votre mesure/);
+  assert.match(html, /Le parfum, à\s+votre mesure/);
   assert.match(html, /\/assets\/index-[\w-]+\.js/);
 });
 
@@ -33,6 +33,10 @@ test('redirects /, answers 404 and serves the data the browser asks for', async 
   const redirect = await fetch(`${base}/ssr?__path=/`, { redirect: 'manual' });
   assert.deepEqual([redirect.status, redirect.headers.get('location')], [302, '/fr']);
   assert.equal((await fetch(`${base}/ssr?__path=/fr/nope`)).status, 404);
-  const api = await fetch(`${base}/ssr?__path=/api/content/home&lang=fr`);
-  assert.equal((await api.json()).sections[0].type, 'hero');
+  const api = await fetch(`${base}/ssr?__path=/api/home&lang=fr`);
+  const home = await api.json();
+  assert.equal(home.sections[0].type, 'hero');
+  assert.match(home.sections[0].image.url, /^https:\/\/cdn\.shopify\.com\//);
+  const post = await fetch(`${base}/ssr?__path=/api/newsletter`, { method: 'POST' });
+  assert.equal((await post.json()).error.code, 'preview');
 });

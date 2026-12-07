@@ -29,6 +29,14 @@ export default async function handler(req, res) {
   }
   if (preview) res.setHeader('X-Robots-Tag', 'noindex, nofollow');
 
+  if (preview && url.pathname.startsWith('/api/') && req.method !== 'GET') {
+    // Nothing can be saved without a database.
+    res.statusCode = 503;
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.end(JSON.stringify({ error: { code: 'preview', message: 'Aperçu sans base de données' } }));
+    return;
+  }
+
   if (preview && url.pathname.startsWith('/api/')) {
     const body = data[url.pathname.slice('/api'.length)];
     res.statusCode = body ? 200 : 404;

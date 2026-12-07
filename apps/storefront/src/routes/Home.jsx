@@ -1,11 +1,18 @@
-import { useLoaderData } from 'react-router';
-import { Button } from '../components/ui/Button.jsx';
+import { useLoaderData, useLocation, useRouteLoaderData } from 'react-router';
+import { DecantGuide, Testimonials, WhyUs } from '../components/home/Columns.jsx';
+import { Families } from '../components/home/Families.jsx';
+import { Hero } from '../components/home/Hero.jsx';
+import { Collections, Faq } from '../components/home/Index.jsx';
+import { Marquee } from '../components/home/Marquee.jsx';
+import { Newsletter } from '../components/home/Newsletter.jsx';
+import { ProductChapter } from '../components/home/ProductChapter.jsx';
+import { Story } from '../components/home/Story.jsx';
 import { localeFromPath } from '../i18n/index.js';
 import { load } from '../lib/api.js';
 
 export async function homeLoader({ request }) {
   const lang = localeFromPath(new URL(request.url).pathname);
-  return load('/content/home', { request, params: { lang } });
+  return load('/home', { request, params: { lang } });
 }
 
 export function homeMeta(content, { settings, origin }) {
@@ -15,7 +22,7 @@ export function homeMeta(content, { settings, origin }) {
     title: content.seo.title || settings.seo.defaultTitle,
     absoluteTitle: true,
     description: content.seo.description,
-    image: content.seo.ogImage,
+    image: content.seo.ogImage || content.sections.find((s) => s.type === 'hero')?.image?.url,
     noindex: content.seo.noindex,
     jsonLd: [
       { ...site, '@type': 'Organization', ...(sameAs.length && { sameAs }) },
@@ -24,23 +31,39 @@ export function homeMeta(content, { settings, origin }) {
   };
 }
 
-// The opening section only. The full set of homepage sections is milestone 5.
+// Sections outside the chapter numbering.
+const COVER = { hero: Hero, marquee: Marquee, newsletter: Newsletter };
+const CHAPTERS = {
+  featured: ProductChapter,
+  bestsellers: ProductChapter,
+  women: ProductChapter,
+  men: ProductChapter,
+  miniatures: ProductChapter,
+  families: Families,
+  story: Story,
+  decant_guide: DecantGuide,
+  collections: Collections,
+  why_us: WhyUs,
+  testimonials: Testimonials,
+  faq: Faq,
+};
+
 export function Home() {
   const { sections } = useLoaderData();
-  const hero = sections.find((s) => s.type === 'hero');
-  if (!hero) return null;
-  return (
-    <section className="bg-beige">
-      <div className="container-maison flex min-h-[70vh] flex-col justify-center py-24">
-        {hero.eyebrow && <p className="label mb-6 text-gold-ink">{hero.eyebrow}</p>}
-        <h1 className="max-w-4xl text-6xl leading-[0.98] sm:text-8xl">{hero.title}</h1>
-        {hero.text && <p className="mt-8 max-w-lg text-lg text-smoke">{hero.text}</p>}
-        {hero.ctaLabel && hero.ctaHref && (
-          <Button to={hero.ctaHref} className="mt-10 self-start">
-            {hero.ctaLabel}
-          </Button>
-        )}
-      </div>
-    </section>
-  );
+  const { settings } = useRouteLoaderData('root');
+  const lang = localeFromPath(useLocation().pathname);
+  let number = 0;
+  let light = 0;
+  return sections.map((section) => {
+    const Cover = COVER[section.type];
+    if (Cover) {
+      return <Cover key={section.type} section={section} lang={lang} storeName={settings.storeName} />;
+    }
+    const Component = CHAPTERS[section.type];
+    if (!Component) return null;
+    number += 1;
+    // Pages alternate ivory and beige; the story is always the dark one.
+    const tone = section.type === 'story' ? 'charcoal' : ['ivory', 'beige'][light++ % 2];
+    return <Component key={section.type} section={section} lang={lang} number={number} tone={tone} />;
+  });
 }

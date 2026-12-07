@@ -1,30 +1,18 @@
 import { m } from 'framer-motion';
-import { Menu, Search, ShoppingBag, User, X } from 'lucide-react';
+import { Search, ShoppingBag, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink, useLocation } from 'react-router';
 
 const ICON = 'inline-flex size-11 items-center justify-center transition-colors hover:text-gold-ink';
+const WORDMARK = 'font-display leading-none italic tracking-tight whitespace-nowrap';
+const numeral = (i) => String(i + 1).padStart(2, '0');
 
-function NavItems({ items, className, itemClass }) {
-  return (
-    <ul className={className}>
-      {items.map((item) => (
-        <li key={item.href}>
-          <NavLink
-            to={item.href}
-            className={({ isActive }) => `${itemClass} ${isActive ? 'border-gold' : 'border-transparent'}`}
-          >
-            {item.label}
-          </NavLink>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/** Full-screen menu for small screens. A native dialog traps focus and closes on Escape. */
-function MobileMenu({ open, onClose, items, storeName }) {
+/**
+ * Full-screen contents page: the numbered sections in large serif, everything else beside them.
+ * A native dialog traps focus and closes on Escape.
+ */
+function Contents({ open, onClose, settings, lang }) {
   const { t } = useTranslation();
   const ref = useRef(null);
 
@@ -34,31 +22,57 @@ function MobileMenu({ open, onClose, items, storeName }) {
     if (!open && dialog.open) dialog.close();
   }, [open]);
 
+  const secondary = [
+    { href: `/${lang}/collections`, label: t('collections') },
+    ...settings.pages.map((page) => ({ href: `/${lang}/pages/${page.slug}`, label: page.title })),
+    { href: `/${lang}/recherche`, label: t('search') },
+    { href: `/${lang}/compte`, label: t('account') },
+    { href: `/${lang}/panier`, label: t('cart') },
+  ];
+
   return (
     <dialog
       ref={ref}
       onClose={onClose}
+      // Any link closes the menu, including the one for the page already open.
+      onClick={(event) => event.target.closest('a') && onClose()}
       aria-label={t('menu')}
-      className="m-0 h-dvh max-h-none w-full max-w-none bg-ivory p-0 text-charcoal"
+      className="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-charcoal p-0 text-ivory"
     >
       {open && (
         <m.div
-          initial={{ opacity: 0, y: -8 }}
+          initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="container-maison flex h-full flex-col"
+          className="container-maison flex min-h-full flex-col pb-10"
         >
-          <div className="flex h-20 items-center justify-between border-b border-gold/50">
-            <span className="font-display text-2xl">{storeName}</span>
-            <button type="button" className={ICON} onClick={onClose} aria-label={t('closeMenu')}>
-              <X strokeWidth={1.25} />
+          <div className="flex h-20 shrink-0 items-center justify-between border-b border-ivory/30 lg:h-24">
+            <span className={`${WORDMARK} text-3xl lg:text-5xl`}>{settings.storeName}</span>
+            <button type="button" className={`${ICON} -me-3`} onClick={onClose} aria-label={t('closeMenu')}>
+              <X strokeWidth={1} size={28} />
             </button>
           </div>
-          <nav aria-label={t('mainNavigation')}>
-            <NavItems
-              items={items}
-              className="divide-y divide-gold/30"
-              itemClass="block border-s-2 py-5 ps-3 font-display text-3xl"
-            />
+          <nav aria-label={t('index')} className="grid grow content-start gap-12 pt-8 lg:grid-cols-12">
+            <ol className="lg:col-span-8">
+              {settings.navigation.map((item, i) => (
+                <li key={item.href} className="border-b border-ivory/20">
+                  <Link to={item.href} className="flex items-baseline gap-5 py-4 hover:text-champagne">
+                    <span aria-hidden="true" className="label text-champagne">
+                      {numeral(i)}
+                    </span>
+                    <span className="font-display text-5xl hover:italic sm:text-7xl">{item.label}</span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+            <ul className="space-y-4 lg:col-span-3 lg:col-start-10 lg:pt-8">
+              {secondary.map((item) => (
+                <li key={item.href}>
+                  <Link to={item.href} className="font-display text-2xl hover:text-champagne">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </nav>
         </m.div>
       )}
@@ -73,47 +87,52 @@ export function Header({ settings, lang }) {
   useEffect(() => setOpen(false), [pathname]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-gold/40 bg-ivory/95 backdrop-blur-sm">
-      <div className="container-maison grid h-20 grid-cols-[1fr_auto_1fr] items-center gap-3">
-        <div className="flex items-center">
-          <button
-            type="button"
-            className={`${ICON} -ms-3 lg:hidden`}
-            onClick={() => setOpen(true)}
-            aria-label={t('openMenu')}
-            aria-expanded={open}
-          >
-            <Menu strokeWidth={1.25} />
-          </button>
-          <nav aria-label={t('mainNavigation')} className="hidden lg:block">
-            <NavItems
-              items={settings.navigation}
-              className="flex gap-8"
-              itemClass="label border-b py-2 hover:border-gold"
-            />
-          </nav>
-        </div>
-        <Link to={`/${lang}`} className="font-display text-[1.6rem] whitespace-nowrap sm:text-3xl">
+    <header className="sticky top-0 z-40 border-b border-charcoal/30 bg-ivory">
+      <div className="container-maison flex h-20 items-center justify-between gap-3 lg:h-24">
+        <Link to={`/${lang}`} className={`${WORDMARK} text-[2rem] sm:text-4xl lg:text-5xl`}>
           {settings.storeName}
         </Link>
-        <div className="-me-3 flex items-center justify-end">
-          <Link to={`/${lang}/recherche`} className={ICON} aria-label={t('search')}>
+        <div className="flex items-center">
+          <nav aria-label={t('mainNavigation')} className="me-4 hidden xl:block">
+            <ul className="flex gap-7">
+              {settings.navigation.map((item, i) => (
+                <li key={item.href}>
+                  <NavLink
+                    to={item.href}
+                    className={({ isActive }) =>
+                      `flex items-baseline gap-1.5 border-b py-1 hover:border-charcoal ${isActive ? 'border-charcoal' : 'border-transparent'}`
+                    }
+                  >
+                    <span aria-hidden="true" className="text-[0.65rem] text-gold-ink">
+                      {numeral(i)}
+                    </span>
+                    <span className="font-display text-xl italic">{item.label}</span>
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <Link to={`/${lang}/recherche`} className={`${ICON} max-sm:hidden`} aria-label={t('search')}>
             <Search size={20} strokeWidth={1.25} />
-          </Link>
-          <Link to={`/${lang}/compte`} className={`${ICON} max-sm:hidden`} aria-label={t('account')}>
-            <User size={20} strokeWidth={1.25} />
           </Link>
           <Link to={`/${lang}/panier`} className={ICON} aria-label={t('cart')}>
             <ShoppingBag size={20} strokeWidth={1.25} />
           </Link>
+          <button
+            type="button"
+            className="label -me-1 ms-2 inline-flex h-11 items-center gap-3 border-s border-charcoal/30 ps-4"
+            onClick={() => setOpen(true)}
+            aria-expanded={open}
+          >
+            {t('menu')}
+            <span aria-hidden="true" className="flex w-6 flex-col items-end gap-1.5">
+              <span className="h-px w-6 bg-charcoal" />
+              <span className="h-px w-4 bg-charcoal" />
+            </span>
+          </button>
         </div>
       </div>
-      <MobileMenu
-        open={open}
-        onClose={() => setOpen(false)}
-        items={settings.navigation}
-        storeName={settings.storeName}
-      />
+      <Contents open={open} onClose={() => setOpen(false)} settings={settings} lang={lang} />
     </header>
   );
 }

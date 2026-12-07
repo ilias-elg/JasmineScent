@@ -30,7 +30,9 @@
         "href": "/fr/collections/packs-pour-femme"
       }
     ],
-    "announcements": ["[Exemple à confirmer] Livraison partout au Maroc, paiement à la livraison"],
+    "announcements": [
+      "[Exemple à confirmer] Livraison partout au Maroc, paiement à la livraison"
+    ],
     "shipping": {
       "defaultFeeCents": 3500,
       "freeThresholdCents": null,
@@ -60,19 +62,24 @@
       }
     ]
   },
-  "/content/home": {
-    "key": "home",
-    "title": "Accueil",
-    "body": "",
+  "/home": {
     "sections": [
       {
         "type": "hero",
-        "eyebrow": "",
-        "title": "Le parfum, à votre mesure",
-        "text": "",
-        "ctaLabel": "Découvrir",
+        "eyebrow": "N°01",
+        "title": "Le parfum, à votre mesure",
+        "text": "[Exemple à confirmer] Des formats choisis pour essayer avant d’adopter.",
+        "ctaLabel": "Feuilleter la collection",
         "ctaHref": "/fr/collections",
-        "data": {}
+        "data": {
+          "collection": "miniatures",
+          "season": "Hiver 2026",
+          "caption": "Le numéro des miniatures"
+        },
+        "image": {
+          "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/collections/rn-image_picker_lib_temp_7e32b9d0-4584-4779-beb3-63370f8918dd.jpg?v=1787910191",
+          "alt": "Miniatures authentiques"
+        }
       },
       {
         "type": "marquee",
@@ -81,56 +88,376 @@
         "text": "",
         "ctaLabel": "",
         "ctaHref": "",
-        "data": {}
-      },
-      {
-        "type": "collections",
-        "eyebrow": "N°01",
-        "title": "Collections",
-        "text": "",
-        "ctaLabel": "",
-        "ctaHref": "",
-        "data": {}
+        "data": {},
+        "brands": [
+          {
+            "name": "Afnan",
+            "slug": "afnan"
+          },
+          {
+            "name": "Azzaro",
+            "slug": "azzaro"
+          },
+          {
+            "name": "Burberry",
+            "slug": "burberry"
+          },
+          {
+            "name": "Carolina Herrera",
+            "slug": "carolina-herrera"
+          },
+          {
+            "name": "Chanel",
+            "slug": "chanel"
+          },
+          {
+            "name": "Dior",
+            "slug": "dior"
+          },
+          {
+            "name": "Dolce&Gabbana",
+            "slug": "dolce-et-gabbana"
+          },
+          {
+            "name": "Giorgio Armani",
+            "slug": "giorgio-armani"
+          },
+          {
+            "name": "Gissah",
+            "slug": "gissah"
+          },
+          {
+            "name": "Givenchy",
+            "slug": "givenchy"
+          },
+          {
+            "name": "Gucci",
+            "slug": "gucci"
+          },
+          {
+            "name": "Guerlain",
+            "slug": "guerlain"
+          },
+          {
+            "name": "Hermès",
+            "slug": "hermes"
+          },
+          {
+            "name": "Hugo Boss",
+            "slug": "hugo-boss"
+          },
+          {
+            "name": "Ibraheem AlQurashi",
+            "slug": "ibraheem-alqurashi"
+          },
+          {
+            "name": "Jean Paul Gaultier",
+            "slug": "jean-paul-gaultier"
+          },
+          {
+            "name": "Jimmy Choo",
+            "slug": "jimmy-choo"
+          },
+          {
+            "name": "Lancôme",
+            "slug": "lancome"
+          },
+          {
+            "name": "Mancera",
+            "slug": "mancera"
+          },
+          {
+            "name": "Max Mara",
+            "slug": "max-mara"
+          },
+          {
+            "name": "Montblanc",
+            "slug": "montblanc"
+          },
+          {
+            "name": "Mugler",
+            "slug": "mugler"
+          },
+          {
+            "name": "Narciso Rodriguez",
+            "slug": "narciso-rodriguez"
+          },
+          {
+            "name": "Prada",
+            "slug": "prada"
+          },
+          {
+            "name": "Rabanne",
+            "slug": "rabanne"
+          },
+          {
+            "name": "Valentino",
+            "slug": "valentino"
+          },
+          {
+            "name": "Yves Saint Laurent",
+            "slug": "yves-saint-laurent"
+          },
+          {
+            "name": "Zara",
+            "slug": "zara"
+          }
+        ]
       },
       {
         "type": "featured",
         "eyebrow": "",
         "title": "La sélection",
-        "text": "",
+        "text": "[Exemple à confirmer] Un mot de la maison sur les flacons du moment.",
         "ctaLabel": "",
         "ctaHref": "",
-        "data": {}
-      },
-      {
-        "type": "bestsellers",
-        "eyebrow": "",
-        "title": "Les plus demandés",
-        "text": "",
-        "ctaLabel": "",
-        "ctaHref": "",
-        "data": {}
-      },
-      {
-        "type": "women",
-        "eyebrow": "",
-        "title": "Pour elle",
-        "text": "",
-        "ctaLabel": "",
-        "ctaHref": "",
-        "data": {
-          "collection": "parfums-femme"
-        }
-      },
-      {
-        "type": "men",
-        "eyebrow": "",
-        "title": "Pour lui",
-        "text": "",
-        "ctaLabel": "",
-        "ctaHref": "",
-        "data": {
-          "collection": "parfums-homme"
-        }
+        "data": {},
+        "products": [
+          {
+            "id": "6b1695696945e3a2710e3b61",
+            "slug": "max-mara-le-parfum",
+            "name": "Max Mara Le Parfum",
+            "brand": {
+              "slug": "max-mara",
+              "name": "Max Mara"
+            },
+            "gender": "women",
+            "type": "decant",
+            "concentration": null,
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/files/1001421405.jpg?v=1795790695",
+              "alt": "Max Mara Le Parfum",
+              "width": 735,
+              "height": 1101
+            },
+            "hoverImage": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/files/1001421406.jpg?v=1795790834",
+              "alt": "Max Mara Le Parfum",
+              "width": 1080,
+              "height": 1060
+            },
+            "minPriceCents": 12000,
+            "maxPriceCents": 46000,
+            "inStock": true,
+            "onSale": false,
+            "featured": false,
+            "variants": [
+              {
+                "id": "6b1695696945e3a2710e3b62",
+                "label": "5 ml",
+                "sizeMl": 5,
+                "priceCents": 12000,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 2400,
+                "inStock": true,
+                "maxQuantity": 10
+              },
+              {
+                "id": "6b1695696945e3a2710e3b63",
+                "label": "10 ml",
+                "sizeMl": 10,
+                "priceCents": 22000,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 2200,
+                "inStock": true,
+                "maxQuantity": 10
+              },
+              {
+                "id": "6b1695696945e3a2710e3b64",
+                "label": "20 ml",
+                "sizeMl": 20,
+                "priceCents": 46000,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 2300,
+                "inStock": true,
+                "maxQuantity": 10
+              }
+            ]
+          },
+          {
+            "id": "6b1695696945e3a2710e3b65",
+            "slug": "alien-mugler-edp",
+            "name": "Alien Mugler edp",
+            "brand": {
+              "slug": "mugler",
+              "name": "Mugler"
+            },
+            "gender": "women",
+            "type": "decant",
+            "concentration": "edp",
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/files/1001416620.jpg?v=1795020293",
+              "alt": "Alien Mugler edp",
+              "width": 735,
+              "height": 669
+            },
+            "hoverImage": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/files/1001416621.jpg?v=1795020293",
+              "alt": "Alien Mugler edp",
+              "width": 736,
+              "height": 1104
+            },
+            "minPriceCents": 9000,
+            "maxPriceCents": 36000,
+            "inStock": true,
+            "onSale": false,
+            "featured": false,
+            "variants": [
+              {
+                "id": "6b1695696945e3a2710e3b66",
+                "label": "5 ml",
+                "sizeMl": 5,
+                "priceCents": 9000,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 1800,
+                "inStock": true,
+                "maxQuantity": 10
+              },
+              {
+                "id": "6b1695696945e3a2710e3b67",
+                "label": "10 ml",
+                "sizeMl": 10,
+                "priceCents": 17000,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 1700,
+                "inStock": true,
+                "maxQuantity": 10
+              },
+              {
+                "id": "6b1695696945e3a2710e3b68",
+                "label": "20 ml",
+                "sizeMl": 20,
+                "priceCents": 36000,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 1800,
+                "inStock": true,
+                "maxQuantity": 10
+              }
+            ]
+          },
+          {
+            "id": "6b1695696945e3a2710e3b69",
+            "slug": "joy-by-dior-dior-edp",
+            "name": "Joy by Dior Dior edp",
+            "brand": {
+              "slug": "dior",
+              "name": "Dior"
+            },
+            "gender": "women",
+            "type": "decant",
+            "concentration": "edp",
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/files/1001416611.jpg?v=1795019544",
+              "alt": "Joy by Dior Dior edp",
+              "width": 736,
+              "height": 736
+            },
+            "hoverImage": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/files/1001416612.jpg?v=1795019544",
+              "alt": "Joy by Dior Dior edp",
+              "width": 735,
+              "height": 553
+            },
+            "minPriceCents": 9000,
+            "maxPriceCents": 36500,
+            "inStock": true,
+            "onSale": false,
+            "featured": false,
+            "variants": [
+              {
+                "id": "6b1695696945e3a2710e3b6a",
+                "label": "5 ml",
+                "sizeMl": 5,
+                "priceCents": 9000,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 1800,
+                "inStock": true,
+                "maxQuantity": 10
+              },
+              {
+                "id": "6b1695696945e3a2710e3b6b",
+                "label": "10 ml",
+                "sizeMl": 10,
+                "priceCents": 18000,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 1800,
+                "inStock": true,
+                "maxQuantity": 10
+              },
+              {
+                "id": "6b1695696945e3a2710e3b6c",
+                "label": "20 ml",
+                "sizeMl": 20,
+                "priceCents": 36500,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 1825,
+                "inStock": true,
+                "maxQuantity": 10
+              }
+            ]
+          },
+          {
+            "id": "6b1695696945e3a2710e3b6d",
+            "slug": "le-male-le-parfum-jean-paul-gaultier",
+            "name": "Le Male Le Parfum Jean Paul Gaultier",
+            "brand": {
+              "slug": "jean-paul-gaultier",
+              "name": "Jean Paul Gaultier"
+            },
+            "gender": "men",
+            "type": "decant",
+            "concentration": null,
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/files/1001416607.jpg?v=1795019084",
+              "alt": "Le Male Le Parfum Jean Paul Gaultier",
+              "width": 736,
+              "height": 1045
+            },
+            "hoverImage": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/files/1001416608.jpg?v=1795019084",
+              "alt": "Le Male Le Parfum Jean Paul Gaultier",
+              "width": 736,
+              "height": 736
+            },
+            "minPriceCents": 9500,
+            "maxPriceCents": 35000,
+            "inStock": true,
+            "onSale": false,
+            "featured": false,
+            "variants": [
+              {
+                "id": "6b1695696945e3a2710e3b6e",
+                "label": "5 ml",
+                "sizeMl": 5,
+                "priceCents": 9500,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 1900,
+                "inStock": true,
+                "maxQuantity": 10
+              },
+              {
+                "id": "6b1695696945e3a2710e3b6f",
+                "label": "10 ml",
+                "sizeMl": 10,
+                "priceCents": 16000,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 1600,
+                "inStock": true,
+                "maxQuantity": 10
+              },
+              {
+                "id": "6b1695696945e3a2710e3b70",
+                "label": "20 ml",
+                "sizeMl": 20,
+                "priceCents": 35000,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 1750,
+                "inStock": true,
+                "maxQuantity": 10
+              }
+            ]
+          }
+        ]
       },
       {
         "type": "families",
@@ -139,27 +466,853 @@
         "text": "",
         "ctaLabel": "",
         "ctaHref": "",
-        "data": {}
-      },
-      {
-        "type": "miniatures",
-        "eyebrow": "",
-        "title": "Miniatures authentiques",
-        "text": "",
-        "ctaLabel": "",
-        "ctaHref": "",
-        "data": {
-          "collection": "miniatures"
-        }
+        "data": {},
+        "families": [
+          {
+            "key": "floral",
+            "count": 9,
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/files/1001416611.jpg?v=1795019544",
+              "alt": "Joy by Dior Dior edp",
+              "width": 736,
+              "height": 736
+            }
+          },
+          {
+            "key": "oriental",
+            "count": 5,
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/files/1001421405.jpg?v=1795790695",
+              "alt": "Max Mara Le Parfum",
+              "width": 735,
+              "height": 1101
+            }
+          },
+          {
+            "key": "fruity",
+            "count": 5,
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/files/1001402911.jpg?v=1793297858",
+              "alt": "Miss Dior Blooming Bouquet",
+              "width": 736,
+              "height": 917
+            }
+          },
+          {
+            "key": "woody",
+            "count": 2,
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/files/1001416620.jpg?v=1795020293",
+              "alt": "Alien Mugler edp",
+              "width": 735,
+              "height": 669
+            }
+          },
+          {
+            "key": "gourmand",
+            "count": 2,
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/files/rn-image_picker_lib_temp_5450d8b1-46cb-47e0-9016-87a3e973ec4a.jpg?v=1781900139",
+              "alt": "Burberry Her EDP",
+              "width": 736,
+              "height": 736
+            }
+          },
+          {
+            "key": "chypre",
+            "count": 1,
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/files/rn-image_picker_lib_temp_e6a1cf94-8ae4-4091-a518-e60ce34ced3d.png?v=1788520529",
+              "alt": "Miss Dior Essence",
+              "width": 768,
+              "height": 1364
+            }
+          },
+          {
+            "key": "spicy",
+            "count": 1,
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/files/1001403902.jpg?v=1793395691",
+              "alt": "HUGO BOSS Dark Blue Eau de Toilette",
+              "width": 736,
+              "height": 736
+            }
+          },
+          {
+            "key": "musky",
+            "count": 1,
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/files/1001416611.jpg?v=1795019544",
+              "alt": "Joy by Dior Dior edp",
+              "width": 736,
+              "height": 736
+            }
+          }
+        ]
       },
       {
         "type": "story",
         "eyebrow": "",
         "title": "Notre maison",
-        "text": "[Exemple à confirmer] Racontez ici l’histoire de la boutique.",
+        "text": "[Exemple à confirmer] Racontez ici l’histoire de la boutique en une phrase qui se retient.",
         "ctaLabel": "",
         "ctaHref": "",
-        "data": {}
+        "data": {
+          "collection": "packs-pour-femme"
+        },
+        "image": {
+          "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/collections/rn-image_picker_lib_temp_b3f3c259-9aea-4038-86e7-35172062d1e4.jpg?v=1792146400",
+          "alt": "Packs pour femme et pour homme"
+        }
+      },
+      {
+        "type": "women",
+        "eyebrow": "",
+        "title": "Pour elle",
+        "text": "[Exemple à confirmer] Présentez ici le vestiaire féminin.",
+        "ctaLabel": "",
+        "ctaHref": "",
+        "data": {
+          "collection": "parfums-femme"
+        },
+        "products": [
+          {
+            "id": "6b1695696945e3a2710e3b61",
+            "slug": "max-mara-le-parfum",
+            "name": "Max Mara Le Parfum",
+            "brand": {
+              "slug": "max-mara",
+              "name": "Max Mara"
+            },
+            "gender": "women",
+            "type": "decant",
+            "concentration": null,
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/files/1001421405.jpg?v=1795790695",
+              "alt": "Max Mara Le Parfum",
+              "width": 735,
+              "height": 1101
+            },
+            "hoverImage": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/files/1001421406.jpg?v=1795790834",
+              "alt": "Max Mara Le Parfum",
+              "width": 1080,
+              "height": 1060
+            },
+            "minPriceCents": 12000,
+            "maxPriceCents": 46000,
+            "inStock": true,
+            "onSale": false,
+            "featured": false,
+            "variants": [
+              {
+                "id": "6b1695696945e3a2710e3b62",
+                "label": "5 ml",
+                "sizeMl": 5,
+                "priceCents": 12000,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 2400,
+                "inStock": true,
+                "maxQuantity": 10
+              },
+              {
+                "id": "6b1695696945e3a2710e3b63",
+                "label": "10 ml",
+                "sizeMl": 10,
+                "priceCents": 22000,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 2200,
+                "inStock": true,
+                "maxQuantity": 10
+              },
+              {
+                "id": "6b1695696945e3a2710e3b64",
+                "label": "20 ml",
+                "sizeMl": 20,
+                "priceCents": 46000,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 2300,
+                "inStock": true,
+                "maxQuantity": 10
+              }
+            ]
+          },
+          {
+            "id": "6b16956a6945e3a2710e3c1c",
+            "slug": "prada",
+            "name": "Prada Paradoxe EDP",
+            "brand": {
+              "slug": "prada",
+              "name": "Prada"
+            },
+            "gender": "women",
+            "type": "decant",
+            "concentration": "edp",
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/files/cq5dam.web.1280.1280.avif?v=1778525121",
+              "alt": "Prada Paradoxe EDP",
+              "width": 1280,
+              "height": 1477
+            },
+            "hoverImage": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/files/rn-image_picker_lib_temp_1ebfc852-cd50-4001-8bbb-d5ff41465d65.jpg?v=1781100614",
+              "alt": "Prada Paradoxe EDP",
+              "width": 736,
+              "height": 1308
+            },
+            "minPriceCents": 9000,
+            "maxPriceCents": 32000,
+            "inStock": true,
+            "onSale": false,
+            "featured": false,
+            "variants": [
+              {
+                "id": "6b16956a6945e3a2710e3c1d",
+                "label": "5 ml",
+                "sizeMl": 5,
+                "priceCents": 9000,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 1800,
+                "inStock": true,
+                "maxQuantity": 10
+              },
+              {
+                "id": "6b16956a6945e3a2710e3c1e",
+                "label": "10 ml",
+                "sizeMl": 10,
+                "priceCents": 16000,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 1600,
+                "inStock": true,
+                "maxQuantity": 10
+              },
+              {
+                "id": "6b16956a6945e3a2710e3c1f",
+                "label": "20 ml",
+                "sizeMl": 20,
+                "priceCents": 32000,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 1600,
+                "inStock": true,
+                "maxQuantity": 10
+              }
+            ]
+          },
+          {
+            "id": "6b1695696945e3a2710e3b69",
+            "slug": "joy-by-dior-dior-edp",
+            "name": "Joy by Dior Dior edp",
+            "brand": {
+              "slug": "dior",
+              "name": "Dior"
+            },
+            "gender": "women",
+            "type": "decant",
+            "concentration": "edp",
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/files/1001416611.jpg?v=1795019544",
+              "alt": "Joy by Dior Dior edp",
+              "width": 736,
+              "height": 736
+            },
+            "hoverImage": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/files/1001416612.jpg?v=1795019544",
+              "alt": "Joy by Dior Dior edp",
+              "width": 735,
+              "height": 553
+            },
+            "minPriceCents": 9000,
+            "maxPriceCents": 36500,
+            "inStock": true,
+            "onSale": false,
+            "featured": false,
+            "variants": [
+              {
+                "id": "6b1695696945e3a2710e3b6a",
+                "label": "5 ml",
+                "sizeMl": 5,
+                "priceCents": 9000,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 1800,
+                "inStock": true,
+                "maxQuantity": 10
+              },
+              {
+                "id": "6b1695696945e3a2710e3b6b",
+                "label": "10 ml",
+                "sizeMl": 10,
+                "priceCents": 18000,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 1800,
+                "inStock": true,
+                "maxQuantity": 10
+              },
+              {
+                "id": "6b1695696945e3a2710e3b6c",
+                "label": "20 ml",
+                "sizeMl": 20,
+                "priceCents": 36500,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 1825,
+                "inStock": true,
+                "maxQuantity": 10
+              }
+            ]
+          },
+          {
+            "id": "6b1695696945e3a2710e3b7e",
+            "slug": "miss-dior-blooming-bouquet",
+            "name": "Miss Dior Blooming Bouquet",
+            "brand": {
+              "slug": "dior",
+              "name": "Dior"
+            },
+            "gender": "women",
+            "type": "decant",
+            "concentration": null,
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/files/1001402911.jpg?v=1793297858",
+              "alt": "Miss Dior Blooming Bouquet",
+              "width": 736,
+              "height": 917
+            },
+            "hoverImage": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/files/1001402913.jpg?v=1793297858",
+              "alt": "Miss Dior Blooming Bouquet",
+              "width": 736,
+              "height": 552
+            },
+            "minPriceCents": 9000,
+            "maxPriceCents": 28000,
+            "inStock": true,
+            "onSale": false,
+            "featured": false,
+            "variants": [
+              {
+                "id": "6b1695696945e3a2710e3b7f",
+                "label": "5 ml",
+                "sizeMl": 5,
+                "priceCents": 9000,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 1800,
+                "inStock": true,
+                "maxQuantity": 10
+              },
+              {
+                "id": "6b1695696945e3a2710e3b80",
+                "label": "10 ml",
+                "sizeMl": 10,
+                "priceCents": 17000,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 1700,
+                "inStock": true,
+                "maxQuantity": 10
+              },
+              {
+                "id": "6b1695696945e3a2710e3b81",
+                "label": "20 ml",
+                "sizeMl": 20,
+                "priceCents": 28000,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 1400,
+                "inStock": true,
+                "maxQuantity": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "decant_guide",
+        "eyebrow": "",
+        "title": "Quel format choisir ?",
+        "text": "",
+        "ctaLabel": "",
+        "ctaHref": "",
+        "data": {
+          "items": [
+            {
+              "size": "5 ml",
+              "title": "Découvrir",
+              "text": "[Exemple à confirmer] Pour essayer un parfum sur plusieurs jours."
+            },
+            {
+              "size": "10 ml",
+              "title": "Adopter",
+              "text": "[Exemple à confirmer] Pour le porter au quotidien un moment."
+            },
+            {
+              "size": "20 ml",
+              "title": "Garder",
+              "text": "[Exemple à confirmer] Pour le parfum que l’on ne quitte plus."
+            }
+          ]
+        }
+      },
+      {
+        "type": "men",
+        "eyebrow": "",
+        "title": "Pour lui",
+        "text": "[Exemple à confirmer] Présentez ici le vestiaire masculin.",
+        "ctaLabel": "",
+        "ctaHref": "",
+        "data": {
+          "collection": "parfums-homme"
+        },
+        "products": [
+          {
+            "id": "6b1695696945e3a2710e3b6d",
+            "slug": "le-male-le-parfum-jean-paul-gaultier",
+            "name": "Le Male Le Parfum Jean Paul Gaultier",
+            "brand": {
+              "slug": "jean-paul-gaultier",
+              "name": "Jean Paul Gaultier"
+            },
+            "gender": "men",
+            "type": "decant",
+            "concentration": null,
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/files/1001416607.jpg?v=1795019084",
+              "alt": "Le Male Le Parfum Jean Paul Gaultier",
+              "width": 736,
+              "height": 1045
+            },
+            "hoverImage": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/files/1001416608.jpg?v=1795019084",
+              "alt": "Le Male Le Parfum Jean Paul Gaultier",
+              "width": 736,
+              "height": 736
+            },
+            "minPriceCents": 9500,
+            "maxPriceCents": 35000,
+            "inStock": true,
+            "onSale": false,
+            "featured": false,
+            "variants": [
+              {
+                "id": "6b1695696945e3a2710e3b6e",
+                "label": "5 ml",
+                "sizeMl": 5,
+                "priceCents": 9500,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 1900,
+                "inStock": true,
+                "maxQuantity": 10
+              },
+              {
+                "id": "6b1695696945e3a2710e3b6f",
+                "label": "10 ml",
+                "sizeMl": 10,
+                "priceCents": 16000,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 1600,
+                "inStock": true,
+                "maxQuantity": 10
+              },
+              {
+                "id": "6b1695696945e3a2710e3b70",
+                "label": "20 ml",
+                "sizeMl": 20,
+                "priceCents": 35000,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 1750,
+                "inStock": true,
+                "maxQuantity": 10
+              }
+            ]
+          },
+          {
+            "id": "6b16956a6945e3a2710e3bd8",
+            "slug": "9pm-rebel",
+            "name": "9 PM Rebel Afnan",
+            "brand": {
+              "slug": "afnan",
+              "name": "Afnan"
+            },
+            "gender": "men",
+            "type": "decant",
+            "concentration": null,
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/files/ChatGPT_Image_13_mai_2026_19_06_19.png?v=1778695712",
+              "alt": "9 PM Rebel Afnan",
+              "width": 1122,
+              "height": 1402
+            },
+            "hoverImage": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/files/rn-image_picker_lib_temp_bd468f87-8e23-4d72-bc87-ed1f69519b31.jpg?v=1781448659",
+              "alt": "9 PM Rebel Afnan",
+              "width": 1080,
+              "height": 1265
+            },
+            "minPriceCents": 5000,
+            "maxPriceCents": 15000,
+            "inStock": true,
+            "onSale": false,
+            "featured": false,
+            "variants": [
+              {
+                "id": "6b16956a6945e3a2710e3bd9",
+                "label": "5 ml",
+                "sizeMl": 5,
+                "priceCents": 5000,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 1000,
+                "inStock": true,
+                "maxQuantity": 10
+              },
+              {
+                "id": "6b16956a6945e3a2710e3bda",
+                "label": "10 ml",
+                "sizeMl": 10,
+                "priceCents": 8000,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 800,
+                "inStock": true,
+                "maxQuantity": 10
+              },
+              {
+                "id": "6b16956a6945e3a2710e3bdb",
+                "label": "20 ml",
+                "sizeMl": 20,
+                "priceCents": 15000,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 750,
+                "inStock": true,
+                "maxQuantity": 10
+              }
+            ]
+          },
+          {
+            "id": "6b1695696945e3a2710e3b7a",
+            "slug": "hugo-boss-dark-blue-eau-de-toilette",
+            "name": "HUGO BOSS Dark Blue Eau de Toilette",
+            "brand": {
+              "slug": "hugo-boss",
+              "name": "Hugo Boss"
+            },
+            "gender": "men",
+            "type": "decant",
+            "concentration": "edt",
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/files/1001403902.jpg?v=1793395691",
+              "alt": "HUGO BOSS Dark Blue Eau de Toilette",
+              "width": 736,
+              "height": 736
+            },
+            "hoverImage": null,
+            "minPriceCents": 6000,
+            "maxPriceCents": 23000,
+            "inStock": true,
+            "onSale": false,
+            "featured": false,
+            "variants": [
+              {
+                "id": "6b1695696945e3a2710e3b7b",
+                "label": "5 ml",
+                "sizeMl": 5,
+                "priceCents": 6000,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 1200,
+                "inStock": true,
+                "maxQuantity": 10
+              },
+              {
+                "id": "6b1695696945e3a2710e3b7c",
+                "label": "10 ml",
+                "sizeMl": 10,
+                "priceCents": 10000,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 1000,
+                "inStock": true,
+                "maxQuantity": 10
+              },
+              {
+                "id": "6b1695696945e3a2710e3b7d",
+                "label": "20 ml",
+                "sizeMl": 20,
+                "priceCents": 23000,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 1150,
+                "inStock": true,
+                "maxQuantity": 10
+              }
+            ]
+          },
+          {
+            "id": "6b16956a6945e3a2710e3bcc",
+            "slug": "acqua-di-gio",
+            "name": "Acqua di Giò Parfum Giorgio Armani",
+            "brand": {
+              "slug": "giorgio-armani",
+              "name": "Giorgio Armani"
+            },
+            "gender": "men",
+            "type": "decant",
+            "concentration": null,
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/files/rn-image_picker_lib_temp_8d6c99e3-f8ff-445e-ad01-f8d6f85d4e38.jpg?v=1781622164",
+              "alt": "Acqua di Giò Parfum Giorgio Armani",
+              "width": 736,
+              "height": 1030
+            },
+            "hoverImage": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/files/rn-image_picker_lib_temp_d1dd788f-eec1-4d6d-9eee-1b87c9977e50.jpg?v=1781622164",
+              "alt": "Acqua di Giò Parfum Giorgio Armani",
+              "width": 1080,
+              "height": 1244
+            },
+            "minPriceCents": 8000,
+            "maxPriceCents": 25000,
+            "inStock": true,
+            "onSale": true,
+            "featured": false,
+            "variants": [
+              {
+                "id": "6b16956a6945e3a2710e3bcd",
+                "label": "5 ml",
+                "sizeMl": 5,
+                "priceCents": 8000,
+                "compareAtPriceCents": 9000,
+                "pricePerMlCents": 1600,
+                "inStock": true,
+                "maxQuantity": 10
+              },
+              {
+                "id": "6b16956a6945e3a2710e3bce",
+                "label": "10 ml",
+                "sizeMl": 10,
+                "priceCents": 14000,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 1400,
+                "inStock": true,
+                "maxQuantity": 10
+              },
+              {
+                "id": "6b16956a6945e3a2710e3bcf",
+                "label": "20 ml",
+                "sizeMl": 20,
+                "priceCents": 25000,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 1250,
+                "inStock": true,
+                "maxQuantity": 10
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "miniatures",
+        "eyebrow": "",
+        "title": "En miniature",
+        "text": "",
+        "ctaLabel": "",
+        "ctaHref": "",
+        "data": {
+          "collection": "miniatures"
+        },
+        "products": [
+          {
+            "id": "6b1695696945e3a2710e3b92",
+            "slug": "miniature-prada-paradoxe-sweet-chemistry-7ml",
+            "name": "Miniature Prada Paradoxe Sweet Chemistry 7ml",
+            "brand": {
+              "slug": "prada",
+              "name": "Prada"
+            },
+            "gender": null,
+            "type": "miniature",
+            "concentration": null,
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/files/rn-image_picker_lib_temp_10175017-49a5-41e2-83f1-ff158fccd637.jpg?v=1790809517",
+              "alt": "Miniature Prada Paradoxe Sweet Chemistry 7ml",
+              "width": 1536,
+              "height": 2048
+            },
+            "hoverImage": null,
+            "minPriceCents": 23000,
+            "maxPriceCents": 23000,
+            "inStock": true,
+            "onSale": false,
+            "featured": false,
+            "variants": [
+              {
+                "id": "6b1695696945e3a2710e3b93",
+                "label": "7 ml",
+                "sizeMl": 7,
+                "priceCents": 23000,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 3286,
+                "inStock": true,
+                "maxQuantity": 10
+              }
+            ]
+          },
+          {
+            "id": "6b1695696945e3a2710e3ba6",
+            "slug": "gucci-guilty-absolu-de-parfum-5ml",
+            "name": "Gucci Guilty Absolu de Parfum 5ml",
+            "brand": {
+              "slug": "gucci",
+              "name": "Gucci"
+            },
+            "gender": null,
+            "type": "miniature",
+            "concentration": "parfum",
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/files/rn-image_picker_lib_temp_6920b3d6-0730-4946-bfc2-2eb59ac21f50.png?v=1788521029",
+              "alt": "Gucci Guilty Absolu de Parfum 5ml",
+              "width": 768,
+              "height": 1364
+            },
+            "hoverImage": null,
+            "minPriceCents": 19000,
+            "maxPriceCents": 19000,
+            "inStock": true,
+            "onSale": false,
+            "featured": false,
+            "variants": [
+              {
+                "id": "6b1695696945e3a2710e3ba7",
+                "label": "5 ml",
+                "sizeMl": 5,
+                "priceCents": 19000,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 3800,
+                "inStock": true,
+                "maxQuantity": 10
+              }
+            ]
+          },
+          {
+            "id": "6b1695696945e3a2710e3ba8",
+            "slug": "alien-mugler-edp-6ml",
+            "name": "Alien mugler edp 6ml",
+            "brand": {
+              "slug": "mugler",
+              "name": "Mugler"
+            },
+            "gender": null,
+            "type": "miniature",
+            "concentration": "edp",
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/files/rn-image_picker_lib_temp_44e1f547-bc2c-4e26-bffd-835a7a755bd2.png?v=1788520054",
+              "alt": "Alien mugler edp 6ml",
+              "width": 768,
+              "height": 1364
+            },
+            "hoverImage": null,
+            "minPriceCents": 18000,
+            "maxPriceCents": 18000,
+            "inStock": true,
+            "onSale": false,
+            "featured": false,
+            "variants": [
+              {
+                "id": "6b1695696945e3a2710e3ba9",
+                "label": "6 ml",
+                "sizeMl": 6,
+                "priceCents": 18000,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 3000,
+                "inStock": true,
+                "maxQuantity": 10
+              }
+            ]
+          },
+          {
+            "id": "6b1695696945e3a2710e3b98",
+            "slug": "valentino-donna-born-in-roma-edp-6ml",
+            "name": "VALENTINO - DONNA BORN IN ROMA EDP 6ml",
+            "brand": {
+              "slug": "valentino",
+              "name": "Valentino"
+            },
+            "gender": null,
+            "type": "miniature",
+            "concentration": "edp",
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/files/rn-image_picker_lib_temp_290a7f3f-7455-490e-8017-9cb906ec0cc3.jpg?v=1790518814",
+              "alt": "VALENTINO - DONNA BORN IN ROMA EDP 6ml",
+              "width": 896,
+              "height": 1190
+            },
+            "hoverImage": null,
+            "minPriceCents": 20000,
+            "maxPriceCents": 20000,
+            "inStock": false,
+            "onSale": false,
+            "featured": false,
+            "variants": [
+              {
+                "id": "6b1695696945e3a2710e3b99",
+                "label": "6 ml",
+                "sizeMl": 6,
+                "priceCents": 20000,
+                "compareAtPriceCents": null,
+                "pricePerMlCents": 3333,
+                "inStock": false,
+                "maxQuantity": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "collections",
+        "eyebrow": "",
+        "title": "Le sommaire",
+        "text": "",
+        "ctaLabel": "",
+        "ctaHref": "",
+        "data": {},
+        "collections": [
+          {
+            "slug": "parfums-femme",
+            "name": "Decants de parfums Femme",
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/collections/ChatGPT_Image_23_mai_2026_00_05_48_1_571aa647-7e5e-499a-ac41-14f9f72d03ae.png?v=1780803088",
+              "alt": "Decants de parfums Femme"
+            },
+            "count": 28
+          },
+          {
+            "slug": "parfums-homme",
+            "name": "Decants de Parfums Homme",
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/collections/ChatGPT_Image_23_mai_2026_00_05_48_1.png?v=1780803019",
+              "alt": "Decants de Parfums Homme"
+            },
+            "count": 11
+          },
+          {
+            "slug": "miniatures",
+            "name": "Miniatures authentiques",
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/collections/rn-image_picker_lib_temp_7e32b9d0-4584-4779-beb3-63370f8918dd.jpg?v=1787910191",
+              "alt": "Miniatures authentiques"
+            },
+            "count": 13
+          },
+          {
+            "slug": "packs-pour-femme",
+            "name": "Packs pour femme et pour homme",
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/collections/rn-image_picker_lib_temp_b3f3c259-9aea-4038-86e7-35172062d1e4.jpg?v=1792146400",
+              "alt": "Packs pour femme et pour homme"
+            },
+            "count": 5
+          },
+          {
+            "slug": "soin-de-corps",
+            "name": "Soin de corps",
+            "image": {
+              "url": "https://cdn.shopify.com/s/files/1/0981/6188/5490/collections/rn-image_picker_lib_temp_06231a68-96e5-4b2f-9d63-925ac64dc6dd.jpg?v=1790766522",
+              "alt": "Soin de corps"
+            },
+            "count": 1
+          }
+        ]
       },
       {
         "type": "why_us",
@@ -169,29 +1322,56 @@
         "ctaLabel": "",
         "ctaHref": "",
         "data": {
-          "items": []
+          "items": [
+            {
+              "title": "Essayer d’abord",
+              "text": "[Exemple à confirmer] Un petit format avant le grand flacon."
+            },
+            {
+              "title": "Payer à la livraison",
+              "text": "[Exemple à confirmer] Vous réglez à la réception de la commande."
+            },
+            {
+              "title": "Être conseillé",
+              "text": "[Exemple à confirmer] Décrivez ici votre accompagnement."
+            }
+          ]
         }
       },
       {
-        "type": "decant_guide",
+        "type": "faq",
         "eyebrow": "",
-        "title": "Quel format choisir ?",
-        "text": "[Exemple à confirmer] Guide des formats 5, 10 et 20 ml.",
+        "title": "Questions fréquentes",
+        "text": "",
         "ctaLabel": "",
         "ctaHref": "",
-        "data": {}
+        "data": {
+          "items": [
+            {
+              "question": "Qu’est-ce qu’un décant ?",
+              "answer": "[Exemple à confirmer] Une petite quantité de parfum transvasée du flacon d’origine."
+            },
+            {
+              "question": "Comment payer ?",
+              "answer": "[Exemple à confirmer] En espèces, à la livraison."
+            },
+            {
+              "question": "Quels sont les délais ?",
+              "answer": "[Exemple à confirmer] Indiquez ici vos délais par ville."
+            }
+          ]
+        }
       },
       {
         "type": "newsletter",
         "eyebrow": "",
-        "title": "Recevoir les nouveautés",
+        "title": "Recevoir le prochain numéro",
         "text": "",
         "ctaLabel": "",
         "ctaHref": "",
         "data": {}
       }
     ],
-    "faq": [],
     "seo": {
       "title": "",
       "description": "",

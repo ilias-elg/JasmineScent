@@ -49,6 +49,7 @@ export const HOME_SECTION_TYPES = freeze([
   'why_us',
   'decant_guide',
   'testimonials',
+  'faq',
   'newsletter',
 ]);
 

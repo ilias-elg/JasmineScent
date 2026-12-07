@@ -41,7 +41,7 @@ test('seed loads the whole catalog and marks stock as placeholder', async () => 
   assert.equal(await Product.countDocuments({ inStock: false }), soldOut);
 
   const home = await Content.findOne({ key: 'home' });
-  assert.equal(home.sections.length, 14);
+  assert.equal(home.sections.length, 15);
   assert.equal(home.sections.find((s) => s.type === 'testimonials').enabled, false);
   const settings = await StoreSettings.getCurrent();
   assert.equal(settings.contact.whatsapp, '');

@@ -1,5 +1,6 @@
 import { localeSchema } from '@jasmina/shared';
 import { Content, StoreSettings } from '../models/index.js';
+import { localizeDeep, resolveSections } from '../services/homePage.js';
 import { HttpError } from '../utils/errors.js';
 import { localize } from '../utils/serialize.js';
 
@@ -67,7 +68,7 @@ export async function getContent(req, res) {
         text: localize(s.text, lang),
         ctaLabel: localize(s.ctaLabel, lang),
         ctaHref: s.ctaHref,
-        data: s.data ?? {},
+        data: localizeDeep(s.data ?? {}, lang),
       })),
     faq: content.faq.map((f) => ({
       question: localize(f.question, lang),
@@ -80,5 +81,20 @@ export async function getContent(req, res) {
       noindex: Boolean(content.seo?.noindex),
     },
     updatedAt: content.updatedAt,
+  });
+}
+
+export async function getHome(req, res) {
+  const lang = localeSchema.parse(req.query.lang);
+  const content = await Content.findOne({ key: 'home', published: true }).lean();
+  if (!content) throw new HttpError(404, 'content_not_found', 'Page introuvable');
+  res.json({
+    sections: await resolveSections(content.sections, lang),
+    seo: {
+      title: localize(content.seo?.title, lang),
+      description: localize(content.seo?.description, lang),
+      ogImage: content.seo?.ogImage ?? null,
+      noindex: Boolean(content.seo?.noindex),
+    },
   });
 }

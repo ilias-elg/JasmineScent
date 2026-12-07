@@ -49,8 +49,11 @@ test('the home page arrives complete, without running JavaScript', async () => {
   assert.equal(res.status, 200);
   assert.match(html, /<html lang="fr" dir="ltr">/);
   assert.equal(html.match(/<h1/g).length, 1);
-  assert.match(html, /Le parfum, à votre mesure/);
+  assert.match(html, /Le parfum, à\s+votre mesure/);
   assert.match(html, /href="\/fr\/collections\/parfums-femme"/);
+  assert.match(html, /href="\/fr\/produits\/[\w-]+"/);
+  assert.match(html, /Explorer par famille olfactive/);
+  assert.match(html, /\d+ DH/);
   assert.match(html, /<title>Jasmina Scent \| /);
   assert.match(html, /<meta name="description" content="[^"]{20,}"/);
   assert.match(html, /<link rel="canonical" href="http:\/\/[^"]+\/fr"/);

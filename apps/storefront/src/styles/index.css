@@ -61,3 +61,27 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* The list is written twice, so moving it by half loops without a seam. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes marquee-rtl {
+  to {
+    transform: translateX(50%);
+  }
+}
+@layer components {
+  .marquee {
+    animation: marquee 60s linear infinite;
+  }
+  .marquee:hover,
+  .marquee-paused {
+    animation-play-state: paused;
+  }
+  [dir='rtl'] .marquee {
+    animation-name: marquee-rtl;
+  }
+}

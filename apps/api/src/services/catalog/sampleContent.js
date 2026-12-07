@@ -42,22 +42,97 @@ export const sampleSettings = {
   ],
 };
 
+const note = (text) => fr(`${SAMPLE} ${text}`);
+
+// The order of the chapters, and every word in them, is edited in the admin.
 const HOME_SECTIONS = [
-  ['hero', { title: 'Le parfum, à votre mesure', ctaLabel: 'Découvrir', ctaHref: '/fr/collections' }],
+  [
+    'hero',
+    {
+      // The non-breaking space keeps "à" from ending a line.
+      title: 'Le parfum, à votre mesure',
+      eyebrow: 'N°01',
+      text: `${SAMPLE} Des formats choisis pour essayer avant d’adopter.`,
+      ctaLabel: 'Feuilleter la collection',
+      ctaHref: '/fr/collections',
+      data: { collection: 'miniatures', season: fr('Hiver 2026'), caption: fr('Le numéro des miniatures') },
+    },
+  ],
   ['marquee', {}],
-  ['collections', { eyebrow: 'N°01', title: 'Collections' }],
-  ['featured', { title: 'La sélection' }],
+  ['featured', { title: 'La sélection', text: `${SAMPLE} Un mot de la maison sur les flacons du moment.` }],
   ['bestsellers', { title: 'Les plus demandés' }],
-  ['women', { title: 'Pour elle', data: { collection: 'parfums-femme' } }],
-  ['men', { title: 'Pour lui', data: { collection: 'parfums-homme' } }],
   ['families', { title: 'Explorer par famille olfactive' }],
-  ['miniatures', { title: 'Miniatures authentiques', data: { collection: 'miniatures' } }],
-  ['story', { title: 'Notre maison', text: `${SAMPLE} Racontez ici l’histoire de la boutique.` }],
-  ['why_us', { title: 'Pourquoi nous choisir', data: { items: [] } }],
-  ['decant_guide', { title: 'Quel format choisir ?', text: `${SAMPLE} Guide des formats 5, 10 et 20 ml.` }],
+  [
+    'story',
+    {
+      title: 'Notre maison',
+      text: `${SAMPLE} Racontez ici l’histoire de la boutique en une phrase qui se retient.`,
+      data: { collection: 'packs-pour-femme' },
+    },
+  ],
+  [
+    'women',
+    {
+      title: 'Pour elle',
+      text: `${SAMPLE} Présentez ici le vestiaire féminin.`,
+      data: { collection: 'parfums-femme' },
+    },
+  ],
+  [
+    'decant_guide',
+    {
+      title: 'Quel format choisir ?',
+      data: {
+        items: [
+          { size: '5 ml', title: fr('Découvrir'), text: note('Pour essayer un parfum sur plusieurs jours.') },
+          { size: '10 ml', title: fr('Adopter'), text: note('Pour le porter au quotidien un moment.') },
+          { size: '20 ml', title: fr('Garder'), text: note('Pour le parfum que l’on ne quitte plus.') },
+        ],
+      },
+    },
+  ],
+  [
+    'men',
+    {
+      title: 'Pour lui',
+      text: `${SAMPLE} Présentez ici le vestiaire masculin.`,
+      data: { collection: 'parfums-homme' },
+    },
+  ],
+  ['miniatures', { title: 'En miniature', data: { collection: 'miniatures' } }],
+  ['collections', { title: 'Le sommaire' }],
+  [
+    'why_us',
+    {
+      title: 'Pourquoi nous choisir',
+      data: {
+        items: [
+          { title: fr('Essayer d’abord'), text: note('Un petit format avant le grand flacon.') },
+          { title: fr('Payer à la livraison'), text: note('Vous réglez à la réception de la commande.') },
+          { title: fr('Être conseillé'), text: note('Décrivez ici votre accompagnement.') },
+        ],
+      },
+    },
+  ],
   // Off until the owner adds real testimonials. None are made up.
   ['testimonials', { title: 'Vos avis', enabled: false, data: { items: [] } }],
-  ['newsletter', { title: 'Recevoir les nouveautés' }],
+  [
+    'faq',
+    {
+      title: 'Questions fréquentes',
+      data: {
+        items: [
+          {
+            question: fr('Qu’est-ce qu’un décant ?'),
+            answer: note('Une petite quantité de parfum transvasée du flacon d’origine.'),
+          },
+          { question: fr('Comment payer ?'), answer: note('En espèces, à la livraison.') },
+          { question: fr('Quels sont les délais ?'), answer: note('Indiquez ici vos délais par ville.') },
+        ],
+      },
+    },
+  ],
+  ['newsletter', { title: 'Recevoir le prochain numéro' }],
 ];
 
 const page = (slug, title, published) => ({
