@@ -47,7 +47,7 @@ before launch (milestone 9).
   announcement bar, home page and About copy. Contact email, phone and WhatsApp are empty on purpose.
   Policy pages are unpublished until you write them.
 - **Check the product details.** Brand, family, notes, year and perfumer were read from the store's French
-  descriptions and left empty where the text does not state them (about two thirds of products have no
+  descriptions and left empty where the text does not state them (44 of the 58 products have no
   structured notes).
 
 ## Needed from the owner
