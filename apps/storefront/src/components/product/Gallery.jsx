@@ -4,7 +4,7 @@ import { Photo } from '../ui/Photo.jsx';
 /** Swiped sideways on a phone, stacked like magazine plates on a wide screen. */
 export function Gallery({ images, name }) {
   const { t } = useTranslation();
-  if (!images.length) return <div className="aspect-[4/5] bg-beige" />;
+  if (!images.length) return <div className="fx-plate aspect-[4/5]" />;
   return (
     <ul
       tabIndex={0}
@@ -14,7 +14,7 @@ export function Gallery({ images, name }) {
       {images.map((image, i) => (
         <li
           key={image.url}
-          className={`shrink-0 snap-center bg-beige lg:w-full ${images.length > 1 ? 'w-[88%]' : 'w-full'}`}
+          className={`fx-plate shrink-0 snap-center lg:w-full ${images.length > 1 ? 'w-[88%]' : 'w-full'}`}
         >
           <Photo
             image={image}

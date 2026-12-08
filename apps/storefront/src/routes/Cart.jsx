@@ -14,7 +14,7 @@ export function Cart() {
 
   return (
     <div className="container-maison py-12 lg:py-20">
-      <h1 className="border-b border-charcoal/30 pb-6 text-5xl sm:text-7xl">{t('cart')}</h1>
+      <h1 className="border-b border-ivory/30 pb-6 text-5xl sm:text-7xl">{t('cart')}</h1>
       {!items.length ? (
         <div className="py-20 text-center">
           <p className="font-display text-3xl">{t('emptyCart')}</p>
@@ -26,14 +26,14 @@ export function Cart() {
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             {failed && (
-              <p role="alert" className="py-6 font-semibold text-red-800">
+              <p role="alert" className="py-6 font-semibold text-red-300">
                 {t('quoteFailed')}
               </p>
             )}
             {quote && <Lines lines={quote.lines} lang={lang} />}
           </div>
           {quote && (
-            <aside className="self-start bg-beige p-6 lg:col-span-4 lg:col-start-9 lg:mt-5">
+            <aside className="self-start bg-blush/10 p-6 lg:col-span-4 lg:col-start-9 lg:mt-5">
               <p className="label mb-4">{t('articles', { count })}</p>
               <Totals quote={quote} />
               <Button to={`/${lang}/commande`} className="mt-6 w-full">

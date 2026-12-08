@@ -118,8 +118,8 @@ export function Header({ settings, lang }) {
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b border-charcoal/30 transition-[background-color,box-shadow] duration-500 ${
-        scrolled ? 'bg-ivory/80 shadow-[0_8px_30px_rgb(183_110_121/0.18)] backdrop-blur-lg' : 'bg-ivory'
+      className={`sticky top-0 z-40 border-b border-ivory/30 transition-[background-color,box-shadow] duration-500 ${
+        scrolled ? 'bg-charcoal/80 shadow-[0_8px_30px_rgb(183_110_121/0.18)] backdrop-blur-lg' : 'bg-charcoal'
       }`}
     >
       <div className="container-maison flex h-20 items-center justify-between gap-3 lg:h-24">
@@ -155,21 +155,21 @@ export function Header({ settings, lang }) {
           >
             <ShoppingBag size={20} strokeWidth={1.5} />
             {count > 0 && (
-              <span className="absolute end-0 top-0.5 min-w-5 rounded-full bg-charcoal px-1 text-center text-xs leading-5 font-semibold text-ivory">
+              <span className="absolute end-0 top-0.5 min-w-5 rounded-full bg-blush px-1 text-center text-xs leading-5 font-semibold text-charcoal">
                 {count}
               </span>
             )}
           </button>
           <button
             type="button"
-            className="label -me-1 ms-2 inline-flex h-11 items-center gap-3 border-s border-charcoal/30 ps-4"
+            className="label -me-1 ms-2 inline-flex h-11 items-center gap-3 border-s border-ivory/30 ps-4"
             onClick={() => setOpen(true)}
             aria-expanded={open}
           >
             {t('menu')}
             <span aria-hidden="true" className="flex w-6 flex-col items-end gap-1.5">
-              <span className="h-px w-6 bg-charcoal" />
-              <span className="h-px w-4 bg-charcoal" />
+              <span className="h-px w-6 bg-ivory" />
+              <span className="h-px w-4 bg-ivory" />
             </span>
           </button>
         </div>

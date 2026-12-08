@@ -28,11 +28,11 @@ export function CartDrawer({ lang }) {
       onClose={cart.close}
       onClick={(event) => (event.target === ref.current || event.target.closest('a')) && cart.close()}
       aria-label={t('cart')}
-      className="my-0 ms-auto me-0 h-dvh max-h-none w-full max-w-lg bg-ivory p-0 text-charcoal backdrop:bg-charcoal/50"
+      className="my-0 ms-auto me-0 h-dvh max-h-none w-full max-w-lg bg-charcoal p-0 text-ivory backdrop:bg-black/70"
     >
       {open && (
         <div className="flex h-full flex-col">
-          <div className="flex items-center justify-between border-b border-charcoal/30 px-6 py-4">
+          <div className="flex items-center justify-between border-b border-ivory/30 px-6 py-4">
             <h2 className="text-4xl italic">{t('cart')}</h2>
             <button type="button" onClick={cart.close} aria-label={t('close')} className="-me-2 p-2">
               <X strokeWidth={1.25} />
@@ -41,13 +41,13 @@ export function CartDrawer({ lang }) {
           <div className="grow overflow-y-auto px-6">
             {!items.length && <p className="py-12 text-center font-display text-3xl">{t('emptyCart')}</p>}
             {failed && (
-              <p role="alert" className="py-6 font-semibold text-red-800">
+              <p role="alert" className="py-6 font-semibold text-red-300">
                 {t('quoteFailed')}
               </p>
             )}
             {items.length > 0 && quote && <Lines lines={quote.lines} lang={lang} />}
           </div>
-          <div className="border-t border-charcoal/30 p-6">
+          <div className="border-t border-ivory/30 p-6">
             {items.length > 0 && quote ? (
               <>
                 <Totals quote={quote} />

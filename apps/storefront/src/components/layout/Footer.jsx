@@ -4,7 +4,7 @@ import { Link } from 'react-router';
 function Column({ title, children }) {
   return (
     <div>
-      <h2 className="label mb-5 border-t border-charcoal/30 pt-3 font-sans text-gold-ink">{title}</h2>
+      <h2 className="label mb-5 border-t border-ivory/30 pt-3 font-sans text-gold-ink">{title}</h2>
       <ul className="space-y-2 font-display text-2xl">{children}</ul>
     </div>
   );
@@ -28,7 +28,7 @@ export function Footer({ settings, lang }) {
   const hasContact = Boolean(contact.email || contact.phone || whatsapp);
 
   return (
-    <footer className="overflow-hidden border-t border-charcoal/30 bg-beige/55">
+    <footer className="overflow-hidden border-t border-ivory/30 bg-blush/5">
       <div className="container-maison grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-4">
         <p className="max-w-xs font-display text-2xl italic">{shipping.deliveryEstimate}</p>
         <Column title={t('menu')}>
@@ -80,11 +80,11 @@ export function Footer({ settings, lang }) {
       <div className="container-maison">
         <p
           aria-hidden="true"
-          className="border-t border-charcoal pt-4 pb-8 text-center font-display text-[13.5vw] leading-[0.9] whitespace-nowrap italic min-[90rem]:text-[12rem]"
+          className="border-t border-ivory pt-4 pb-8 text-center font-display text-[13.5vw] leading-[0.9] whitespace-nowrap italic min-[90rem]:text-[12rem]"
         >
           {storeName}
         </p>
-        <p className="label border-t border-charcoal/30 py-5 text-smoke">© {storeName}</p>
+        <p className="label border-t border-ivory/30 py-5 text-smoke">© {storeName}</p>
       </div>
     </footer>
   );

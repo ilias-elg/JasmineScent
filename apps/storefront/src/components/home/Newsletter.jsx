@@ -30,7 +30,7 @@ export function Newsletter({ section }) {
   }
 
   return (
-    <section className="border-t border-charcoal/30 bg-champagne/40">
+    <section className="border-t border-ivory/30 bg-blush/10">
       <div className="container-maison grid items-end gap-10 py-16 lg:grid-cols-12 lg:py-24">
         <div className="lg:col-span-7">
           <h2 className="text-5xl leading-[0.95] italic sm:text-7xl">{section.title}</h2>

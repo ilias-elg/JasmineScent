@@ -34,7 +34,7 @@ function Shell({ settings, children }) {
     <div className="flex min-h-dvh flex-col">
       <a
         href="#contenu"
-        className="label sr-only z-50 bg-charcoal px-4 py-3 text-ivory focus:not-sr-only focus:absolute"
+        className="label sr-only z-50 bg-blush px-4 py-3 text-charcoal focus:not-sr-only focus:absolute"
       >
         {t('skipToContent')}
       </a>

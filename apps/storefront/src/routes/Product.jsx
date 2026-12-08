@@ -79,7 +79,7 @@ export function productMeta({ product }, { origin, settings, lang }) {
 }
 
 function Heading({ children }) {
-  return <h2 className="mb-8 border-t border-charcoal/30 pt-5 text-4xl italic sm:text-5xl">{children}</h2>;
+  return <h2 className="mb-8 border-t border-ivory/30 pt-5 text-4xl italic sm:text-5xl">{children}</h2>;
 }
 
 /** Top, heart and base notes, widening downwards like the pyramid perfumers draw. */
@@ -119,7 +119,7 @@ function ProductPage({ product, related, guide }) {
 
   return (
     <article className="container-maison pt-6 pb-20">
-      <nav aria-label={t('breadcrumb')} className="label border-b border-charcoal/30 pb-3">
+      <nav aria-label={t('breadcrumb')} className="label border-b border-ivory/30 pb-3">
         <ol className="flex flex-wrap gap-x-3">
           <li>
             <Link to={`/${lang}/collections`}>{t('collections')}</Link>
@@ -152,9 +152,9 @@ function ProductPage({ product, related, guide }) {
             {t(product.inStock ? 'addToCart' : 'soldOut')}
           </Button>
           {facts.length > 0 && (
-            <dl className="mt-10 border-b border-charcoal/30">
+            <dl className="mt-10 border-b border-ivory/30">
               {facts.map(([key, value]) => (
-                <div key={key} className="flex justify-between gap-6 border-t border-charcoal/30 py-3">
+                <div key={key} className="flex justify-between gap-6 border-t border-ivory/30 py-3">
                   <dt className="label text-smoke">{t(`facts.${key}`)}</dt>
                   <dd className="text-end font-display text-xl">{value}</dd>
                 </div>
@@ -192,7 +192,7 @@ function ProductPage({ product, related, guide }) {
           <section>
             <Heading>{t('faqTitle')}</Heading>
             {product.faq.map((item) => (
-              <details key={item.question} className="border-b border-charcoal/30">
+              <details key={item.question} className="border-b border-ivory/30">
                 <summary className="cursor-pointer py-4 font-display text-2xl">{item.question}</summary>
                 <p className="pb-4 text-smoke">{item.answer}</p>
               </details>

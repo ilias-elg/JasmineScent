@@ -2,7 +2,6 @@ import { m, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { KineticWords } from '../fx/KineticWords.jsx';
-import { NightSky } from '../fx/ParticleField.jsx';
 import { Button } from '../ui/Button.jsx';
 import { Photo } from '../ui/Photo.jsx';
 
@@ -17,8 +16,7 @@ export function Hero({ section, storeName }) {
   const lift = useTransform(scrollYProgress, [0, 1], [0, -90]);
 
   return (
-    <section className="relative overflow-hidden bg-charcoal text-ivory">
-      <NightSky />
+    <section className="relative overflow-hidden text-ivory">
       <KineticWords words={['floral', 'oriental', 'musky', 'woody'].map((key) => t(`families.${key}`))} />
       <div className="container-maison relative">
         <p className="label flex justify-between gap-4 border-b border-ivory/30 py-3">

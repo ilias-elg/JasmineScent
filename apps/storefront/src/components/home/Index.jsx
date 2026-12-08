@@ -11,9 +11,9 @@ export function Collections({ section, lang, number, tone }) {
   const { t } = useTranslation();
   return (
     <Chapter number={number} tone={tone} eyebrow={section.eyebrow} title={section.title}>
-      <ol className="border-b border-charcoal/30">
+      <ol className="border-b border-ivory/30">
         {section.collections.map((collection, i) => (
-          <li key={collection.slug} className="border-t border-charcoal/30">
+          <li key={collection.slug} className="border-t border-ivory/30">
             <Link
               to={`/${lang}/collections/${collection.slug}`}
               className="group flex items-center gap-4 py-4 sm:gap-8"
@@ -48,9 +48,9 @@ export function Collections({ section, lang, number, tone }) {
 export function Faq({ section, number, tone }) {
   return (
     <Chapter number={number} tone={tone} eyebrow={section.eyebrow} title={section.title}>
-      <div className="border-b border-charcoal/30 lg:ms-[25%]">
+      <div className="border-b border-ivory/30 lg:ms-[25%]">
         {section.data.items.map((item, i) => (
-          <details key={item.question} className="group border-t border-charcoal/30">
+          <details key={item.question} className="group border-t border-ivory/30">
             <summary className="flex cursor-pointer list-none items-center gap-5 py-6 [&::-webkit-details-marker]:hidden">
               <span aria-hidden="true" className="label w-8 shrink-0 text-gold-ink">
                 {numeral(i)}

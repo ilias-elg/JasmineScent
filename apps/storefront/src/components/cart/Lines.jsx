@@ -10,8 +10,8 @@ const STEP = 'inline-flex size-10 items-center justify-center disabled:opacity-3
 function Line({ line, lang }) {
   const { t } = useTranslation();
   return (
-    <li className="flex gap-4 border-b border-charcoal/30 py-5">
-      <div className="h-28 w-22 shrink-0 bg-beige">
+    <li className="flex gap-4 border-b border-ivory/30 py-5">
+      <div className="fx-plate h-28 w-22 shrink-0">
         {line.image && (
           <Photo
             image={line.image}
@@ -28,7 +28,7 @@ function Line({ line, lang }) {
         </p>
         <p className="text-sm">{line.variantLabel}</p>
         {line.issue && (
-          <p className="text-sm font-semibold text-red-800">
+          <p className="text-sm font-semibold text-red-300">
             {t(`issues.${line.issue}`, { count: line.maxQuantity })}
           </p>
         )}
@@ -38,7 +38,7 @@ function Line({ line, lang }) {
           aria-label={line.name ?? t('itemGone')}
           className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-2"
         >
-          <div className="flex items-center border border-charcoal/40">
+          <div className="flex items-center border border-ivory/40">
             <button
               type="button"
               className={STEP}
@@ -102,7 +102,7 @@ export function Totals({ quote }) {
           <dd className="font-medium">{value}</dd>
         </div>
       ))}
-      <div className="mt-2 flex items-baseline justify-between border-t border-charcoal pt-3">
+      <div className="mt-2 flex items-baseline justify-between border-t border-ivory pt-3">
         <dt className="label">{t('total')}</dt>
         <dd className="font-display text-3xl">{formatMAD(quote.totalCents)}</dd>
       </div>

@@ -5,8 +5,8 @@ const BASE =
   'fx-button label inline-flex min-h-12 items-center justify-center gap-3 rounded-xs px-8 disabled:cursor-not-allowed disabled:opacity-75';
 
 const VARIANTS = {
-  solid: 'bg-charcoal text-ivory',
-  outline: 'border border-charcoal text-charcoal',
+  solid: 'bg-blush text-charcoal',
+  outline: 'border border-ivory text-ivory',
   light: 'border border-ivory/70 text-ivory',
   rose: 'bg-blush text-charcoal',
 };

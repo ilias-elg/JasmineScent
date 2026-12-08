@@ -11,11 +11,12 @@
   --color-ivory: #f7f4ee;
   --color-beige: #e9e1d5;
   --color-champagne: #d8c6a0;
-  --color-gold: #b49a6a;
-  /* Gold dark enough for small text on ivory and beige. */
-  --color-gold-ink: #664f28;
-  --color-charcoal: #171715;
-  --color-smoke: #2b2a27;
+  --color-gold: #d08c99;
+  /* Accent for small text on the dark pages. */
+  --color-gold-ink: #efb7c4;
+  --color-charcoal: #191517;
+  /* Secondary text. */
+  --color-smoke: #d5cbcc;
   /* Rosé, for the light effects. */
   --color-blush: #f4c2c2;
   --color-rose: #e8a0b4;
@@ -34,8 +35,11 @@
 }
 
 @layer base {
+  :root {
+    color-scheme: dark;
+  }
   body {
-    @apply bg-ivory font-sans text-base font-normal text-charcoal;
+    @apply bg-charcoal font-sans text-base font-normal text-ivory;
   }
   h1,
   h2,
@@ -44,7 +48,8 @@
     text-wrap: balance;
   }
   ::selection {
-    background: var(--color-champagne);
+    background: var(--color-rose-deep);
+    color: #fff;
   }
   :focus-visible {
     outline: 2px solid var(--color-gold-ink);
@@ -101,9 +106,14 @@
   }
   .fx-page-glow {
     background:
-      radial-gradient(ellipse at 15% 20%, rgb(244 194 194 / 0.35), transparent 55%),
-      radial-gradient(ellipse at 85% 75%, rgb(232 160 180 / 0.25), transparent 55%);
+      radial-gradient(ellipse at 50% 35%, rgb(232 160 180 / 0.16), transparent 60%),
+      radial-gradient(ellipse at 85% 85%, rgb(183 110 121 / 0.14), transparent 55%);
     animation: breathe 6s ease-in-out infinite alternate;
+  }
+  /* Behind product photos, whose white backgrounds melt into it. */
+  .fx-plate {
+    background: #f6eeec;
+    color: var(--color-charcoal);
   }
   .fx-title {
     background: linear-gradient(170deg, #fff8f0 5%, #f4c2c2 45%, #e8a0b4 70%, #b76e79);
@@ -157,10 +167,10 @@
     pointer-events: none;
     background: radial-gradient(
       18rem circle at var(--mx, 50%) var(--my, 50%),
-      rgb(232 160 180 / 0.4),
+      rgb(232 160 180 / 0.22),
       transparent 65%
     );
-    mix-blend-mode: multiply;
+    mix-blend-mode: screen;
     opacity: 0;
     transition: opacity 0.4s;
   }

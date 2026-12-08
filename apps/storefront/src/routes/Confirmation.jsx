@@ -27,12 +27,12 @@ export function Confirmation() {
       <h1 className="text-5xl leading-[0.95] sm:text-7xl">{t(receipt ? 'thanks' : 'noReceipt')}</h1>
       {receipt && (
         <>
-          <p className="label mt-8 border-t border-charcoal pt-4">
+          <p className="label mt-8 border-t border-ivory pt-4">
             {t('orderNumber')} <bdi dir="ltr">{receipt.number}</bdi>
           </p>
           <p className="mt-4 text-lg">{t('confirmationText', { phone: receipt.customer.phone })}</p>
           {settings.shipping.deliveryEstimate && <p className="mt-2">{settings.shipping.deliveryEstimate}</p>}
-          <ul className="my-8 border-y border-charcoal/30 py-4">
+          <ul className="my-8 border-y border-ivory/30 py-4">
             {receipt.items.map((item) => (
               <li key={`${item.name}${item.variantLabel}`} className="flex justify-between gap-4 py-1">
                 <span>

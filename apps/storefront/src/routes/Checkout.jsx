@@ -28,7 +28,7 @@ function toOrder(values, items) {
 
 function Legend({ number, children }) {
   return (
-    <legend className="float-start mb-5 flex w-full items-baseline gap-4 border-t border-charcoal pt-4">
+    <legend className="float-start mb-5 flex w-full items-baseline gap-4 border-t border-ivory pt-4">
       <span className="font-display text-3xl text-gold-ink italic">{number}</span>
       <span className="font-display text-3xl">{children}</span>
     </legend>
@@ -162,14 +162,14 @@ export function Checkout() {
               {methods.map((method, i) => (
                 <label
                   key={method}
-                  className="flex cursor-pointer items-center gap-4 border border-charcoal/40 p-4"
+                  className="flex cursor-pointer items-center gap-4 border border-ivory/40 p-4"
                 >
                   <input
                     type="radio"
                     name="paymentMethod"
                     value={method}
                     defaultChecked={i === 0}
-                    className="size-5 accent-charcoal"
+                    className="size-5 accent-rose"
                   />
                   <span>
                     <span className="block font-semibold">{t(`payment.${method}`)}</span>
@@ -181,22 +181,22 @@ export function Checkout() {
           </fieldset>
         </div>
 
-        <aside className="self-start bg-beige p-6 lg:sticky lg:top-32 lg:col-span-4 lg:col-start-9">
+        <aside className="self-start bg-blush/10 p-6 lg:sticky lg:top-32 lg:col-span-4 lg:col-start-9">
           <h2 className="mb-4 text-3xl italic">{t('summary')}</h2>
           {failed && (
-            <p role="alert" className="font-semibold text-red-800">
+            <p role="alert" className="font-semibold text-red-300">
               {t('quoteFailed')}
             </p>
           )}
           {quote && (
             <>
-              <ul className="mb-4 border-b border-charcoal/30 pb-4">
+              <ul className="mb-4 border-b border-ivory/30 pb-4">
                 {quote.lines.map((line) => (
                   <li key={`${line.productId}:${line.variantId}`} className="flex justify-between gap-4 py-1">
                     <span>
                       {line.quantity} × {line.name} ({line.variantLabel})
                       {line.issue && (
-                        <span className="block text-sm font-semibold text-red-800">
+                        <span className="block text-sm font-semibold text-red-300">
                           {t(`issues.${line.issue}`, { count: line.maxQuantity })}
                         </span>
                       )}
@@ -224,7 +224,7 @@ export function Checkout() {
                 </Button>
               </div>
               {quote.coupon?.problem && (
-                <p role="alert" className="mb-3 text-sm font-semibold text-red-800">
+                <p role="alert" className="mb-3 text-sm font-semibold text-red-300">
                   {t(`couponProblems.${quote.coupon.problem}`)}
                 </p>
               )}
@@ -243,7 +243,7 @@ export function Checkout() {
           >
             {status === 'sending' ? t('sending') : t('placeOrder')}
           </Button>
-          <p role="alert" className="mt-3 font-semibold text-red-800">
+          <p role="alert" className="mt-3 font-semibold text-red-300">
             {message ? t(message) : ''}
           </p>
         </aside>

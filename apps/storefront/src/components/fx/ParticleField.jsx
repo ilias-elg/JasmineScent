@@ -11,15 +11,6 @@ const TONES = [
   ['183,110,121', '122,58,78'],
 ];
 
-// Behind the light pages: deeper pinks, which show on ivory and beige.
-const PAGE_TONES = [
-  ['255,236,232', '232,160,180'],
-  ['244,194,194', '214,130,150'],
-  ['232,160,180', '183,110,121'],
-  ['214,130,150', '183,110,121'],
-  ['183,110,121', '150,80,98'],
-];
-
 function sprite([core, edge]) {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 64;
@@ -38,7 +29,7 @@ const between = (min, max) => min + Math.random() * (max - min);
 
 /**
  * `drift`: a slowly turning sphere seen from inside. `rise`: sparks floating upwards.
- * `page`: one fixed canvas behind the whole shop, sparse and soft so that text stays easy to read.
+ * `page`: one fixed canvas behind the whole shop.
  */
 export function ParticleField({ variant = 'drift', page = false }) {
   const ref = useRef(null);
@@ -49,8 +40,8 @@ export function ParticleField({ variant = 'drift', page = false }) {
     if (!context) return undefined;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const small = window.innerWidth < 768;
-    const sprites = (page ? PAGE_TONES : TONES).map(sprite);
-    const [onSmall, onLarge] = variant === 'rise' ? [35, 80] : page ? [110, 320] : [260, 700];
+    const sprites = TONES.map(sprite);
+    const [onSmall, onLarge] = variant === 'rise' ? [35, 80] : page ? [220, 600] : [260, 700];
     const count = small ? onSmall : onLarge;
     const rising = () => ({ x: Math.random(), y: Math.random(), speed: between(0.0006, 0.002) });
     const orbiting = () => {
@@ -95,8 +86,7 @@ export function ParticleField({ variant = 'drift', page = false }) {
 
     function draw() {
       context.clearRect(0, 0, width, height);
-      // Adding light would vanish on ivory, so the page backdrop paints normally.
-      context.globalCompositeOperation = page ? 'source-over' : 'lighter';
+      context.globalCompositeOperation = 'lighter';
       pointer.easedX += (pointer.x - pointer.easedX) * 0.06;
       pointer.easedY += (pointer.y - pointer.easedY) * 0.06;
 
@@ -117,7 +107,7 @@ export function ParticleField({ variant = 'drift', page = false }) {
           orb.x * width + Math.sin(time * 1.4 + orb.phase) * 60 + pointer.easedX * orb.size * 0.3,
           orb.y * height + Math.cos(time + orb.phase) * 45 + pointer.easedY * orb.size * 0.3,
           orb.size,
-          page ? 0.4 : 0.75,
+          0.75,
         );
       }
 
@@ -191,12 +181,12 @@ export function ParticleField({ variant = 'drift', page = false }) {
     <canvas
       ref={ref}
       aria-hidden="true"
-      className={`pointer-events-none inset-0 size-full ${page ? 'fixed -z-10 opacity-70' : 'absolute'}`}
+      className={`pointer-events-none inset-0 size-full ${page ? 'fixed -z-10' : 'absolute'}`}
     />
   );
 }
 
-/** The glow and sparks of the dark spreads, which are opaque and so carry their own. */
+/** The glow and sparks of the menu, which opens above the page and so carries its own. */
 export function NightSky({ variant }) {
   return (
     <div aria-hidden="true" className="fx-night pointer-events-none absolute inset-0 overflow-hidden">

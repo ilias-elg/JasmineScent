@@ -1,7 +1,7 @@
 import { useId } from 'react';
 
 const CONTROL =
-  'w-full rounded-none border-0 border-b border-charcoal/30 bg-transparent py-3 text-base outline-none transition-colors focus:border-charcoal aria-invalid:border-red-800';
+  'w-full rounded-none border-0 border-b border-ivory/30 bg-transparent py-3 text-base outline-none transition-colors focus:border-ivory aria-invalid:border-red-300';
 
 /** Labelled input, textarea or select with an error message. */
 export function Field({ label, error, as: Control = 'input', className = '', ...props }) {
@@ -19,7 +19,7 @@ export function Field({ label, error, as: Control = 'input', className = '', ...
         {...props}
       />
       {error && (
-        <p id={`${id}-error`} className="mt-1 text-sm text-red-800">
+        <p id={`${id}-error`} className="mt-1 text-sm text-red-300">
           {error}
         </p>
       )}

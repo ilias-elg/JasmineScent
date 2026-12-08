@@ -8,7 +8,7 @@ import { Reveal } from '../ui/Reveal.jsx';
 function Note({ text, className = '' }) {
   if (!text) return null;
   return (
-    <div className={`flex flex-col justify-between border-t border-charcoal pt-4 ${className}`}>
+    <div className={`flex flex-col justify-between border-t border-ivory pt-4 ${className}`}>
       <p className="font-display text-2xl leading-snug italic sm:text-3xl">{text}</p>
       <span aria-hidden="true" className="mt-6 font-display text-6xl leading-none text-gold">
         &#8258;

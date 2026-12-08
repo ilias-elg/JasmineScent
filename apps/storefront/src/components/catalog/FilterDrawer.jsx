@@ -8,7 +8,7 @@ function Group({ legend, name, options, selected }) {
   if (!options.length) return null;
   const chosen = selected?.split(',') ?? [];
   return (
-    <fieldset className="border-t border-charcoal/30 py-5">
+    <fieldset className="border-t border-ivory/30 py-5">
       <legend className="label float-start mb-3 w-full text-gold-ink">{legend}</legend>
       <ul className="clear-both space-y-1">
         {options.map((option) => (
@@ -19,7 +19,7 @@ function Group({ legend, name, options, selected }) {
                 name={name}
                 value={option.value}
                 defaultChecked={chosen.includes(option.value)}
-                className="size-4 accent-charcoal"
+                className="size-4 accent-rose"
               />
               <span className="grow font-display text-xl">{option.label}</span>
               <span className="text-sm text-smoke">{option.count}</span>
@@ -63,7 +63,7 @@ export function FilterDrawer({ open, onClose, facets, filters, hide = [], onAppl
       // A click on the backdrop lands on the dialog itself.
       onClick={(event) => event.target === ref.current && onClose()}
       aria-label={t('filters')}
-      className="my-0 ms-auto me-0 h-dvh max-h-none w-full max-w-md bg-ivory p-0 text-charcoal backdrop:bg-charcoal/50"
+      className="my-0 ms-auto me-0 h-dvh max-h-none w-full max-w-md bg-charcoal p-0 text-ivory backdrop:bg-black/70"
     >
       {open && (
         <form onSubmit={submit} className="flex h-full flex-col">
@@ -74,18 +74,18 @@ export function FilterDrawer({ open, onClose, facets, filters, hide = [], onAppl
             </button>
           </div>
           <div className="grow overflow-y-auto px-6">
-            <label className="flex cursor-pointer items-center gap-3 border-t border-charcoal/30 py-5">
+            <label className="flex cursor-pointer items-center gap-3 border-t border-ivory/30 py-5">
               <input
                 type="checkbox"
                 name="available"
                 value="true"
                 defaultChecked={filters.available === 'true'}
-                className="size-4 accent-charcoal"
+                className="size-4 accent-rose"
               />
               <span className="grow font-display text-xl">{t('inStockOnly')}</span>
               <span className="text-sm text-smoke">{facets.available}</span>
             </label>
-            <fieldset className="border-t border-charcoal/30 py-5">
+            <fieldset className="border-t border-ivory/30 py-5">
               <legend className="label float-start mb-3 w-full text-gold-ink">{t('priceDH')}</legend>
               <div className="clear-both grid grid-cols-2 gap-5">
                 {[
@@ -101,7 +101,7 @@ export function FilterDrawer({ open, onClose, facets, filters, hide = [], onAppl
                       inputMode="numeric"
                       defaultValue={filters[name]}
                       placeholder={String(Math.round(cents / 100))}
-                      className="w-full border-b border-charcoal/30 bg-transparent py-2 text-base text-charcoal"
+                      className="w-full border-b border-ivory/30 bg-transparent py-2 text-base text-ivory"
                     />
                   </label>
                 ))}
@@ -117,7 +117,7 @@ export function FilterDrawer({ open, onClose, facets, filters, hide = [], onAppl
               />
             ))}
           </div>
-          <div className="grid grid-cols-2 gap-3 border-t border-charcoal/30 p-4">
+          <div className="grid grid-cols-2 gap-3 border-t border-ivory/30 p-4">
             <Button
               variant="outline"
               className="px-3"

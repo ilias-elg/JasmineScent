@@ -13,7 +13,7 @@ function Vial({ ratio }) {
         y={55 - height * 0.62}
         width="12"
         height={height * 0.62 - 0.5}
-        className="fill-champagne"
+        className="fill-rose"
         stroke="none"
       />
     </svg>
@@ -30,7 +30,7 @@ export function SizeSelector({ variants, selected, onSelect }) {
         {variants.map((variant) => (
           <label
             key={variant.id}
-            className={`relative flex cursor-pointer flex-col items-center gap-2 border px-2 py-4 text-center transition-colors has-focus-visible:outline-2 has-focus-visible:outline-gold-ink ${variant.id === selected ? 'border-charcoal bg-beige' : 'border-charcoal/25'} ${variant.inStock ? '' : 'cursor-not-allowed line-through opacity-75'}`}
+            className={`relative flex cursor-pointer flex-col items-center gap-2 border px-2 py-4 text-center transition-colors has-focus-visible:outline-2 has-focus-visible:outline-gold-ink ${variant.id === selected ? 'border-blush bg-blush/15' : 'border-ivory/25'} ${variant.inStock ? '' : 'cursor-not-allowed line-through opacity-75'}`}
           >
             <input
               type="radio"

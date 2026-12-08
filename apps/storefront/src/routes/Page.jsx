@@ -152,14 +152,14 @@ export function ContentPage() {
   return (
     <article className="container-maison py-14 lg:py-20">
       <div className="mx-auto max-w-3xl">
-        <h1 className="border-b border-charcoal pb-6 text-5xl sm:text-7xl">{content.title}</h1>
+        <h1 className="border-b border-ivory pb-6 text-5xl sm:text-7xl">{content.title}</h1>
         <div className="mt-10 space-y-5 text-lg leading-relaxed text-smoke">
           <Body text={content.body} />
         </div>
         {content.faq.length > 0 && (
-          <div className="mt-10 border-b border-charcoal/30">
+          <div className="mt-10 border-b border-ivory/30">
             {content.faq.map((item) => (
-              <details key={item.question} className="border-t border-charcoal/30">
+              <details key={item.question} className="border-t border-ivory/30">
                 <summary className="cursor-pointer py-5 font-display text-2xl">{item.question}</summary>
                 <p className="pb-5 text-smoke">{item.answer}</p>
               </details>

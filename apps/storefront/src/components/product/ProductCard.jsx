@@ -13,7 +13,9 @@ export function ProductCard({ product, lang, large = false }) {
     'absolute inset-0 size-full object-contain mix-blend-multiply transition-opacity duration-500';
   return (
     <article className="fx-card group relative flex h-full flex-col" onPointerMove={trackGlow}>
-      <div className={`relative ${large ? 'aspect-[4/5] lg:aspect-auto lg:grow' : 'aspect-[4/5]'}`}>
+      <div
+        className={`fx-plate relative mb-3 ${large ? 'aspect-[4/5] lg:aspect-auto lg:grow' : 'aspect-[4/5]'}`}
+      >
         {image && (
           <Photo
             image={image}
@@ -30,12 +32,12 @@ export function ProductCard({ product, lang, large = false }) {
           />
         )}
         {(!product.inStock || product.onSale) && (
-          <p className="label absolute start-0 top-0 bg-charcoal px-3 py-1.5 text-ivory">
+          <p className="label absolute start-0 top-0 bg-blush px-3 py-1.5 text-charcoal">
             {t(product.inStock ? 'onSale' : 'soldOut')}
           </p>
         )}
       </div>
-      <div className="border-t border-charcoal/30 pt-3">
+      <div className="border-t border-ivory/30 pt-3">
         {product.brand && <p className="label text-gold-ink">{product.brand.name}</p>}
         <h3 className={`mt-1 leading-tight ${large ? 'text-3xl sm:text-4xl' : 'text-xl sm:text-2xl'}`}>
           {/* The link's overlay makes the whole card clickable. */}
@@ -50,7 +52,7 @@ export function ProductCard({ product, lang, large = false }) {
               className={`flex items-baseline gap-2 ${variant.inStock ? '' : 'line-through'}`}
             >
               <dt className="font-medium whitespace-nowrap">{variant.label}</dt>
-              <span aria-hidden="true" className="grow border-b border-dotted border-charcoal/30" />
+              <span aria-hidden="true" className="grow border-b border-dotted border-ivory/30" />
               <dd className="font-semibold whitespace-nowrap">
                 {formatMAD(variant.priceCents)}
                 {!variant.inStock && <span className="sr-only"> ({t('soldOut')})</span>}

@@ -23,7 +23,7 @@ export function Marquee({ section, lang }) {
     </ul>
   );
   return (
-    <section aria-label={t('houses')} className="flex items-center border-y border-charcoal/30">
+    <section aria-label={t('houses')} className="flex items-center border-y border-ivory/30">
       <div className="grow overflow-hidden py-5">
         <div className={`marquee flex w-max ${paused ? 'marquee-paused' : ''}`}>
           {row(false)}
@@ -34,7 +34,7 @@ export function Marquee({ section, lang }) {
         type="button"
         onClick={() => setPaused(!paused)}
         aria-label={t(paused ? 'playMarquee' : 'pauseMarquee')}
-        className="inline-flex size-12 shrink-0 items-center justify-center border-s border-charcoal/30 motion-reduce:hidden"
+        className="inline-flex size-12 shrink-0 items-center justify-center border-s border-ivory/30 motion-reduce:hidden"
       >
         {paused ? <Play size={16} strokeWidth={1.25} /> : <Pause size={16} strokeWidth={1.25} />}
       </button>

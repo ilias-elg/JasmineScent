@@ -21,7 +21,7 @@ function SignIn({ lang, failed }) {
     <div className="max-w-md">
       <p className="text-lg">{t('signInText')}</p>
       {failed && (
-        <p role="alert" className="mt-4 font-semibold text-red-800">
+        <p role="alert" className="mt-4 font-semibold text-red-300">
           {t('signInFailed')}
         </p>
       )}
@@ -29,7 +29,7 @@ function SignIn({ lang, failed }) {
         // A full page load: Google's screen replaces ours.
         <a
           href={`/api/auth/google?next=/${lang}/compte`}
-          className="label mt-8 inline-flex min-h-12 items-center border border-charcoal bg-charcoal px-8 text-ivory"
+          className="label mt-8 inline-flex min-h-12 items-center border border-blush bg-blush px-8 text-charcoal"
         >
           {t('continueWithGoogle')}
         </a>
@@ -53,16 +53,16 @@ function Orders({ lang }) {
   const date = new Intl.DateTimeFormat(lang, { dateStyle: 'long' });
   return (
     <section>
-      <h2 className="border-t border-charcoal pt-4 text-4xl italic">{t('myOrders')}</h2>
+      <h2 className="border-t border-ivory pt-4 text-4xl italic">{t('myOrders')}</h2>
       {failed && (
-        <p role="alert" className="mt-6 font-semibold text-red-800">
+        <p role="alert" className="mt-6 font-semibold text-red-300">
           {t('ordersFailed')}
         </p>
       )}
       {orders?.length === 0 && <p className="mt-6">{t('noOrders')}</p>}
       <ul>
         {orders?.map((order) => (
-          <li key={order.number} className="border-b border-charcoal/30 py-5">
+          <li key={order.number} className="border-b border-ivory/30 py-5">
             <p className="flex flex-wrap justify-between gap-2">
               <span className="label">
                 <bdi dir="ltr">{order.number}</bdi>
@@ -120,7 +120,7 @@ function Profile({ user, onSaved }) {
   );
   return (
     <form onSubmit={submit} noValidate className="space-y-5">
-      <h2 className="border-t border-charcoal pt-4 text-4xl italic">{t('myDetails')}</h2>
+      <h2 className="border-t border-ivory pt-4 text-4xl italic">{t('myDetails')}</h2>
       <p>{user.email}</p>
       {field('name', { autoComplete: 'name' })}
       {field('phone', { type: 'tel', autoComplete: 'tel' })}

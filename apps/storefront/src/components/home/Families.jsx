@@ -17,7 +17,7 @@ export function Families({ section, lang, number, tone }) {
         {section.families.map((family, i) => (
           <li key={family.key} className={`w-[68vw] shrink-0 snap-start sm:w-80 ${i % 2 ? 'sm:pt-14' : ''}`}>
             <Link to={`/${lang}/collections?family=${family.key}`} className="group block">
-              <div className="aspect-[3/4] overflow-hidden border border-charcoal/20">
+              <div className="fx-plate aspect-[3/4] overflow-hidden">
                 {family.image && (
                   <Photo
                     image={family.image}

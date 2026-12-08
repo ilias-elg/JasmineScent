@@ -62,7 +62,7 @@ export function listingMeta({ kind, info, filters, pathname, list }, { origin, s
 function SearchForm({ q }) {
   const { t } = useTranslation();
   return (
-    <Form method="get" role="search" className="mt-8 flex max-w-2xl items-end gap-3 border-b border-charcoal">
+    <Form method="get" role="search" className="mt-8 flex max-w-2xl items-end gap-3 border-b border-ivory">
       <input
         // A new address resets the field to what was searched.
         key={q}
@@ -115,7 +115,7 @@ function ActiveFilters({ filters, facets, hide, onChange }) {
           <button
             type="button"
             onClick={() => onChange({ ...chip.next, page: '' })}
-            className="label inline-flex min-h-9 items-center gap-2 border border-charcoal/40 px-3"
+            className="label inline-flex min-h-9 items-center gap-2 border border-ivory/40 px-3"
           >
             <span className="sr-only">{t('remove')} </span>
             {chip.label}
@@ -144,7 +144,7 @@ export function Listing() {
 
   return (
     <div className="container-maison pt-6 pb-20">
-      <p className="label flex justify-between border-b border-charcoal/30 pb-3">
+      <p className="label flex justify-between border-b border-ivory/30 pb-3">
         <span>{t(`listingKind.${kind}`)}</span>
         <span>{t('references', { count: list.total })}</span>
       </p>
@@ -154,7 +154,7 @@ export function Listing() {
         {kind === 'search' && <SearchForm q={filters.q ?? ''} />}
       </header>
 
-      <div className="flex items-center justify-between gap-4 border-y border-charcoal/30">
+      <div className="flex items-center justify-between gap-4 border-y border-ivory/30">
         <button
           type="button"
           onClick={() => setOpen(true)}

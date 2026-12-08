@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
 import { isRouteErrorResponse, useLocation, useRouteError } from 'react-router';
-import { NightSky } from '../components/fx/ParticleField.jsx';
 import { Button } from '../components/ui/Button.jsx';
 import { localeFromPath } from '../i18n/index.js';
 
@@ -8,8 +7,7 @@ function Message({ kind }) {
   const { t } = useTranslation();
   const lang = localeFromPath(useLocation().pathname);
   return (
-    <section className="relative overflow-hidden bg-charcoal text-ivory">
-      <NightSky variant="rise" />
+    <section className="relative overflow-hidden">
       <div className="container-maison relative py-28 text-center">
         {kind === 'notFound' && (
           <p aria-hidden="true" className="fx-title fx-flicker font-display text-[9rem] leading-none">
