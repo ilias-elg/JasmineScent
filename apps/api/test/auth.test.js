@@ -205,3 +205,29 @@ test('GitHub: only a verified email makes an account, the primary one preferred'
   const res = await call('/auth/github');
   assert.equal(new URL(res.headers.get('location')).hostname, 'github.com');
 });
+
+test('for any customer, a password set before Google or GitHub proved the email stops working', async () => {
+  for (const [email, via] of [
+    ['cust-google@example.com', (e) => userFromGoogle(env, profile('801', e))],
+    [
+      'cust-github@example.com',
+      (e) =>
+        userFromGithub(env, {
+          id: 802,
+          username: 'c',
+          emails: [{ value: e, verified: true, primary: true }],
+        }),
+    ],
+  ]) {
+    const body = { name: 'Squatter', email, password: 'attacker pass' };
+    assert.equal((await call('/auth/register', { method: 'POST', body })).status, 201);
+    const owner = await via(email);
+    assert.equal(owner.role, 'customer');
+    const stored = await User.findOne({ email }).select('+passwordHash');
+    assert.equal(stored.passwordHash, undefined);
+    assert.equal(
+      (await call('/auth/login', { method: 'POST', body: { email, password: 'attacker pass' } })).status,
+      401,
+    );
+  }
+});
