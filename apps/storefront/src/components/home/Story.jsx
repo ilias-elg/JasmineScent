@@ -14,7 +14,7 @@ export function Story({ section, number }) {
             <span aria-hidden="true" className="mb-2 block font-display text-9xl leading-[0.8] text-gold">
               &laquo;
             </span>
-            <blockquote className="font-display text-4xl leading-tight italic sm:text-5xl lg:text-6xl">
+            <blockquote className="font-display text-4xl leading-tight  sm:text-5xl lg:text-6xl">
               <p>{section.text}</p>
             </blockquote>
           </figure>

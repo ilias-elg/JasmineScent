@@ -21,7 +21,7 @@ export function Gallery({ images, name }) {
             eager={i === 0}
             widths={[640, 960, 1400]}
             sizes="(min-width: 1024px) 55vw, 90vw"
-            className="aspect-[4/5] w-full object-contain mix-blend-multiply"
+            className="aspect-[4/5] w-full object-cover"
           />
         </li>
       ))}

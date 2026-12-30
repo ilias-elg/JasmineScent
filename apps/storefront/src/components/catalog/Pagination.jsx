@@ -15,7 +15,7 @@ export function Pagination({ page, pages, filters }) {
             <Link
               to={to(n)}
               aria-current={n === page ? 'page' : undefined}
-              className={`inline-flex size-11 items-center justify-center font-display text-2xl italic ${n === page ? 'border-b border-ivory' : 'text-smoke'}`}
+              className={`inline-flex size-11 items-center justify-center font-display text-2xl  ${n === page ? 'border-b border-ivory' : 'text-smoke'}`}
             >
               {n}
             </Link>

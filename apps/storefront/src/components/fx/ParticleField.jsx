@@ -41,7 +41,7 @@ export function ParticleField({ variant = 'drift', page = false }) {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const small = window.innerWidth < 768;
     const sprites = TONES.map(sprite);
-    const [onSmall, onLarge] = variant === 'rise' ? [35, 80] : page ? [220, 600] : [260, 700];
+    const [onSmall, onLarge] = variant === 'rise' ? [35, 80] : page ? [70, 180] : [90, 220];
     const count = small ? onSmall : onLarge;
     const rising = () => ({ x: Math.random(), y: Math.random(), speed: between(0.0006, 0.002) });
     const orbiting = () => {
@@ -65,7 +65,7 @@ export function ParticleField({ variant = 'drift', page = false }) {
     });
 
     // A few large, soft orbs floating in front.
-    const orbs = Array.from({ length: small ? 3 : 7 }, () => ({
+    const orbs = Array.from({ length: small ? 1 : 2 }, () => ({
       x: Math.random(),
       y: Math.random(),
       size: between(50, 130),
@@ -107,7 +107,7 @@ export function ParticleField({ variant = 'drift', page = false }) {
           orb.x * width + Math.sin(time * 1.4 + orb.phase) * 60 + pointer.easedX * orb.size * 0.3,
           orb.y * height + Math.cos(time + orb.phase) * 45 + pointer.easedY * orb.size * 0.3,
           orb.size,
-          0.75,
+          0.4,
         );
       }
 

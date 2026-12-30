@@ -68,7 +68,7 @@ export function FilterDrawer({ open, onClose, facets, filters, hide = [], onAppl
       {open && (
         <form onSubmit={submit} className="flex h-full flex-col">
           <div className="flex items-center justify-between px-6 py-4">
-            <h2 className="text-4xl italic">{t('filters')}</h2>
+            <h2 className="text-4xl ">{t('filters')}</h2>
             <button type="button" onClick={onClose} aria-label={t('close')} className="-me-2 p-2">
               <X strokeWidth={1} />
             </button>

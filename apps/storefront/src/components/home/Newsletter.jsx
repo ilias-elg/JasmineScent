@@ -33,7 +33,7 @@ export function Newsletter({ section }) {
     <section className="border-t border-ivory/30 bg-blush/10">
       <div className="container-maison grid items-end gap-10 py-16 lg:grid-cols-12 lg:py-24">
         <div className="lg:col-span-7">
-          <h2 className="text-5xl leading-[0.95] italic sm:text-7xl">{section.title}</h2>
+          <h2 className="text-5xl leading-[0.95]  sm:text-7xl">{section.title}</h2>
           {section.text && <p className="mt-5 max-w-md text-smoke">{section.text}</p>}
         </div>
         <form onSubmit={submit} noValidate className="lg:col-span-5">

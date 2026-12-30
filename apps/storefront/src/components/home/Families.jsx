@@ -14,8 +14,8 @@ export function Families({ section, lang, number, tone }) {
         aria-label={section.title}
         className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 pb-6 sm:-mx-8 sm:scroll-px-8 sm:px-8 lg:-mx-14 lg:scroll-px-14 lg:gap-8 lg:px-14"
       >
-        {section.families.map((family, i) => (
-          <li key={family.key} className={`w-[68vw] shrink-0 snap-start sm:w-80 ${i % 2 ? 'sm:pt-14' : ''}`}>
+        {section.families.map((family) => (
+          <li key={family.key} className={`w-[68vw] shrink-0 snap-start sm:w-80 `}>
             <Link to={`/${lang}/collections?family=${family.key}`} className="group block">
               <div className="fx-plate aspect-[3/4] overflow-hidden">
                 {family.image && (
@@ -23,14 +23,14 @@ export function Families({ section, lang, number, tone }) {
                     image={family.image}
                     alt=""
                     sizes="(min-width: 640px) 20rem, 68vw"
-                    className="size-full object-contain mix-blend-multiply transition-transform duration-700 group-hover:scale-105"
+                    className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 )}
               </div>
-              <span className="relative -mt-8 block ps-3 font-display text-6xl leading-none italic">
+              <span className="mt-4 block font-display text-4xl leading-none">
                 {t(`families.${family.key}`)}
               </span>
-              <span className="label mt-3 block ps-3 text-gold-ink">
+              <span className="label mt-2 block text-gold-ink">
                 {t('references', { count: family.count })}
               </span>
             </Link>

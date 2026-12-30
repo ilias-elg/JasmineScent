@@ -9,10 +9,7 @@ function Note({ text, className = '' }) {
   if (!text) return null;
   return (
     <div className={`flex flex-col justify-between border-t border-ivory pt-4 ${className}`}>
-      <p className="font-display text-2xl leading-snug italic sm:text-3xl">{text}</p>
-      <span aria-hidden="true" className="mt-6 font-display text-6xl leading-none text-gold">
-        &#8258;
-      </span>
+      <p className="font-display text-xl leading-snug sm:text-2xl">{text}</p>
     </div>
   );
 }
@@ -21,36 +18,19 @@ const card = (product, lang, props) => (
   <ProductCard key={product.id} product={product} lang={lang} {...props} />
 );
 
-// Three irregular grids, so neighbouring chapters never look alike.
+const GRID = 'grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4 lg:gap-x-8';
+
+const plain = ({ products, lang, text }) => (
+  <>
+    <Note text={text} className="mb-10 max-w-xl" />
+    <div className={GRID}>{products.map((product) => card(product, lang))}</div>
+  </>
+);
+
 const layouts = {
-  // One large plate, a text tile and three small ones.
-  lead: ({ products: [first, ...rest], lang, text }) => (
-    <div className="grid grid-cols-2 gap-x-5 gap-y-12 lg:grid-cols-4 lg:gap-x-10">
-      <div className="col-span-2 lg:row-span-2">{card(first, lang, { large: true })}</div>
-      <Note text={text} />
-      {rest.map((product) => card(product, lang))}
-    </div>
-  ),
-  stagger: ({ products, lang, text }) => (
-    <>
-      <Note text={text} className="mb-12 max-w-xl lg:ms-[25%]" />
-      <div className="grid grid-cols-2 gap-x-5 gap-y-12 lg:grid-cols-4 lg:gap-x-10 lg:pb-16">
-        {products.map((product, i) => (
-          <div key={product.id} className={i % 2 ? 'lg:translate-y-16' : ''}>
-            {card(product, lang)}
-          </div>
-        ))}
-      </div>
-    </>
-  ),
-  split: ({ products, lang, text }) => (
-    <div className="grid gap-x-10 gap-y-12 lg:grid-cols-12">
-      <Note text={text} className="lg:sticky lg:top-32 lg:col-span-4 lg:self-start" />
-      <div className="grid grid-cols-2 gap-x-5 gap-y-12 lg:col-span-7 lg:col-start-6 lg:gap-x-10">
-        {products.map((product) => card(product, lang))}
-      </div>
-    </div>
-  ),
+  lead: plain,
+  stagger: plain,
+  split: plain,
 };
 
 export const LAYOUTS = {

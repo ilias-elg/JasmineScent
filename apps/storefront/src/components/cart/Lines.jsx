@@ -12,14 +12,7 @@ function Line({ line, lang }) {
   return (
     <li className="flex gap-4 border-b border-ivory/30 py-5">
       <div className="fx-plate h-28 w-22 shrink-0">
-        {line.image && (
-          <Photo
-            image={line.image}
-            alt=""
-            widths={[200]}
-            className="size-full object-contain mix-blend-multiply"
-          />
-        )}
+        {line.image && <Photo image={line.image} alt="" widths={[200]} className="size-full object-cover" />}
       </div>
       <div className="flex min-w-0 grow flex-col">
         {line.brandName && <p className="label text-gold-ink">{line.brandName}</p>}

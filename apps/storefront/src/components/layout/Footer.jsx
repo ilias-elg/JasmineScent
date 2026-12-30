@@ -10,7 +10,7 @@ function Column({ title, children }) {
   );
 }
 
-const linkClass = 'break-words hover:italic';
+const linkClass = 'break-words ';
 
 const External = ({ href, children }) => (
   <li>
@@ -30,7 +30,7 @@ export function Footer({ settings, lang }) {
   return (
     <footer className="overflow-hidden border-t border-ivory/30 bg-blush/5">
       <div className="container-maison grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-4">
-        <p className="max-w-xs font-display text-2xl italic">{shipping.deliveryEstimate}</p>
+        <p className="max-w-xs font-display text-2xl ">{shipping.deliveryEstimate}</p>
         <Column title={t('menu')}>
           {navigation.map((item) => (
             <li key={item.href}>
@@ -80,7 +80,7 @@ export function Footer({ settings, lang }) {
       <div className="container-maison">
         <p
           aria-hidden="true"
-          className="border-t border-ivory pt-4 pb-8 text-center font-display text-[13.5vw] leading-[0.9] whitespace-nowrap italic min-[90rem]:text-[12rem]"
+          className="border-t border-ivory pt-4 pb-8 text-center font-display text-[13.5vw] leading-[0.9] whitespace-nowrap  min-[90rem]:text-[12rem]"
         >
           {storeName}
         </p>

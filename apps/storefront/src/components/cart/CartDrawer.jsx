@@ -33,7 +33,7 @@ export function CartDrawer({ lang }) {
       {open && (
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between border-b border-ivory/30 px-6 py-4">
-            <h2 className="text-4xl italic">{t('cart')}</h2>
+            <h2 className="text-4xl ">{t('cart')}</h2>
             <button type="button" onClick={cart.close} aria-label={t('close')} className="-me-2 p-2">
               <X strokeWidth={1.25} />
             </button>

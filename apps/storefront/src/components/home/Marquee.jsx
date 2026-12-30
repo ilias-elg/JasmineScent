@@ -10,7 +10,7 @@ export function Marquee({ section, lang }) {
   const row = (copy) => (
     <ul className="flex shrink-0 items-center" aria-hidden={copy || undefined}>
       {section.brands.map((brand) => (
-        <li key={brand.slug} className="px-7 font-display text-3xl whitespace-nowrap italic sm:text-4xl">
+        <li key={brand.slug} className="px-7 font-display text-3xl whitespace-nowrap  sm:text-4xl">
           <Link
             to={`/${lang}/marques/${brand.slug}`}
             tabIndex={copy ? -1 : undefined}

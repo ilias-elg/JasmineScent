@@ -9,8 +9,7 @@ export function ProductCard({ product, lang, large = false }) {
   const { t } = useTranslation();
   const { image, hoverImage } = product;
   const sizes = large ? '(min-width: 1024px) 45vw, 100vw' : '(min-width: 1024px) 22vw, 50vw';
-  const photo =
-    'absolute inset-0 size-full object-contain mix-blend-multiply transition-opacity duration-500';
+  const photo = 'absolute inset-0 size-full object-cover transition-opacity duration-500';
   return (
     <article className="fx-card group relative flex h-full flex-col" onPointerMove={trackGlow}>
       <div

@@ -21,9 +21,7 @@ export function Collections({ section, lang, number, tone }) {
               <span aria-hidden="true" className="label w-8 shrink-0 text-gold-ink">
                 {numeral(i)}
               </span>
-              <span className="grow font-display text-3xl leading-tight group-hover:italic sm:text-5xl">
-                {collection.name}
-              </span>
+              <span className="grow font-display text-3xl leading-tight  sm:text-5xl">{collection.name}</span>
               <span className="label whitespace-nowrap text-smoke max-sm:hidden">
                 {t('references', { count: collection.count })}
               </span>
