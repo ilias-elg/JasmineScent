@@ -8,7 +8,7 @@ import { NightSky } from '../fx/ParticleField.jsx';
 
 const LANGUAGE_NAMES = { fr: 'Français', ar: 'العربية', en: 'English' };
 const ICON = 'inline-flex size-11 items-center justify-center transition-colors hover:text-gold-ink';
-const WORDMARK = 'font-display leading-none italic tracking-tight whitespace-nowrap';
+const WORDMARK = 'font-sans font-medium leading-none tracking-[0.28em] whitespace-nowrap uppercase';
 const numeral = (i) => String(i + 1).padStart(2, '0');
 
 /**
@@ -50,7 +50,7 @@ function Contents({ open, onClose, settings, lang }) {
           className="fx-menu container-maison relative flex min-h-full flex-col pb-10"
         >
           <div className="flex h-20 shrink-0 items-center justify-between border-b border-ivory/30 lg:h-24">
-            <span className={`${WORDMARK} text-3xl lg:text-5xl`}>{settings.storeName}</span>
+            <span className={`${WORDMARK} text-lg lg:text-xl`}>{settings.storeName}</span>
             <button type="button" className={`${ICON} -me-3`} onClick={onClose} aria-label={t('closeMenu')}>
               <X strokeWidth={1} size={28} />
             </button>
@@ -63,7 +63,7 @@ function Contents({ open, onClose, settings, lang }) {
                     <span aria-hidden="true" className="label text-champagne">
                       {numeral(i)}
                     </span>
-                    <span className="font-display text-5xl hover:italic sm:text-7xl">{item.label}</span>
+                    <span className="font-display text-4xl sm:text-6xl">{item.label}</span>
                   </Link>
                 </li>
               ))}
@@ -118,24 +118,24 @@ export function Header({ settings, lang }) {
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b border-ivory/30 transition-[background-color,box-shadow] duration-500 ${
-        scrolled ? 'bg-charcoal/80 shadow-[0_8px_30px_rgb(183_110_121/0.18)] backdrop-blur-lg' : 'bg-charcoal'
+      className={`sticky top-0 z-40 border-b border-ivory/15 transition-colors duration-300 ${
+        scrolled ? 'bg-charcoal/90 backdrop-blur-md' : 'bg-charcoal'
       }`}
     >
-      <div className="container-maison flex h-20 items-center justify-between gap-3 lg:h-24">
-        <Link to={`/${lang}`} className={`${WORDMARK} text-[2rem] sm:text-4xl lg:text-5xl`}>
+      <div className="container-maison flex h-16 items-center justify-between gap-3 lg:h-20">
+        <Link to={`/${lang}`} className={`${WORDMARK} text-base sm:text-lg`}>
           {settings.storeName}
         </Link>
         <div className="flex items-center">
-          <nav aria-label={t('mainNavigation')} className="me-4 hidden xl:block">
-            <ul className="flex gap-7">
-              {settings.navigation.map((item, i) => (
+          <nav aria-label={t('mainNavigation')} className="me-6 hidden lg:block">
+            <ul className="flex gap-9">
+              {settings.navigation.map((item) => (
                 <li key={item.href}>
-                  <NavLink to={item.href} className="fx-underline flex items-baseline gap-1.5 py-1">
-                    <span aria-hidden="true" className="text-xs font-semibold text-gold-ink">
-                      {numeral(i)}
-                    </span>
-                    <span className="font-display text-xl italic">{item.label}</span>
+                  <NavLink
+                    to={item.href}
+                    className="text-[0.8125rem] font-medium tracking-[0.16em] uppercase transition-colors hover:text-gold-ink aria-[current=page]:text-gold-ink"
+                  >
+                    {item.label}
                   </NavLink>
                 </li>
               ))}
@@ -162,14 +162,14 @@ export function Header({ settings, lang }) {
           </button>
           <button
             type="button"
-            className="label -me-1 ms-2 inline-flex h-11 items-center gap-3 border-s border-ivory/30 ps-4"
+            className={`${ICON} -me-3 lg:hidden`}
             onClick={() => setOpen(true)}
             aria-expanded={open}
+            aria-label={t('menu')}
           >
-            {t('menu')}
-            <span aria-hidden="true" className="flex w-6 flex-col items-end gap-1.5">
-              <span className="h-px w-6 bg-ivory" />
-              <span className="h-px w-4 bg-ivory" />
+            <span aria-hidden="true" className="flex w-5 flex-col gap-1.5">
+              <span className="h-px w-5 bg-ivory" />
+              <span className="h-px w-5 bg-ivory" />
             </span>
           </button>
         </div>

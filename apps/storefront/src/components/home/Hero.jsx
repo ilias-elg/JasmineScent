@@ -6,7 +6,7 @@ import { Button } from '../ui/Button.jsx';
 import { Photo } from '../ui/Photo.jsx';
 
 /** The cover: a night of rosé sparks, an oversized headline and a tall photograph that drifts as you scroll. */
-export function Hero({ section, storeName }) {
+export function Hero({ section }) {
   const frame = useRef(null);
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: frame, offset: ['start start', 'end start'] });
@@ -22,17 +22,12 @@ export function Hero({ section, storeName }) {
         words={['floral', 'oriental', 'musky', 'woody'].map((key) => t(`families.${key}`))}
       />
       <div className="container-maison relative">
-        <p className="label flex justify-between gap-4 border-b border-ivory/30 py-3">
-          <span>{section.eyebrow}</span>
-          <span>{data.season}</span>
-          <span className="max-sm:hidden">{storeName}</span>
-        </p>
         <div className="grid pb-14 lg:grid-cols-12 lg:pb-20">
           <m.div
             className="relative z-10 pt-10 lg:col-start-1 lg:col-end-7 lg:row-start-1 lg:self-center lg:pt-0"
             style={reduced ? undefined : { y: lift }}
           >
-            <h1 className="fx-rise fx-title text-[17vw] leading-[0.86] tracking-tight sm:text-[14vw] lg:text-[min(8.6vw,9.25rem)]">
+            <h1 className="fx-rise fx-title text-[13vw] leading-[0.95] tracking-tight sm:text-[11vw] lg:text-[min(6.2vw,6.75rem)]">
               {section.title}
             </h1>
           </m.div>
