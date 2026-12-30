@@ -122,6 +122,11 @@
     background: #f6eeec;
     color: var(--color-charcoal);
   }
+  /* Cut-out bottles float on the dark page, lit by a soft rosé glow. */
+  .fx-plate-clear {
+    background: radial-gradient(ellipse at 50% 55%, rgb(232 160 180 / 0.16), transparent 68%);
+    color: var(--color-ivory);
+  }
   .fx-title {
     color: var(--color-ivory);
     padding-bottom: 0.1em;

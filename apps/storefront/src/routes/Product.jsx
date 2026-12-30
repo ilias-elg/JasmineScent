@@ -135,7 +135,7 @@ function ProductPage({ product, related, guide }) {
 
       <div className="mt-8 grid gap-x-14 gap-y-10 lg:grid-cols-12">
         <div className="min-w-0 lg:col-span-7">
-          <Gallery images={product.images} name={product.name} />
+          <Gallery images={product.images} name={product.name} product={product} />
         </div>
         <div className="lg:sticky lg:top-32 lg:col-span-5 lg:self-start">
           {product.brand && <p className="label text-gold-ink">{product.brand.name}</p>}

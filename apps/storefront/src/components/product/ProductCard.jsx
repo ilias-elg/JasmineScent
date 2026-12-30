@@ -2,18 +2,21 @@ import { formatMAD } from '@jasmina/shared';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { trackGlow } from '../../lib/effects.js';
+import { cutoutImage } from '../../lib/cutouts.js';
 import { Photo } from '../ui/Photo.jsx';
 
 /** Editorial product card: large photo, brand, serif name, one price line per size. */
 export function ProductCard({ product, lang, large = false }) {
   const { t } = useTranslation();
-  const { image, hoverImage } = product;
+  const cutout = cutoutImage(product);
+  const image = cutout ?? product.image;
+  const hoverImage = cutout ? null : product.hoverImage;
   const sizes = large ? '(min-width: 1024px) 45vw, 100vw' : '(min-width: 1024px) 22vw, 50vw';
-  const photo = 'absolute inset-0 size-full object-cover transition-opacity duration-500';
+  const photo = `absolute inset-0 size-full transition-opacity duration-500 ${cutout ? 'object-contain p-3' : 'object-cover'}`;
   return (
     <article className="fx-card group relative flex h-full flex-col" onPointerMove={trackGlow}>
       <div
-        className={`fx-plate relative mb-3 ${large ? 'aspect-[4/5] lg:aspect-auto lg:grow' : 'aspect-[4/5]'}`}
+        className={`${cutout ? 'fx-plate-clear' : 'fx-plate'} relative mb-3 ${large ? 'aspect-[4/5] lg:aspect-auto lg:grow' : 'aspect-[4/5]'}`}
       >
         {image && (
           <Photo
