@@ -28,6 +28,9 @@ const schema = z.object({
   GOOGLE_CLIENT_ID: optional,
   GOOGLE_CLIENT_SECRET: optional,
   GOOGLE_CALLBACK_URL: optional,
+  GITHUB_CLIENT_ID: optional,
+  GITHUB_CLIENT_SECRET: optional,
+  GITHUB_CALLBACK_URL: optional,
   ADMIN_EMAILS: z
     .string()
     .default('')

@@ -6,13 +6,15 @@ import { connectDb, disconnectDb } from '../src/config/db.js';
 import { readEnv } from '../src/config/env.js';
 import { startMemoryMongo } from '../src/config/memoryDb.js';
 import { Order, User } from '../src/models/index.js';
-import { createSessions, userFromGoogle } from '../src/services/auth.js';
+import { createSessions, userFromGithub, userFromGoogle } from '../src/services/auth.js';
 
 const env = readEnv({
   NODE_ENV: 'test',
   JWT_SECRET: 'x'.repeat(40),
   GOOGLE_CLIENT_ID: 'test-client',
   GOOGLE_CLIENT_SECRET: 'test-secret',
+  GITHUB_CLIENT_ID: 'test-gh',
+  GITHUB_CLIENT_SECRET: 'test-gh-secret',
   ADMIN_EMAILS: 'Owner@Example.com',
 });
 let mongo;
@@ -121,4 +123,65 @@ test('a customer cannot change their email or role, and other sites cannot write
   assert.equal((await put({}, { origin: 'https://evil.example' })).status, 403);
   const ok = await (await put()).json();
   assert.deepEqual([ok.user.phone, ok.user.role], ['+212612345678', 'customer']);
+});
+
+test('email and password: sign up, sign in, wrong password, duplicate email', async () => {
+  const body = { name: 'Sara', email: 'Sara@Example.com', password: 'correct horse' };
+  const created = await call('/auth/register', { method: 'POST', body });
+  assert.equal(created.status, 201);
+  assert.match(created.headers.get('set-cookie'), /js_session=.*HttpOnly/);
+  const user = (await created.json()).user;
+  assert.deepEqual([user.email, user.role, 'passwordHash' in user], ['sara@example.com', 'customer', false]);
+  const stored = await User.findOne({ email: 'sara@example.com' }).select('+passwordHash');
+  assert.ok(stored.passwordHash.startsWith('scrypt$') && !stored.passwordHash.includes('correct horse'));
+
+  assert.equal((await call('/auth/register', { method: 'POST', body })).status, 409);
+  assert.equal((await call('/auth/register', { method: 'POST', body: { ...body, email: 'x@y.com', password: 'short' } })).status, 400);
+
+  const login = (password, email = 'sara@example.com') => call('/auth/login', { method: 'POST', body: { email, password } });
+  const ok = await login('correct horse');
+  assert.equal(ok.status, 200);
+  const cookie = ok.headers.get('set-cookie').split(';')[0];
+  assert.equal((await (await call('/auth/me', { cookie })).json()).user.email, 'sara@example.com');
+  assert.equal((await login('wrong password')).status, 401);
+  assert.equal((await login('whatever', 'nobody@example.com')).status, 401);
+  // A Google-only account has no password to guess.
+  assert.equal((await login('anything', 'client@example.com')).status, 401);
+});
+
+test('an unproven password account is never an administrator, and Google takes the address over', async () => {
+  await call('/auth/register', { method: 'POST', body: { name: 'Fake', email: 'owner2@example.com', password: 'attacker pass' } });
+  const adminEnv = readEnv({ ...env, NODE_ENV: 'test', JWT_SECRET: 'x'.repeat(40), ADMIN_EMAILS: 'owner2@example.com' });
+  const squatter = await User.findOne({ email: 'owner2@example.com' });
+  assert.equal(squatter.emailVerified, false);
+  const rejected = await createApp(adminEnv).listen(0);
+  try {
+    const url = `http://127.0.0.1:${rejected.address().port}/api/admin/orders`;
+    const res = await fetch(url, { headers: { cookie: cookieFor(squatter) } });
+    assert.equal(res.status, 403);
+  } finally {
+    rejected.close();
+  }
+  // The real owner signs in with Google: the squatter's password stops working.
+  const real = await userFromGoogle(adminEnv, profile('900', 'owner2@example.com'));
+  assert.equal(real.role, 'admin');
+  assert.equal(real.emailVerified, true);
+  const login = await call('/auth/login', { method: 'POST', body: { email: 'owner2@example.com', password: 'attacker pass' } });
+  assert.equal(login.status, 401);
+});
+
+test('GitHub: only a verified email makes an account, the primary one preferred', async () => {
+  const github = (id, emails) => ({ id, username: 'gh-user', displayName: null, emails });
+  assert.equal(await userFromGithub(env, github(5, [{ value: 'u@example.com', verified: false }])), null);
+  const user = await userFromGithub(
+    env,
+    github(6, [
+      { value: 'other@example.com', verified: true },
+      { value: 'main@example.com', verified: true, primary: true },
+    ]),
+  );
+  assert.deepEqual([user.email, user.githubId, user.name], ['main@example.com', '6', 'gh-user']);
+  assert.deepEqual(await (await call('/auth/providers')).json(), { google: true, github: true, password: true });
+  const res = await call('/auth/github');
+  assert.equal(new URL(res.headers.get('location')).hostname, 'github.com');
 });

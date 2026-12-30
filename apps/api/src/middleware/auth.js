@@ -20,7 +20,8 @@ export function createAuthGuards(env, sessions) {
     ...requireUser,
     (req, _res, next) => {
       // The list is checked on every request, so removing an address takes effect at once.
-      if (!isAdminEmail(env, req.user.email)) throw new HttpError(403, 'forbidden', 'Accès refusé');
+      // A password account never counts until Google or GitHub has proven the address.
+      if (!req.user.emailVerified || !isAdminEmail(env, req.user.email)) throw new HttpError(403, 'forbidden', 'Accès refusé');
       next();
     },
   ];

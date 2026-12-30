@@ -68,6 +68,11 @@ export const profileSchema = z.strictObject({
   address: text(0, 300),
 });
 
+/** Email and password sign-up and sign-in. */
+const password = z.string().min(8, 'Au moins 8 caractères').max(128);
+export const registerSchema = z.strictObject({ name: text(2, 100), email, password });
+export const loginSchema = z.strictObject({ email, password: z.string().min(1).max(128) });
+
 export const newsletterSchema = z.strictObject({ email });
 
 // Query strings: a filter may be written "a,b" or repeated (?brand=a&brand=b).

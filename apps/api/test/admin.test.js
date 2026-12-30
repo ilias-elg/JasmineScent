@@ -42,7 +42,7 @@ before(async () => {
   await seedDatabase(await loadCatalog());
   server = createApp(env).listen(0);
   base = `http://127.0.0.1:${server.address().port}/api`;
-  admin = cookieFor(await User.create({ email: 'owner@example.com', role: 'admin' }));
+  admin = cookieFor(await User.create({ email: 'owner@example.com', role: 'admin', emailVerified: true }));
   // A stored role is not enough: the address must still be on the list.
   customer = cookieFor(await User.create({ email: 'other@example.com', role: 'admin' }));
 });
