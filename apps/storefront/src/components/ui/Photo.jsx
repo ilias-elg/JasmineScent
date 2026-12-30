@@ -1,6 +1,6 @@
 import { imageProps } from '../../lib/image.js';
 
-export function Photo({ image, widths, sizes = '100vw', eager = false, alt, ...props }) {
+export function Photo({ image, widths, sizes = '100vw', eager = false, alt, className = '', ...props }) {
   return (
     <img
       {...imageProps(image.url, widths)}
@@ -11,6 +11,7 @@ export function Photo({ image, widths, sizes = '100vw', eager = false, alt, ...p
       loading={eager ? 'eager' : 'lazy'}
       fetchPriority={eager ? 'high' : undefined}
       decoding="async"
+      className={`photo-blend ${className}`}
       {...props}
     />
   );

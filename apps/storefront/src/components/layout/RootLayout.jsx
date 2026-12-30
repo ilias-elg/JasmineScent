@@ -6,7 +6,6 @@ import { useSmoothScroll } from '../../lib/effects.js';
 import { applyHead, buildHead } from '../../lib/head.js';
 import { CartDrawer } from '../cart/CartDrawer.jsx';
 import { PageSky } from '../fx/ParticleField.jsx';
-import { Announcement } from './Announcement.jsx';
 import { Footer } from './Footer.jsx';
 import { Header } from './Header.jsx';
 
@@ -38,7 +37,6 @@ function Shell({ settings, children }) {
       >
         {t('skipToContent')}
       </a>
-      <Announcement messages={settings.announcements} />
       <Header settings={settings} lang={lang} />
       <main id="contenu" className="grow">
         {children}

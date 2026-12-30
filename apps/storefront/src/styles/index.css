@@ -111,9 +111,31 @@
     animation: breathe 6s ease-in-out infinite alternate;
   }
   /* Behind product photos, whose white backgrounds melt into it. */
+  /* The pale tile behind a product photo fades out at its edges, so it melts into the dark page. */
   .fx-plate {
-    background: #f6eeec;
+    position: relative;
+    isolation: isolate;
     color: var(--color-charcoal);
+  }
+  .fx-plate::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #f6eeec;
+    --fade: 22%;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent),
+      linear-gradient(to bottom, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent),
+      linear-gradient(to bottom, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+    mask-composite: intersect;
+  }
+  .fx-plate .photo-blend {
+    -webkit-mask-image: none;
+    mask-image: none;
   }
   .fx-title {
     background: linear-gradient(170deg, #fff8f0 5%, #f4c2c2 45%, #e8a0b4 70%, #b76e79);
@@ -303,4 +325,17 @@
 :lang(ar) * {
   letter-spacing: 0 !important;
   font-style: normal !important;
+}
+
+/* Every photograph melts into the dark page: its edges fade to nothing instead of ending in a hard line. */
+.photo-blend {
+  --fade: 14%;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent),
+    linear-gradient(to bottom, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent),
+    linear-gradient(to bottom, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+  mask-composite: intersect;
 }
