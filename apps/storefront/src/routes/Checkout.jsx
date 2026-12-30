@@ -205,7 +205,7 @@ export function Checkout() {
                   </li>
                 ))}
               </ul>
-              <div className="mb-4 flex items-end gap-3">
+              <div className="mb-4 grid gap-3">
                 <Field
                   label={t('promoCode')}
                   value={code}
@@ -217,9 +217,9 @@ export function Checkout() {
                     setApplied(code.trim());
                   }}
                   maxLength={40}
-                  className="grow"
+                  className="w-full"
                 />
-                <Button variant="outline" className="px-4" onClick={() => setApplied(code.trim())}>
+                <Button variant="outline" className="w-full" onClick={() => setApplied(code.trim())}>
                   {t('apply')}
                 </Button>
               </div>
