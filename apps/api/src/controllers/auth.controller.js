@@ -30,8 +30,8 @@ export function createAuthHandlers(env, sessions) {
   const site = (app) => (app === 'admin' ? env.ADMIN_URL : env.FRONTEND_URL).replace(/\/$/, '');
   // The cookie must be set on the site the person came from, so each has its own return address.
   const callbackURL = (provider, app) =>
-    provider === 'github' || app !== 'admin'
-      ? env[`${provider.toUpperCase()}_CALLBACK_URL`] || `${site('store')}/api/auth/${provider}/callback`
+    app !== 'admin' && env[`${provider.toUpperCase()}_CALLBACK_URL`]
+      ? env[`${provider.toUpperCase()}_CALLBACK_URL`]
       : `${site(app)}/api/auth/${provider}/callback`;
 
   const auth = new passport.Passport();
@@ -77,8 +77,7 @@ export function createAuthHandlers(env, sessions) {
   const oauth = (provider) => ({
     start(req, res, next) {
       available(provider);
-      // GitHub allows one return address per app, so it only serves the shop.
-      const app = req.query.app === 'admin' && provider === 'google' ? 'admin' : 'store';
+      const app = req.query.app === 'admin' ? 'admin' : 'store';
       req.returnTo = { app, next: safePath(req.query.next, app === 'admin' ? '/' : '/fr/compte') };
       auth.authenticate(provider, { session: false, callbackURL: callbackURL(provider, app) })(
         req,

@@ -14,12 +14,12 @@ const LINKS = [
 ];
 
 function SignIn({ user, onSignOut }) {
-  const [google, setGoogle] = useState(true);
+  const [providers, setProviders] = useState({ google: false, github: false });
   useEffect(() => {
     api
       .get('/auth/providers')
-      .then(({ data }) => setGoogle(data.google))
-      .catch(() => setGoogle(false));
+      .then(({ data }) => setProviders(data))
+      .catch(() => {});
   }, []);
   return (
     <main className="mx-auto max-w-md px-6 py-24 text-center">
@@ -31,12 +31,21 @@ function SignIn({ user, onSignOut }) {
             Se déconnecter
           </button>
         </>
-      ) : google ? (
-        <a href="/api/auth/google?app=admin" className="btn mt-8">
-          Continuer avec Google
-        </a>
+      ) : providers.google || providers.github ? (
+        <div className="mt-8 flex flex-col items-center gap-3">
+          {providers.google && (
+            <a href="/api/auth/google?app=admin" className="btn">
+              Continuer avec Google
+            </a>
+          )}
+          {providers.github && (
+            <a href="/api/auth/github?app=admin" className="btn">
+              Continuer avec GitHub
+            </a>
+          )}
+        </div>
       ) : (
-        <p className="mt-6 font-semibold">La connexion Google n’est pas encore configurée sur le serveur.</p>
+        <p className="mt-6 font-semibold">La connexion n’est pas encore configurée sur le serveur.</p>
       )}
     </main>
   );
