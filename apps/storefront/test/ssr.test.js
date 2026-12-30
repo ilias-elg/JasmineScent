@@ -54,7 +54,7 @@ test('the home page arrives complete, without running JavaScript', async () => {
   assert.match(html, /href="\/fr\/produits\/[\w-]+"/);
   assert.match(html, /Explorer par famille olfactive/);
   assert.match(html, /\d+ DH/);
-  assert.match(html, /<title>Ilamine \| /);
+  assert.match(html, /<title>Ilamine Scent \| /);
   assert.match(html, /<meta name="description" content="[^"]{20,}"/);
   assert.match(html, /<link rel="canonical" href="http:\/\/[^"]+\/fr"/);
   const blocks = [...html.matchAll(/<script type="application\/ld\+json" data-head>(.*?)<\/script>/g)];
@@ -133,7 +133,7 @@ test('robots, sitemap and llms.txt follow the shop', async () => {
   assert.match(sitemap.html, /<loc>http:\/\/[^<]+\/fr\/produits\/[\w-]+<\/loc><lastmod>\d{4}-\d{2}-\d{2}/);
   assert.match(sitemap.html, /\/fr\/pages\/about<\/loc>/);
   assert.doesNotMatch(sitemap.html, /terms|panier/);
-  assert.match((await page('/llms.txt')).html, /^# Ilamine\n[\s\S]+## Parfums\n- \[/);
+  assert.match((await page('/llms.txt')).html, /^# Ilamine Scent\n[\s\S]+## Parfums\n- \[/);
 });
 
 test('a language is served only once the owner opens it', async () => {

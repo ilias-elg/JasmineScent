@@ -63,7 +63,7 @@ export function Layout() {
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[15rem_1fr]">
       <aside className="bg-charcoal text-ivory lg:min-h-dvh">
-        <p className="px-5 py-4 font-display text-3xl italic">Ilamine</p>
+        <p className="px-5 py-4 font-display text-3xl italic">Ilamine Scent</p>
         <nav aria-label="Administration">
           <ul className="flex overflow-x-auto lg:block">
             {LINKS.map(([to, label]) => (

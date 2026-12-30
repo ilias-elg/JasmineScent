@@ -171,7 +171,7 @@ test('brands, categories and collections', async () => {
 
 test('store settings and published content', async () => {
   const settings = await get('/settings');
-  assert.equal(settings.storeName, 'Ilamine');
+  assert.equal(settings.storeName, 'Ilamine Scent');
   assert.equal(settings.navigation.length, 4);
   assert.deepEqual(
     settings.pages.map((p) => p.slug),

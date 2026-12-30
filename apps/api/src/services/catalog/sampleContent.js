@@ -4,7 +4,7 @@ const SAMPLE = '[Exemple à confirmer]';
 const fr = (value) => ({ fr: value });
 
 export const sampleSettings = {
-  storeName: 'Ilamine',
+  storeName: 'Ilamine Scent',
   contact: { email: '', phone: '', whatsapp: '' },
   shipping: {
     defaultFeeCents: 3500,
@@ -23,7 +23,7 @@ export const sampleSettings = {
     messages: [fr(`${SAMPLE} Livraison partout au Maroc, paiement à la livraison`)],
   },
   seo: {
-    defaultTitle: fr('Ilamine | Décants et miniatures de parfums au Maroc'),
+    defaultTitle: fr('Ilamine Scent | Décants et miniatures de parfums au Maroc'),
     defaultDescription: fr(`${SAMPLE} Décants et miniatures de parfums, livrés partout au Maroc.`),
     aiCrawlers: ['GPTBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended'].map((agent) => ({
       agent,
