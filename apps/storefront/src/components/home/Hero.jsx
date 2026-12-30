@@ -17,7 +17,10 @@ export function Hero({ section, storeName }) {
 
   return (
     <section className="relative overflow-hidden text-ivory">
-      <KineticWords words={['floral', 'oriental', 'musky', 'woody'].map((key) => t(`families.${key}`))} />
+      <KineticWords
+        className="lg:end-1/2 lg:text-[4.6vw]"
+        words={['floral', 'oriental', 'musky', 'woody'].map((key) => t(`families.${key}`))}
+      />
       <div className="container-maison relative">
         <p className="label flex justify-between gap-4 border-b border-ivory/30 py-3">
           <span>{section.eyebrow}</span>
@@ -26,15 +29,15 @@ export function Hero({ section, storeName }) {
         </p>
         <div className="grid pb-14 lg:grid-cols-12 lg:pb-20">
           <m.div
-            className="relative z-10 pt-10 lg:col-start-1 lg:col-end-9 lg:row-start-1 lg:self-center lg:pt-0"
+            className="relative z-10 pt-10 lg:col-start-1 lg:col-end-7 lg:row-start-1 lg:self-center lg:pt-0"
             style={reduced ? undefined : { y: lift }}
           >
-            <h1 className="fx-rise fx-title text-[17vw] leading-[0.86] tracking-tight sm:text-[14vw] lg:text-[min(10.5vw,10.5rem)]">
+            <h1 className="fx-rise fx-title text-[17vw] leading-[0.86] tracking-tight sm:text-[14vw] lg:text-[min(8.6vw,9.25rem)]">
               {section.title}
             </h1>
           </m.div>
           {image && (
-            <figure className="relative -mt-[3vw] ms-10 flex gap-3 lg:col-start-6 lg:col-end-13 lg:row-start-1 lg:ms-0 lg:mt-8">
+            <figure className="relative mt-8 flex gap-3 lg:col-start-7 lg:col-end-13 lg:row-start-1 lg:mt-8 lg:ps-6">
               <div
                 ref={frame}
                 className="relative aspect-[3/4] w-full overflow-hidden lg:aspect-auto lg:h-[clamp(32rem,calc(100dvh-15rem),48rem)]"
@@ -48,11 +51,6 @@ export function Hero({ section, storeName }) {
                     className="size-full object-cover"
                   />
                 </m.div>
-                {/* Keeps the headline readable where it crosses the photograph. */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-linear-to-r from-charcoal/85 via-charcoal/20 via-30% to-transparent to-55% max-lg:hidden"
-                />
               </div>
               {data.caption && (
                 <figcaption className="label self-end text-ivory/80 [writing-mode:vertical-rl] rotate-180">
@@ -61,7 +59,7 @@ export function Hero({ section, storeName }) {
               )}
             </figure>
           )}
-          <div className="fx-rise relative z-10 mt-10 flex flex-col items-start gap-6 lg:col-start-1 lg:col-end-5 lg:row-start-2 lg:-mt-32">
+          <div className="fx-rise relative z-10 mt-10 flex flex-col items-start gap-6 lg:col-start-1 lg:col-end-6 lg:row-start-2 lg:mt-6">
             {section.text && <p className="max-w-sm text-lg text-ivory/85">{section.text}</p>}
             {section.ctaLabel && section.ctaHref && (
               <Button to={section.ctaHref} variant="rose">

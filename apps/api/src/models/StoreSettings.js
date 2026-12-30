@@ -42,7 +42,7 @@ const schema = new Schema(
       messages: [localized({ maxlength: 200 })],
     },
     seo: {
-      titleTemplate: { type: String, default: '%s | Jasmina Scent' },
+      titleTemplate: { type: String, default: '%s | Ilamine' },
       defaultTitle: localized({ maxlength: 200 }),
       defaultDescription: localized({ maxlength: 500 }),
       ogImage: String,

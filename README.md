@@ -1,4 +1,4 @@
-# Jasmina Scent
+# Ilamine
 
 Perfume and decant store for Morocco. French by default, prices in dirhams (DH), cash on delivery.
 
