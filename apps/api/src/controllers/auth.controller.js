@@ -60,6 +60,8 @@ export function createAuthHandlers(env, sessions) {
           clientSecret: env.GITHUB_CLIENT_SECRET,
           callbackURL: callbackURL('github', 'store'),
           scope: ['user:email'],
+          // Without this the library keeps only the primary address and drops its verified flag.
+          allRawEmails: true,
           store,
         },
         (_accessToken, _refreshToken, profile, done) => {
