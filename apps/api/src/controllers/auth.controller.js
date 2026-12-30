@@ -70,7 +70,8 @@ export function createAuthHandlers(env, sessions) {
   }
 
   const available = (provider) => {
-    if (!enabled[provider]) throw new HttpError(503, 'auth_unavailable', 'Cette connexion n’est pas configurée');
+    if (!enabled[provider])
+      throw new HttpError(503, 'auth_unavailable', 'Cette connexion n’est pas configurée');
   };
 
   const oauth = (provider) => ({
@@ -79,7 +80,11 @@ export function createAuthHandlers(env, sessions) {
       // GitHub allows one return address per app, so it only serves the shop.
       const app = req.query.app === 'admin' && provider === 'google' ? 'admin' : 'store';
       req.returnTo = { app, next: safePath(req.query.next, app === 'admin' ? '/' : '/fr/compte') };
-      auth.authenticate(provider, { session: false, callbackURL: callbackURL(provider, app) })(req, res, next);
+      auth.authenticate(provider, { session: false, callbackURL: callbackURL(provider, app) })(
+        req,
+        res,
+        next,
+      );
     },
     callback(req, res, next) {
       available(provider);
@@ -106,7 +111,12 @@ export function createAuthHandlers(env, sessions) {
         throw new HttpError(409, 'email_taken', 'Un compte existe déjà avec cet e-mail');
       }
       // The role stays "customer": an address nobody has proven is never an administrator.
-      const user = await User.create({ name, email, passwordHash: await hashPassword(password), lastLoginAt: new Date() });
+      const user = await User.create({
+        name,
+        email,
+        passwordHash: await hashPassword(password),
+        lastLoginAt: new Date(),
+      });
       sessions.start(res, user);
       res.status(201).json({ user: toUser(user) });
     },

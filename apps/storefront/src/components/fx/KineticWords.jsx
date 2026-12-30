@@ -20,7 +20,7 @@ export function KineticWords({ words, className = '' }) {
     <div
       ref={ref}
       aria-hidden="true"
-      className={`pointer-events-none absolute inset-0 flex flex-col justify-center overflow-hidden text-center font-display text-[16vw] leading-[0.95] tracking-[0.06em] text-blush uppercase ${className || "lg:text-[11vw]"}`}
+      className={`pointer-events-none absolute inset-0 flex flex-col justify-center overflow-hidden text-center font-display text-[16vw] leading-[0.95] tracking-[0.06em] text-blush uppercase ${className || 'lg:text-[11vw]'}`}
     >
       {words.map((word, i) =>
         reduced ? (

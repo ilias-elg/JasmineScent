@@ -8,33 +8,103 @@ import { localeFromPath } from '../i18n/index.js';
 import { api } from '../lib/api.js';
 import { useMe } from '../lib/useMe.js';
 
-function SignIn({ lang, failed }) {
+const PROVIDER_LINK =
+  'label inline-flex min-h-12 w-full items-center justify-center border border-blush px-8 text-blush transition-colors hover:bg-blush hover:text-charcoal';
+
+/** Google, GitHub or an email and password. All three lead to the same account when the email matches. */
+function SignIn({ lang, failed, onSignedIn }) {
   const { t } = useTranslation();
-  const [available, setAvailable] = useState(true);
+  const [providers, setProviders] = useState({ google: false, github: false });
+  const [mode, setMode] = useState('signIn');
+  const [error, setError] = useState(null);
+  const [busy, setBusy] = useState(false);
   useEffect(() => {
     api
       .get('/auth/providers')
-      .then(({ data }) => setAvailable(data.google))
-      .catch(() => setAvailable(false));
+      .then(({ data }) => setProviders(data))
+      .catch(() => {});
   }, []);
+
+  async function submit(event) {
+    event.preventDefault();
+    const values = Object.fromEntries(new FormData(event.currentTarget));
+    setBusy(true);
+    setError(null);
+    try {
+      const { data } = await api.post(mode === 'signUp' ? '/auth/register' : '/auth/login', values);
+      onSignedIn(data.user);
+    } catch (e) {
+      const code = e.response?.data?.error?.code;
+      setError(
+        code === 'bad_credentials'
+          ? 'badCredentials'
+          : code === 'email_taken'
+            ? 'emailTaken'
+            : code === 'validation_error'
+              ? 'authInvalid'
+              : 'signInFailed',
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const next = encodeURIComponent(`/${lang}/compte`);
+  const signUp = mode === 'signUp';
+  const message = error ?? (failed ? 'signInFailed' : null);
   return (
     <div className="max-w-md">
       <p className="text-lg">{t('signInText')}</p>
-      {failed && (
+      {message && (
         <p role="alert" className="mt-4 font-semibold text-red-300">
-          {t('signInFailed')}
+          {t(message)}
         </p>
       )}
-      {available ? (
-        // A full page load: Google's screen replaces ours.
-        <a
-          href={`/api/auth/google?next=/${lang}/compte`}
-          className="label mt-8 inline-flex min-h-12 items-center border border-blush bg-blush px-8 text-charcoal"
-        >
-          {t('continueWithGoogle')}
-        </a>
-      ) : (
-        <p className="mt-6 font-semibold">{t('signInUnavailable')}</p>
+      <form key={mode} onSubmit={submit} noValidate className="mt-8 space-y-5">
+        {signUp && <Field name="name" label={t('authName')} autoComplete="name" required />}
+        <Field name="email" type="email" label={t('authEmail')} autoComplete="email" required />
+        <Field
+          name="password"
+          type="password"
+          label={t('authPassword')}
+          autoComplete={signUp ? 'new-password' : 'current-password'}
+          minLength={signUp ? 8 : undefined}
+          required
+        />
+        {signUp && <p className="text-sm text-ivory/70">{t('passwordHint')}</p>}
+        <Button type="submit" disabled={busy}>
+          {t(signUp ? 'signUpSubmit' : 'signInSubmit')}
+        </Button>
+      </form>
+      <button
+        type="button"
+        className="mt-5 text-sm underline underline-offset-4"
+        onClick={() => {
+          setError(null);
+          setMode(signUp ? 'signIn' : 'signUp');
+        }}
+      >
+        {t(signUp ? 'toSignIn' : 'toSignUp')}
+      </button>
+      {(providers.google || providers.github) && (
+        <>
+          <p className="label my-8 flex items-center gap-4 text-ivory/70 before:h-px before:flex-1 before:bg-ivory/30 after:h-px after:flex-1 after:bg-ivory/30">
+            {t('orWith')}
+          </p>
+          <div className="flex flex-col gap-3">
+            {/* Full page loads: the provider's screen replaces ours. */}
+            {providers.google && (
+              <a href={`/api/auth/google?next=${next}`} className={PROVIDER_LINK}>
+                {t('continueWithGoogle')}
+              </a>
+            )}
+            {providers.github && (
+              <a href={`/api/auth/github?next=${next}`} className={PROVIDER_LINK}>
+                {t('continueWithGithub')}
+              </a>
+            )}
+          </div>
+        </>
       )}
     </div>
   );
@@ -153,7 +223,9 @@ export function Account() {
           </Button>
         )}
       </header>
-      {!loading && !user && <SignIn lang={lang} failed={search.get('connexion') === 'echec'} />}
+      {!loading && !user && (
+        <SignIn lang={lang} failed={search.get('connexion') === 'echec'} onSignedIn={setUser} />
+      )}
       {user && (
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-7">

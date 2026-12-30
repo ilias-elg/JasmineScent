@@ -136,9 +136,14 @@ test('email and password: sign up, sign in, wrong password, duplicate email', as
   assert.ok(stored.passwordHash.startsWith('scrypt$') && !stored.passwordHash.includes('correct horse'));
 
   assert.equal((await call('/auth/register', { method: 'POST', body })).status, 409);
-  assert.equal((await call('/auth/register', { method: 'POST', body: { ...body, email: 'x@y.com', password: 'short' } })).status, 400);
+  assert.equal(
+    (await call('/auth/register', { method: 'POST', body: { ...body, email: 'x@y.com', password: 'short' } }))
+      .status,
+    400,
+  );
 
-  const login = (password, email = 'sara@example.com') => call('/auth/login', { method: 'POST', body: { email, password } });
+  const login = (password, email = 'sara@example.com') =>
+    call('/auth/login', { method: 'POST', body: { email, password } });
   const ok = await login('correct horse');
   assert.equal(ok.status, 200);
   const cookie = ok.headers.get('set-cookie').split(';')[0];
@@ -150,8 +155,16 @@ test('email and password: sign up, sign in, wrong password, duplicate email', as
 });
 
 test('an unproven password account is never an administrator, and Google takes the address over', async () => {
-  await call('/auth/register', { method: 'POST', body: { name: 'Fake', email: 'owner2@example.com', password: 'attacker pass' } });
-  const adminEnv = readEnv({ ...env, NODE_ENV: 'test', JWT_SECRET: 'x'.repeat(40), ADMIN_EMAILS: 'owner2@example.com' });
+  await call('/auth/register', {
+    method: 'POST',
+    body: { name: 'Fake', email: 'owner2@example.com', password: 'attacker pass' },
+  });
+  const adminEnv = readEnv({
+    ...env,
+    NODE_ENV: 'test',
+    JWT_SECRET: 'x'.repeat(40),
+    ADMIN_EMAILS: 'owner2@example.com',
+  });
   const squatter = await User.findOne({ email: 'owner2@example.com' });
   assert.equal(squatter.emailVerified, false);
   const rejected = await createApp(adminEnv).listen(0);
@@ -166,7 +179,10 @@ test('an unproven password account is never an administrator, and Google takes t
   const real = await userFromGoogle(adminEnv, profile('900', 'owner2@example.com'));
   assert.equal(real.role, 'admin');
   assert.equal(real.emailVerified, true);
-  const login = await call('/auth/login', { method: 'POST', body: { email: 'owner2@example.com', password: 'attacker pass' } });
+  const login = await call('/auth/login', {
+    method: 'POST',
+    body: { email: 'owner2@example.com', password: 'attacker pass' },
+  });
   assert.equal(login.status, 401);
 });
 
@@ -181,7 +197,11 @@ test('GitHub: only a verified email makes an account, the primary one preferred'
     ]),
   );
   assert.deepEqual([user.email, user.githubId, user.name], ['main@example.com', '6', 'gh-user']);
-  assert.deepEqual(await (await call('/auth/providers')).json(), { google: true, github: true, password: true });
+  assert.deepEqual(await (await call('/auth/providers')).json(), {
+    google: true,
+    github: true,
+    password: true,
+  });
   const res = await call('/auth/github');
   assert.equal(new URL(res.headers.get('location')).hostname, 'github.com');
 });

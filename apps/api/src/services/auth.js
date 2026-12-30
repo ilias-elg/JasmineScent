@@ -76,7 +76,9 @@ export const isAdminEmail = (env, email) => env.ADMIN_EMAILS.includes(email);
 async function userFromProvider(env, idField, { id, email: raw, name, avatarUrl }) {
   const email = raw.trim().toLowerCase();
   const user =
-    (await User.findOne({ [idField]: id })) ?? (await User.findOne({ email }).select('+passwordHash')) ?? new User({ email });
+    (await User.findOne({ [idField]: id })) ??
+    (await User.findOne({ email }).select('+passwordHash')) ??
+    new User({ email });
   // A password set before the address was proven could belong to someone else, so it is dropped.
   if (!user.emailVerified) user.passwordHash = undefined;
   user.set({
